@@ -301,4 +301,7 @@
     <string name="fill_mark_partial">تحديد كجزئية</string>
     <string name="expense_save_with_total">حفظ المصروف · %1$s</string>
     <string name="parking_sms_preview">إلى %1$s: %2$s</string>
+    <string name="reminder_due_section">موعد الاستحقاق</string>
+    <string name="reminder_repeat_section">التكرار</string>
+    <string name="mulkiya_preview_title">التذكيرات التي ستُنشأ</string>
 </resources>

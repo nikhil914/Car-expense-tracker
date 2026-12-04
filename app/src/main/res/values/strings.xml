@@ -302,4 +302,7 @@
     <string name="fill_mark_partial">Mark partial</string>
     <string name="expense_save_with_total">Save expense · %1$s</string>
     <string name="parking_sms_preview">To %1$s: %2$s</string>
+    <string name="reminder_due_section">When it is due</string>
+    <string name="reminder_repeat_section">Repeat</string>
+    <string name="mulkiya_preview_title">Reminders to create</string>
 </resources>

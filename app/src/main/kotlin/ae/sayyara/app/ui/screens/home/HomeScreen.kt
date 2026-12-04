@@ -417,24 +417,7 @@ private fun RemindersCard(state: HomeUiState, fmt: UiFormatter, onOpenReminders:
             Overline(stringResource(R.string.dashboard_upcoming), Modifier.weight(1f))
             TextButton(onClick = onOpenReminders) { Text(stringResource(R.string.dashboard_all_reminders)) }
         }
-        if (!state.hasMulkiyaReminder) {
-            Row(
-                Modifier.fillMaxWidth()
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(MaterialTheme.colorScheme.primaryContainer)
-                    .clickable(onClick = onMulkiyaWizard)
-                    .padding(14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                TintedIcon(Icons.Filled.Badge, MaterialTheme.colorScheme.primary, size = 40.dp)
-                Column(Modifier.weight(1f)) {
-                    Text(stringResource(R.string.mulkiya_setup_title), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onPrimaryContainer)
-                    Text(stringResource(R.string.mulkiya_setup_body), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onPrimaryContainer)
-                }
-                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
-            }
-        }
+        if (!state.hasMulkiyaReminder) MulkiyaSetupBanner(onMulkiyaWizard)
         if (state.reminders.isEmpty() && state.hasMulkiyaReminder) {
             Text(stringResource(R.string.reminders_none_due), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
@@ -442,9 +425,35 @@ private fun RemindersCard(state: HomeUiState, fmt: UiFormatter, onOpenReminders:
     }
 }
 
+/** Primary-tinted call to action that opens the Mulkiya renewal wizard. */
+@Composable
+fun MulkiyaSetupBanner(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Row(
+        modifier.fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .background(MaterialTheme.colorScheme.primaryContainer)
+            .clickable(onClick = onClick)
+            .padding(14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        TintedIcon(Icons.Filled.Badge, MaterialTheme.colorScheme.primary, size = 40.dp)
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(R.string.mulkiya_setup_title), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onPrimaryContainer)
+            Text(stringResource(R.string.mulkiya_setup_body), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onPrimaryContainer)
+        }
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
+    }
+}
+
 /** Urgency row: overdue items get a crimson tint; upcoming items show time/distance progress. */
 @Composable
-fun ReminderDueRow(item: ReminderDue, fmt: UiFormatter, modifier: Modifier = Modifier) {
+fun ReminderDueRow(
+    item: ReminderDue,
+    fmt: UiFormatter,
+    modifier: Modifier = Modifier,
+    trailing: (@Composable () -> Unit)? = null,
+) {
     val r = item.reminder
     val due = item.due
     val tint = if (due.overdue) SayyaraTheme.colors.alert else MaterialTheme.colorScheme.primary
@@ -478,6 +487,7 @@ fun ReminderDueRow(item: ReminderDue, fmt: UiFormatter, modifier: Modifier = Mod
                 }
             }
         }
+        trailing?.invoke()
     }
 }
 
