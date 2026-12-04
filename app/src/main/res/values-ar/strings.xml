@@ -304,4 +304,8 @@
     <string name="reminder_due_section">موعد الاستحقاق</string>
     <string name="reminder_repeat_section">التكرار</string>
     <string name="mulkiya_preview_title">التذكيرات التي ستُنشأ</string>
+    <string name="route_section_where">المسار</string>
+    <string name="route_section_when">المغادرة</string>
+    <string name="route_section_car">السيارة</string>
+    <string name="route_section_trip">الرحلة</string>
 </resources>

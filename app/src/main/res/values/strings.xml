@@ -305,4 +305,8 @@
     <string name="reminder_due_section">When it is due</string>
     <string name="reminder_repeat_section">Repeat</string>
     <string name="mulkiya_preview_title">Reminders to create</string>
+    <string name="route_section_where">Route</string>
+    <string name="route_section_when">Departure</string>
+    <string name="route_section_car">Car</string>
+    <string name="route_section_trip">Trip</string>
 </resources>
