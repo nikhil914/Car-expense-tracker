@@ -67,7 +67,7 @@ data class RouteUiState(
 class RouteCostViewModel(
     private val container: AppContainer,
     private val routeProvider: RouteProvider,
-) : ViewModel() {
+) : ViewModel(), RouteActions {
     private val _state = MutableStateFlow(RouteUiState())
     val state: StateFlow<RouteUiState> = _state.asStateFlow()
 
@@ -92,12 +92,12 @@ class RouteCostViewModel(
         }
     }
 
-    fun update(transform: (RouteUiState) -> RouteUiState) =
+    override fun update(transform: (RouteUiState) -> RouteUiState) =
         _state.update { transform(it).copy(error = null) }
 
-    fun swap() = update { it.copy(fromLat = it.toLat, fromLon = it.toLon, toLat = it.fromLat, toLon = it.fromLon, route = null) }
+    override fun swap() = update { it.copy(fromLat = it.toLat, fromLon = it.toLon, toLat = it.fromLat, toLon = it.fromLon, route = null) }
 
-    fun estimate() {
+    override fun estimate() {
         val s = _state.value
         val per100 = parseDecimal(s.per100kmText)?.takeIf { it > 0 && it < 100 }
             ?: return fail(RouteError.BAD_CONSUMPTION)

@@ -57,7 +57,7 @@ fun monthOfIndex(x: Double): YearMonth {
     return YearMonth(Math.floorDiv(i, 12), Math.floorMod(i, 12) + 1)
 }
 
-class StatsViewModel(container: AppContainer, settings: UiSettingsStore) : ViewModel() {
+class StatsViewModel(container: AppContainer, settings: UiSettingsStore) : ViewModel(), StatsActions {
     private val period = MutableStateFlow(StatsPeriod.M6)
 
     val state: StateFlow<StatsState> = combine(
@@ -130,7 +130,7 @@ class StatsViewModel(container: AppContainer, settings: UiSettingsStore) : ViewM
     }.flowOn(Dispatchers.Default)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), StatsState())
 
-    fun setPeriod(p: StatsPeriod) {
+    override fun setPeriod(p: StatsPeriod) {
         period.value = p
     }
 }

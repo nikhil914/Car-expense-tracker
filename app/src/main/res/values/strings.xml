@@ -246,6 +246,7 @@
     <string name="stats_monthly_spend">Monthly spend</string>
     <string name="stats_price_history">%1$s price history</string>
     <string name="stats_total_spend">Total spend</string>
+    <string name="unit_aed">AED</string>
     <string name="unit_km">km</string>
     <string name="unit_km_per_kwh">km/kWh</string>
     <string name="unit_km_per_l">km/L</string>
@@ -301,4 +302,11 @@
     <string name="fill_mark_partial">Mark partial</string>
     <string name="expense_save_with_total">Save expense · %1$s</string>
     <string name="parking_sms_preview">To %1$s: %2$s</string>
+    <string name="reminder_due_section">When it is due</string>
+    <string name="reminder_repeat_section">Repeat</string>
+    <string name="mulkiya_preview_title">Reminders to create</string>
+    <string name="route_section_where">Route</string>
+    <string name="route_section_when">Departure</string>
+    <string name="route_section_car">Car</string>
+    <string name="route_section_trip">Trip</string>
 </resources>

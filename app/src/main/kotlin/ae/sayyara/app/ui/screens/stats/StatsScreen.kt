@@ -4,7 +4,6 @@ package ae.sayyara.app.ui.screens.stats
 
 import ae.sayyara.app.R
 import ae.sayyara.app.ui.appViewModel
-import ae.sayyara.app.ui.common.economyText
 import ae.sayyara.app.ui.common.economyValue
 import ae.sayyara.app.ui.common.forStore
 import ae.sayyara.app.ui.common.labelRes
@@ -12,18 +11,22 @@ import ae.sayyara.app.ui.components.ChartLegend
 import ae.sayyara.app.ui.components.ChartPoint
 import ae.sayyara.app.ui.components.ChoiceChips
 import ae.sayyara.app.ui.components.EmptyState
+import ae.sayyara.app.ui.components.FuelGradeBadge
 import ae.sayyara.app.ui.components.LineChart
 import ae.sayyara.app.ui.components.LineSeries
-import ae.sayyara.app.ui.components.SectionCard
+import ae.sayyara.app.ui.components.Overline
+import ae.sayyara.app.ui.components.SayyaraCard
 import ae.sayyara.app.ui.components.StackedBar
 import ae.sayyara.app.ui.components.StackedBarChart
+import ae.sayyara.app.ui.components.StatTile
 import ae.sayyara.app.ui.format.UiFormatter
 import ae.sayyara.app.ui.format.rememberUiFormatter
-import ae.sayyara.app.ui.theme.CategoryPalette
+import ae.sayyara.app.ui.settings.ThemeMode
+import ae.sayyara.app.ui.theme.SayyaraTheme
+import ae.sayyara.app.ui.theme.color
 import ae.sayyara.core.model.ExpenseCategoryKey
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -36,23 +39,42 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.datetime.LocalDate
+
+/** User actions on the Stats screen; implemented by [StatsViewModel]. */
+interface StatsActions {
+    fun setPeriod(p: StatsPeriod)
+}
 
 @Composable
 fun StatsScreen() {
     val vm = appViewModel { StatsViewModel(it.container, it.settings) }
     val state by vm.state.collectAsStateWithLifecycle()
-    val fmt = rememberUiFormatter()
+    StatsContent(state, vm)
+}
 
-    Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.nav_stats)) }) }) { padding ->
+/** Stateless Stats screen; previewable. */
+@Composable
+fun StatsContent(state: StatsState, actions: StatsActions) {
+    val fmt = rememberUiFormatter()
+    Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(R.string.nav_stats)) },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
+            )
+        },
+    ) { padding ->
         when {
             state.loading -> Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator()
@@ -65,13 +87,13 @@ fun StatsScreen() {
             else -> LazyColumn(
                 Modifier.fillMaxSize().padding(padding),
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
                 item {
                     ChoiceChips(
                         options = StatsPeriod.entries,
                         selected = state.period,
-                        onSelect = vm::setPeriod,
+                        onSelect = actions::setPeriod,
                         label = { stringResource(it.labelRes()) },
                     )
                 }
@@ -95,31 +117,40 @@ private fun StatsPeriod.labelRes(): Int = when (this) {
 @Composable
 private fun SummaryCard(state: StatsState, fmt: UiFormatter) {
     val unit = state.settings.economyUnit.forStore(state.storeKind)
-    SectionCard {
-        Row(Modifier.fillMaxWidth()) {
-            Metric(stringResource(R.string.stats_total_spend), fmt.aed(state.totalAed), Modifier.weight(1f))
-            Metric(
-                stringResource(R.string.stats_distance),
-                stringResource(R.string.km_value, fmt.integer(state.totalKm)),
-                Modifier.weight(1f),
-            )
+    val missing = stringResource(R.string.value_missing)
+    val aed = stringResource(R.string.unit_aed)
+    SayyaraCard {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            StatTile(stringResource(R.string.stats_total_spend), fmt.integer(state.totalAed), Modifier.weight(1f), unit = aed)
+            StatTile(stringResource(R.string.stats_distance), fmt.integer(state.totalKm), Modifier.weight(1f), unit = stringResource(R.string.unit_km))
         }
-        Row(Modifier.fillMaxWidth()) {
-            Metric(stringResource(R.string.dashboard_average), economyText(state.averagePer100km, unit, fmt), Modifier.weight(1f))
-            Metric(
-                stringResource(R.string.stats_cost_per_km),
-                state.costPerKmAed?.let { fmt.aed(it) } ?: stringResource(R.string.value_missing),
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            val avg = state.averagePer100km?.takeIf { it > 0 }
+            StatTile(
+                stringResource(R.string.dashboard_average),
+                avg?.let { fmt.number(economyValue(it, unit), 1) } ?: missing,
                 Modifier.weight(1f),
+                unit = avg?.let { stringResource(unit.labelRes()) },
+                valueColor = MaterialTheme.colorScheme.primary,
+            )
+            StatTile(
+                stringResource(R.string.stats_cost_per_km),
+                state.costPerKmAed?.let { fmt.number(it, 2) } ?: missing,
+                Modifier.weight(1f),
+                unit = state.costPerKmAed?.let { aed },
             )
         }
     }
 }
 
 @Composable
-private fun Metric(label: String, value: String, modifier: Modifier = Modifier) {
-    Column(modifier) {
-        Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(value, style = MaterialTheme.typography.titleLarge)
+private fun ChartCard(title: String, explain: String? = null, content: @Composable () -> Unit) {
+    SayyaraCard {
+        Overline(title)
+        content()
+        if (explain != null) {
+            Text(explain, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
     }
 }
 
@@ -129,9 +160,8 @@ private fun epochDayLabel(x: Double, fmt: UiFormatter): String =
 @Composable
 private fun ConsumptionCard(state: StatsState, fmt: UiFormatter) {
     val unit = state.settings.economyUnit.forStore(state.storeKind)
-    val unitLabel = stringResource(unit.labelRes())
-    val title = stringResource(R.string.stats_consumption_trend, unitLabel)
-    SectionCard(title = title) {
+    val title = stringResource(R.string.stats_consumption_trend, stringResource(unit.labelRes()))
+    ChartCard(title, stringResource(R.string.stats_consumption_explain)) {
         LineChart(
             series = listOf(
                 LineSeries(
@@ -143,15 +173,8 @@ private fun ConsumptionCard(state: StatsState, fmt: UiFormatter) {
             xLabel = { epochDayLabel(it, fmt) },
             contentDescription = title,
         )
-        Text(
-            stringResource(R.string.stats_consumption_explain),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
     }
 }
-
-private fun categoryColor(c: ExpenseCategoryKey): Color = CategoryPalette[c.ordinal % CategoryPalette.size]
 
 @Composable
 private fun SpendCard(state: StatsState, fmt: UiFormatter) {
@@ -159,37 +182,31 @@ private fun SpendCard(state: StatsState, fmt: UiFormatter) {
     val used = linkedSetOf<ExpenseCategoryKey>()
     val bars = state.months.map { m ->
         val segs = buildList {
-            if (m.fuelAed > 0) { add(categoryColor(ExpenseCategoryKey.FUEL) to m.fuelAed); used += ExpenseCategoryKey.FUEL }
+            if (m.fuelAed > 0) { add(ExpenseCategoryKey.FUEL.color() to m.fuelAed); used += ExpenseCategoryKey.FUEL }
             m.expensesAed.entries
                 .filter { it.key != ExpenseCategoryKey.FUEL && it.value > 0 }
                 .sortedBy { it.key.ordinal }
-                .forEach { add(categoryColor(it.key) to it.value); used += it.key }
+                .forEach { add(it.key.color() to it.value); used += it.key }
         }
         StackedBar(fmt.monthShort(m.month), segs)
     }
-    SectionCard(title = title) {
+    ChartCard(title) {
         StackedBarChart(bars = bars, yLabel = { fmt.integer(it) }, contentDescription = title)
-        val legend = used.sortedBy { it.ordinal }.map { categoryColor(it) to stringResource(it.labelRes()) }
-        ChartLegend(legend)
+        ChartLegend(used.sortedBy { it.ordinal }.map { it.color() to stringResource(it.labelRes()) })
     }
 }
 
 @Composable
 private fun CostPerKmCard(state: StatsState, fmt: UiFormatter) {
     val title = stringResource(R.string.stats_cost_per_km_trend)
-    SectionCard(title = title) {
+    ChartCard(title, stringResource(R.string.stats_cost_per_km_explain)) {
         LineChart(
             series = listOf(
-                LineSeries(state.costPerKm.map { ChartPoint(it.x, it.y) }, MaterialTheme.colorScheme.tertiary),
+                LineSeries(state.costPerKm.map { ChartPoint(it.x, it.y) }, MaterialTheme.colorScheme.secondary),
             ),
             yLabel = { fmt.number(it, 2) },
             xLabel = { fmt.monthShort(monthOfIndex(it)) },
             contentDescription = title,
-        )
-        Text(
-            stringResource(R.string.stats_cost_per_km_explain),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }
@@ -198,8 +215,12 @@ private fun CostPerKmCard(state: StatsState, fmt: UiFormatter) {
 private fun PriceCard(state: StatsState, fmt: UiFormatter) {
     val title = stringResource(R.string.stats_price_history, stringResource(state.grade.labelRes()))
     val official = MaterialTheme.colorScheme.primary
-    val mine = MaterialTheme.colorScheme.tertiary
-    SectionCard(title = title) {
+    val mine = MaterialTheme.colorScheme.secondary
+    SayyaraCard {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Overline(title, Modifier.weight(1f))
+            FuelGradeBadge(state.grade)
+        }
         LineChart(
             series = listOf(
                 LineSeries(state.officialPrices.map { ChartPoint(it.x, it.y) }, official),
@@ -217,3 +238,28 @@ private fun PriceCard(state: StatsState, fmt: UiFormatter) {
         )
     }
 }
+
+// ---------------------------------------------------------------- previews
+
+private object NoStatsActions : StatsActions {
+    override fun setPeriod(p: StatsPeriod) = Unit
+}
+
+@Composable
+private fun StatsPreview(dark: Boolean) {
+    SayyaraTheme(themeMode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT) {
+        StatsContent(StatsPreviewData.state(), NoStatsActions)
+    }
+}
+
+@Preview(name = "Light - EN", showBackground = true, heightDp = 1800)
+@Composable
+private fun StatsLightPreview() = StatsPreview(false)
+
+@Preview(name = "Dark - EN", showBackground = true, heightDp = 1800)
+@Composable
+private fun StatsDarkPreview() = StatsPreview(true)
+
+@Preview(name = "Light - AR (RTL)", locale = "ar", showBackground = true, heightDp = 1800)
+@Composable
+private fun StatsArabicPreview() = StatsPreview(false)
