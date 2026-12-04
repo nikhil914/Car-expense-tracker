@@ -246,6 +246,7 @@
     <string name="stats_monthly_spend">Monthly spend</string>
     <string name="stats_price_history">%1$s price history</string>
     <string name="stats_total_spend">Total spend</string>
+    <string name="unit_aed">AED</string>
     <string name="unit_km">km</string>
     <string name="unit_km_per_kwh">km/kWh</string>
     <string name="unit_km_per_l">km/L</string>

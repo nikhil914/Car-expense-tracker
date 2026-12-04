@@ -246,6 +246,7 @@
     <string name="stats_monthly_spend">المصروف الشهري</string>
     <string name="stats_price_history">تاريخ سعر %1$s</string>
     <string name="stats_total_spend">إجمالي المصروف</string>
+    <string name="unit_aed">د.إ</string>
     <string name="unit_km">كم</string>
     <string name="unit_km_per_kwh">كم/ك.و.س</string>
     <string name="unit_km_per_l">كم/لتر</string>

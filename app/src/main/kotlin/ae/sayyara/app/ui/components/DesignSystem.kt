@@ -4,6 +4,7 @@ import ae.sayyara.app.R
 import ae.sayyara.app.ui.common.labelRes
 import ae.sayyara.app.ui.theme.ChipShape
 import ae.sayyara.app.ui.theme.MetricSize
+import ae.sayyara.app.ui.theme.NestedShape
 import ae.sayyara.app.ui.theme.PillShape
 import ae.sayyara.app.ui.theme.SayyaraTheme
 import ae.sayyara.app.ui.theme.badgeColor
@@ -150,6 +151,32 @@ fun CategoryIconPill(
         if (amount != null) {
             Text(amount, style = MaterialTheme.typography.titleSmall, color = category.color(), maxLines = 1)
         }
+    }
+}
+
+// ---------------------------------------------------------------- stat tile
+
+/**
+ * Nested stat block (14 dp, stone/graphite): overline label over a tabular figure with its
+ * unit set once, smaller and muted. Use inside a [SayyaraCard], two per row.
+ */
+@Composable
+fun StatTile(
+    label: String,
+    value: String,
+    modifier: Modifier = Modifier,
+    unit: String? = null,
+    size: MetricSize = MetricSize.Medium,
+    valueColor: Color = LocalContentColor.current,
+) {
+    Column(
+        modifier
+            .background(SayyaraTheme.colors.nested, NestedShape)
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Overline(label)
+        TabularMetricText(value, unit = unit, size = size, color = valueColor)
     }
 }
 
