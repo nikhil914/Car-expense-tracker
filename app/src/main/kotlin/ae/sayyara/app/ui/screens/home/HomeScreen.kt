@@ -177,7 +177,8 @@ fun HomeContent(
 
 // ---------------------------------------------------------------- top bar
 
-private fun Emirate.code(): String = when (this) {
+/** Short emirate code shown before the plate, e.g. "DXB". */
+fun Emirate.code(): String = when (this) {
     Emirate.DUBAI -> "DXB"
     Emirate.ABU_DHABI -> "AUH"
     Emirate.SHARJAH -> "SHJ"
