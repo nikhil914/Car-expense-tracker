@@ -75,11 +75,10 @@ class UaeFuelPricesTest {
     fun seedShapeAndGaps() {
         val seed = UaeFuelPrices.seed
         assertEquals(YearMonth(2025, 11), seed.minOf { it.month })
-        assertEquals(YearMonth(2026, 11), seed.maxOf { it.month })
-        assertTrue(seed.none { it.month == YearMonth(2026, 6) && it.grade == FuelGrade.SPECIAL_95 })
-        assertTrue(seed.filter { it.month >= YearMonth(2026, 4) }.all { it.status == PriceStatus.PROVISIONAL })
-        assertTrue(seed.filter { it.month < YearMonth(2026, 4) }.all { it.status == PriceStatus.VERIFIED })
-        assertEquals(13 * 4 - 5, seed.size)
+        assertEquals(YearMonth(2026, 12), seed.maxOf { it.month })
+        assertTrue(seed.all { it.status == PriceStatus.VERIFIED })
+        assertEquals(14 * 4, seed.size)
+        assertEquals(14 * 4, seed.map { it.month to it.grade }.toSet().size)
     }
 
     @Test
@@ -98,7 +97,13 @@ class UaeFuelPricesTest {
 
 class FuelPriceBookTest {
     private val now = Instant.parse("2026-11-05T10:00:00Z")
-    private val book = FuelPriceBook(UaeFuelPrices.seed, now = { now })
+    // Fixed fixture: seed up to Nov 2026 with June SP95 removed, so gap handling stays testable.
+    private val book = FuelPriceBook(
+        UaeFuelPrices.seed.filter {
+            it.month <= YearMonth(2026, 11) && !(it.month == YearMonth(2026, 6) && it.grade == FuelGrade.SPECIAL_95)
+        },
+        now = { now },
+    )
 
     @Test
     fun knownMonthIsFinal() {
@@ -132,7 +137,7 @@ class FuelPriceBookTest {
     fun gapMonthUsesPreviousKnownAsProvisional() {
         val q = book.quote(YearMonth(2026, 6), FuelGrade.SPECIAL_95)!!
         assertEquals(QuoteStatus.PROVISIONAL, q.status)
-        assertEquals(3.28, q.aedPerLitre) // April, last SP95 before June
+        assertEquals(3.55, q.aedPerLitre) // May, last SP95 before June
     }
 
     @Test
