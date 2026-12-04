@@ -1,6 +1,6 @@
 # Sayyara: car expense and fuel tracker (UAE, Android-first)
 
-Read this first in every session. Deeper docs:
+Read this first in every session. Full compressed history, research and pitfalls: `docs/info.md`. Deeper docs:
 - `README.md`: modules and build commands.
 - `docs/BUILD_BRIEF.md`: architecture, module ownership and the core API contract.
 - `docs/DESIGN_BRIEF.md`: screens, users and reference apps.
