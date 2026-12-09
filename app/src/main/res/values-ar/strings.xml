@@ -311,4 +311,13 @@
     <string name="budget_left">متبقٍ %1$s من %2$s</string>
     <string name="budget_over">تجاوزت الميزانية بمقدار %1$s</string>
     <string name="budget_projected">≈ %1$s بنهاية الشهر</string>
+    <string name="history_search">بحث</string>
+    <string name="history_search_hint">ابحث بالمحطة أو العنوان أو الملاحظة</string>
+    <string name="history_filter_all">الكل</string>
+    <string name="history_filter_fuel">الوقود</string>
+    <string name="history_filter_costs">التكاليف</string>
+    <string name="history_filter_income">الدخل</string>
+    <string name="history_no_match_title">لا توجد نتائج</string>
+    <string name="history_no_match_body">جرّب فلترًا أو كلمة بحث أخرى.</string>
+    <string name="history_clear_filters">مسح الفلاتر</string>
 </resources>

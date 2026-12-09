@@ -312,4 +312,13 @@
     <string name="budget_left">%1$s left of %2$s</string>
     <string name="budget_over">Over budget by %1$s</string>
     <string name="budget_projected">≈ %1$s by month end</string>
+    <string name="history_search">Search</string>
+    <string name="history_search_hint">Search station, title or note</string>
+    <string name="history_filter_all">All</string>
+    <string name="history_filter_fuel">Fuel</string>
+    <string name="history_filter_costs">Costs</string>
+    <string name="history_filter_income">Income</string>
+    <string name="history_no_match_title">Nothing matches</string>
+    <string name="history_no_match_body">Try another filter or search word.</string>
+    <string name="history_clear_filters">Clear filters</string>
 </resources>

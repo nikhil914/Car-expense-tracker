@@ -3,6 +3,29 @@
 package ae.sayyara.app.ui.screens.history
 
 import ae.sayyara.app.ui.components.CategoryIcon
+import ae.sayyara.app.ui.components.TabularMetricText
+import ae.sayyara.app.ui.theme.MetricSize
+import ae.sayyara.app.ui.theme.color
+import ae.sayyara.core.model.YearMonth
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
 import ae.sayyara.app.ui.components.PillBadge
 import ae.sayyara.app.ui.components.TintedIcon
 import ae.sayyara.app.ui.theme.badgeColor
@@ -75,9 +98,36 @@ fun HistoryScreen(
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
+    var searching by rememberSaveable { mutableStateOf(false) }
 
     Scaffold(
-        topBar = { TopAppBar(title = { Text(stringResource(R.string.nav_history)) }) },
+        topBar = {
+            Column(Modifier.background(MaterialTheme.colorScheme.background)) {
+                TopAppBar(
+                    title = {
+                        if (searching) {
+                            SearchField(state.query, vm::setQuery)
+                        } else {
+                            Text(stringResource(R.string.nav_history))
+                        }
+                    },
+                    actions = {
+                        if (state.hasAnyItems) {
+                            IconButton(onClick = {
+                                if (searching) vm.setQuery("")
+                                searching = !searching
+                            }) {
+                                Icon(
+                                    if (searching) Icons.Filled.Close else Icons.Filled.Search,
+                                    contentDescription = stringResource(if (searching) R.string.action_close else R.string.history_search),
+                                )
+                            }
+                        }
+                    },
+                )
+                if (state.hasAnyItems) FilterRow(state, vm::setFilter)
+            }
+        },
         snackbarHost = { SnackbarHost(snackbar) },
         floatingActionButton = {
             if (state.hasVehicle) {
@@ -91,58 +141,150 @@ fun HistoryScreen(
             state.loading -> Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator()
             }
-            state.items.isEmpty() -> EmptyState(
+            !state.hasAnyItems -> EmptyState(
                 title = stringResource(R.string.history_empty_title),
                 body = stringResource(R.string.history_empty_body),
+                modifier = Modifier.padding(padding),
+            )
+            state.items.isEmpty() -> EmptyState(
+                title = stringResource(R.string.history_no_match_title),
+                body = stringResource(R.string.history_no_match_body),
+                actionLabel = stringResource(R.string.history_clear_filters),
+                onAction = {
+                    vm.setFilter(HistoryFilter.All)
+                    vm.setQuery("")
+                    searching = false
+                },
                 modifier = Modifier.padding(padding),
             )
             else -> LazyColumn(
                 modifier = Modifier.fillMaxSize().padding(padding),
                 contentPadding = PaddingValues(bottom = 88.dp),
             ) {
-                // Revolut-style: one header per day, newest first.
                 val zone = java.time.ZoneId.of("Asia/Dubai")
-                val groups = state.items.groupBy { item ->
-                    val ts = when (item) {
-                        is TimelineItem.Fill -> item.event.timestamp
-                        is TimelineItem.Cost -> item.expense.timestamp
-                    }
-                    java.time.Instant.ofEpochMilli(ts.toEpochMilliseconds()).atZone(zone).toLocalDate()
-                }
-                groups.forEach { (day, dayItems) ->
-                    stickyHeader(key = "h-$day") {
-                        Text(
-                            fmt.date(kotlinx.datetime.LocalDate(day.year, day.monthValue, day.dayOfMonth)).uppercase(),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background)
-                                .padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 6.dp),
+                fun localDate(item: TimelineItem) =
+                    java.time.Instant.ofEpochMilli(item.timestamp.toEpochMilliseconds()).atZone(zone).toLocalDate()
+                val byMonth = state.items.groupBy { java.time.YearMonth.from(localDate(it)) }
+                byMonth.forEach { (ym, monthItems) ->
+                    item(key = "m-$ym") {
+                        MonthHeader(
+                            fmt.monthLong(YearMonth(ym.year, ym.monthValue)),
+                            fmt.aed(monthItems.sumOf { it.signedAed }),
+                            count = monthItems.size,
                         )
                     }
-                    items(dayItems, key = { it.key }) { item ->
-                        SwipeToDeleteRow(
-                            onDelete = {
-                                vm.delete(item)
-                                scope.launch {
-                                    snackbar.currentSnackbarData?.dismiss()
-                                    val result = snackbar.showSnackbar(
-                                        message = context.getString(R.string.history_deleted),
-                                        actionLabel = context.getString(R.string.action_undo),
-                                        duration = SnackbarDuration.Long,
-                                    )
-                                    if (result == SnackbarResult.ActionPerformed) vm.undoDelete(item)
+                    // Revolut-style: one header per day, newest first.
+                    monthItems.groupBy { localDate(it) }.forEach { (day, dayItems) ->
+                        stickyHeader(key = "h-$day") {
+                            Text(
+                                fmt.date(kotlinx.datetime.LocalDate(day.year, day.monthValue, day.dayOfMonth)).uppercase(),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background)
+                                    .padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 6.dp),
+                            )
+                        }
+                        items(dayItems, key = { it.key }) { item ->
+                            SwipeToDeleteRow(
+                                onDelete = {
+                                    vm.delete(item)
+                                    scope.launch {
+                                        snackbar.currentSnackbarData?.dismiss()
+                                        val result = snackbar.showSnackbar(
+                                            message = context.getString(R.string.history_deleted),
+                                            actionLabel = context.getString(R.string.action_undo),
+                                            duration = SnackbarDuration.Long,
+                                        )
+                                        if (result == SnackbarResult.ActionPerformed) vm.undoDelete(item)
+                                    }
+                                },
+                            ) {
+                                when (item) {
+                                    is TimelineItem.Fill -> FillRow(item, fmt) { onEditFill(item.event.id) }
+                                    is TimelineItem.Cost -> ExpenseRow(item, fmt) { onEditExpense(item.expense.id) }
                                 }
-                            },
-                        ) {
-                            when (item) {
-                                is TimelineItem.Fill -> FillRow(item, fmt) { onEditFill(item.event.id) }
-                                is TimelineItem.Cost -> ExpenseRow(item, fmt) { onEditExpense(item.expense.id) }
                             }
                         }
                     }
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun SearchField(query: String, onQuery: (String) -> Unit) {
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(Unit) { focus.requestFocus() }
+    TextField(
+        value = query,
+        onValueChange = onQuery,
+        placeholder = { Text(stringResource(R.string.history_search_hint), maxLines = 1) },
+        singleLine = true,
+        colors = TextFieldDefaults.colors(
+            focusedContainerColor = Color.Transparent,
+            unfocusedContainerColor = Color.Transparent,
+            focusedIndicatorColor = Color.Transparent,
+            unfocusedIndicatorColor = Color.Transparent,
+        ),
+        modifier = Modifier.fillMaxWidth().focusRequester(focus),
+    )
+}
+
+@Composable
+private fun FilterRow(state: HistoryState, onFilter: (HistoryFilter) -> Unit) {
+    val options = buildList {
+        add(HistoryFilter.All)
+        add(HistoryFilter.Fuel)
+        add(HistoryFilter.Costs)
+        if (state.hasIncome) add(HistoryFilter.Income)
+        state.categories.forEach { add(HistoryFilter.Category(it)) }
+    }
+    LazyRow(
+        contentPadding = PaddingValues(horizontal = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
+    ) {
+        items(options, key = { it.toString() }) { option ->
+            FilterChip(
+                selected = state.filter == option,
+                onClick = { onFilter(if (state.filter == option) HistoryFilter.All else option) },
+                label = {
+                    Text(
+                        when (option) {
+                            HistoryFilter.All -> stringResource(R.string.history_filter_all)
+                            HistoryFilter.Fuel -> stringResource(R.string.history_filter_fuel)
+                            HistoryFilter.Costs -> stringResource(R.string.history_filter_costs)
+                            HistoryFilter.Income -> stringResource(R.string.history_filter_income)
+                            is HistoryFilter.Category -> stringResource(option.key.labelRes())
+                        },
+                        maxLines = 1,
+                    )
+                },
+                leadingIcon = (option as? HistoryFilter.Category)?.let { c ->
+                    { Box(Modifier.size(8.dp).clip(CircleShape).background(c.key.color())) }
+                },
+                modifier = Modifier.heightIn(min = 40.dp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun MonthHeader(month: String, total: String, count: Int) {
+    Row(
+        Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(month, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                pluralStringResource(R.plurals.history_entries, count, count),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        TabularMetricText(total, size = MetricSize.Small)
     }
 }
 
