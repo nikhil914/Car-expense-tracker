@@ -3,10 +3,40 @@
 package ae.sayyara.app.ui.screens.stats
 
 import ae.sayyara.app.R
+import ae.sayyara.app.platform.PeriodReport
+import ae.sayyara.app.platform.PeriodReportPdf
+import android.content.Context
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.PictureAsPdf
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+import kotlin.time.Clock
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import ae.sayyara.app.ui.appViewModel
 import ae.sayyara.app.ui.common.economyValue
 import ae.sayyara.app.ui.common.forStore
 import ae.sayyara.app.ui.common.labelRes
+import ae.sayyara.app.ui.components.CategoryIcon
+import ae.sayyara.app.ui.components.PillBadge
+import ae.sayyara.app.ui.theme.tabular
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.style.TextOverflow
+import kotlin.math.abs
 import ae.sayyara.app.ui.components.ChartLegend
 import ae.sayyara.app.ui.components.ChartPoint
 import ae.sayyara.app.ui.components.ChoiceChips
@@ -59,18 +89,92 @@ interface StatsActions {
 fun StatsScreen() {
     val vm = appViewModel { StatsViewModel(it.container, it.settings) }
     val state by vm.state.collectAsStateWithLifecycle()
-    StatsContent(state, vm)
+    val context = LocalContext.current
+    val fmt = rememberUiFormatter()
+    val scope = rememberCoroutineScope()
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val exporter = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")) { uri ->
+        if (uri != null) {
+            val report = buildReport(context, state, fmt, rtl)
+            scope.launch {
+                val ok = runCatching {
+                    withContext(Dispatchers.IO) {
+                        context.contentResolver.openOutputStream(uri)?.use { PeriodReportPdf.write(report, it) }
+                            ?: error("no stream")
+                    }
+                }.isSuccess
+                Toast.makeText(context, if (ok) R.string.report_done else R.string.report_failed, Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+    StatsContent(state, vm, onExportPdf = {
+        val name = state.vehicleName.filter { it.isLetterOrDigit() }.ifEmpty { "car" }
+        exporter.launch("sayyara-report-$name.pdf")
+    })
+}
+
+/** Builds the localised PDF content for the period currently shown. */
+private fun buildReport(context: Context, state: StatsState, fmt: UiFormatter, rtl: Boolean): PeriodReport {
+    val unit = state.settings.economyUnit.forStore(state.storeKind)
+    val missing = context.getString(R.string.value_missing)
+    val period = context.getString(state.period.labelRes())
+    val months = state.months
+    val range = if (months.isEmpty()) period else "${fmt.monthLong(months.first().month)} – ${fmt.monthLong(months.last().month)}"
+    return PeriodReport(
+        title = context.getString(R.string.report_title),
+        subtitle = listOfNotNull(state.vehicleName, state.plate, range).joinToString(" · "),
+        generated = context.getString(R.string.report_generated, fmt.date(Clock.System.now())),
+        summary = listOf(
+            context.getString(R.string.stats_total_spend) to fmt.aed(state.totalAed),
+            context.getString(R.string.stats_distance) to "${fmt.integer(state.totalKm)} ${context.getString(R.string.unit_km)}",
+            context.getString(R.string.dashboard_average) to (state.averagePer100km?.takeIf { it > 0 }
+                ?.let { "${fmt.number(economyValue(it, unit), 1)} ${context.getString(unit.labelRes())}" } ?: missing),
+            context.getString(R.string.stats_cost_per_km) to (state.costPerKmAed?.let { fmt.aed(it) } ?: missing),
+        ),
+        categoryHeader = Triple(context.getString(R.string.stats_by_category), context.getString(R.string.report_col_share), context.getString(R.string.report_col_amount)),
+        categories = state.breakdown.map {
+            Triple(context.getString(it.category.labelRes()), "${fmt.number(it.share * 100, 0)}%", fmt.aed(it.aed))
+        },
+        monthHeader = listOf(
+            context.getString(R.string.report_by_month),
+            context.getString(R.string.report_col_month),
+            context.getString(R.string.unit_km),
+            context.getString(R.string.report_col_fuel),
+            context.getString(R.string.report_col_other),
+            context.getString(R.string.report_col_total),
+            context.getString(R.string.stats_cost_per_km),
+        ),
+        months = months.reversed().map { m ->
+            listOf(
+                fmt.monthLong(m.month),
+                fmt.integer(m.km),
+                fmt.integer(m.fuelAed),
+                fmt.integer(m.expensesAed.values.sum()),
+                fmt.integer(m.totalAed),
+                m.costPerKmAed?.let { fmt.number(it, 2) } ?: missing,
+            )
+        },
+        footer = context.getString(R.string.report_footer),
+        rtl = rtl,
+    )
 }
 
 /** Stateless Stats screen; previewable. */
 @Composable
-fun StatsContent(state: StatsState, actions: StatsActions) {
+fun StatsContent(state: StatsState, actions: StatsActions, onExportPdf: (() -> Unit)? = null) {
     val fmt = rememberUiFormatter()
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.nav_stats)) },
+                actions = {
+                    if (onExportPdf != null && state.hasVehicle && state.months.isNotEmpty()) {
+                        IconButton(onClick = onExportPdf) {
+                            Icon(Icons.Filled.PictureAsPdf, contentDescription = stringResource(R.string.report_export))
+                        }
+                    }
+                },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
             )
         },
@@ -98,6 +202,8 @@ fun StatsContent(state: StatsState, actions: StatsActions) {
                     )
                 }
                 item { SummaryCard(state, fmt) }
+                item { InsightsCard(state, fmt) }
+                item { BreakdownCard(state, fmt) }
                 item { ConsumptionCard(state, fmt) }
                 item { SpendCard(state, fmt) }
                 item { CostPerKmCard(state, fmt) }
@@ -139,6 +245,99 @@ private fun SummaryCard(state: StatsState, fmt: UiFormatter) {
                 Modifier.weight(1f),
                 unit = state.costPerKmAed?.let { aed },
             )
+        }
+    }
+}
+
+@Composable
+private fun InsightsCard(state: StatsState, fmt: UiFormatter) {
+    val i = state.insights ?: return
+    val unit = state.settings.economyUnit.forStore(state.storeKind)
+    val tiles = buildList<Triple<String, String, String?>> {
+        i.bestEconomy?.let {
+            add(Triple(stringResource(R.string.insight_best_economy), fmt.monthLong(it.month), "${fmt.number(economyValue(it.value, unit), 1)} ${stringResource(unit.labelRes())}"))
+        }
+        i.priciestMonth?.let {
+            add(Triple(stringResource(R.string.insight_priciest_month), fmt.monthLong(it.month), fmt.aed(it.value)))
+        }
+        i.averageMonthlyAed?.let {
+            add(Triple(stringResource(R.string.insight_average_month), fmt.aed(it), null))
+        }
+    }
+    if (tiles.isEmpty() && i.changeVsPrevious == null) return
+    SayyaraCard {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Overline(stringResource(R.string.insight_title), Modifier.weight(1f))
+            i.changeVsPrevious?.let { change ->
+                val up = change > 0
+                PillBadge(
+                    stringResource(
+                        if (up) R.string.insight_vs_previous_up else R.string.insight_vs_previous_down,
+                        fmt.number(abs(change) * 100, 0),
+                    ),
+                    color = if (up) SayyaraTheme.colors.warning else SayyaraTheme.colors.success,
+                )
+            }
+        }
+        tiles.forEach { (label, value, detail) ->
+            Row(
+                Modifier.fillMaxWidth()
+                    .background(SayyaraTheme.colors.nested, MaterialTheme.shapes.medium)
+                    .heightIn(min = 48.dp)
+                    .padding(horizontal = 14.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(value, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+                if (detail != null) {
+                    Text(detail, style = MaterialTheme.typography.titleSmall.tabular(), color = MaterialTheme.colorScheme.primary, maxLines = 1)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun BreakdownCard(state: StatsState, fmt: UiFormatter) {
+    SayyaraCard {
+        Overline(stringResource(R.string.stats_by_category))
+        if (state.breakdown.isEmpty()) {
+            Text(
+                stringResource(R.string.stats_by_category_empty),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            return@SayyaraCard
+        }
+        state.breakdown.forEach { share ->
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    CategoryIcon(share.category, size = 32.dp)
+                    Text(
+                        stringResource(share.category.labelRes()),
+                        style = MaterialTheme.typography.bodyMedium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Text(
+                        "${fmt.number(share.share * 100, 0)}%",
+                        style = MaterialTheme.typography.labelMedium.tabular(),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                    )
+                    Text(fmt.aed(share.aed), style = MaterialTheme.typography.titleSmall.tabular(), maxLines = 1)
+                }
+                Box(Modifier.fillMaxWidth().height(6.dp).clip(CircleShape).background(SayyaraTheme.colors.nested)) {
+                    Box(
+                        Modifier.fillMaxWidth(share.share.toFloat().coerceIn(0.02f, 1f)).fillMaxHeight()
+                            .clip(CircleShape).background(share.category.color()),
+                    )
+                }
+            }
         }
     }
 }

@@ -2,6 +2,7 @@ package ae.sayyara.app.ui.navigation
 
 import ae.sayyara.app.R
 import ae.sayyara.app.ui.screens.home.HomeScreen
+import ae.sayyara.app.ui.screens.backup.BackupScreen
 import ae.sayyara.app.ui.screens.fill.AddFillUpSheet
 import ae.sayyara.app.ui.screens.expense.AddExpenseSheet
 import ae.sayyara.app.ui.screens.expense.ExpenseSheetRequest
@@ -126,6 +127,7 @@ fun AppNavHost(onboardingDone: Boolean, pendingLink: DeepLinkAction?, onLinkHand
                 MoreScreen(
                     onVehicles = { nav.navigate(VehiclesRoute) }, onReminders = { nav.navigate(RemindersRoute) },
                     onRoute = { nav.navigate(RouteCostRoute) }, onImport = { nav.navigate(ImportRoute()) },
+                    onBackup = { nav.navigate(BackupRoute) },
                     onSettings = { nav.navigate(SettingsRoute) }, onAbout = { nav.navigate(AboutRoute) },
                 )
             }
@@ -139,7 +141,14 @@ fun AppNavHost(onboardingDone: Boolean, pendingLink: DeepLinkAction?, onLinkHand
             composable<VehiclesRoute> { VehiclesScreen(onBack = { nav.popBackStack() }, onEdit = { nav.navigate(VehicleEditRoute(it)) }) }
             composable<VehicleEditRoute> { e -> VehicleEditScreen(e.toRoute<VehicleEditRoute>().vehicleId, onDone = { nav.popBackStack() }) }
             composable<ImportRoute> { e -> ImportScreen(e.toRoute<ImportRoute>().uri, onBack = { nav.popBackStack() }) }
-            composable<SettingsRoute> { SettingsScreen(onBack = { nav.popBackStack() }) }
+            composable<SettingsRoute> {
+                SettingsScreen(
+                    onBack = { nav.popBackStack() },
+                    onBackup = { nav.navigate(BackupRoute) },
+                    onImport = { nav.navigate(ImportRoute()) },
+                )
+            }
+            composable<BackupRoute> { BackupScreen(onBack = { nav.popBackStack() }) }
             composable<AboutRoute> { AboutScreen(onBack = { nav.popBackStack() }) }
         }
     }

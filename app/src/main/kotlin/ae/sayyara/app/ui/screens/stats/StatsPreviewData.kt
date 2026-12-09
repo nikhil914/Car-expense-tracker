@@ -3,6 +3,7 @@ package ae.sayyara.app.ui.screens.stats
 import ae.sayyara.app.ui.settings.UiSettings
 import ae.sayyara.core.consumption.EconomyUnit
 import ae.sayyara.core.consumption.MonthlyStat
+import ae.sayyara.core.insights.Insights
 import ae.sayyara.core.model.EnergyStoreKind
 import ae.sayyara.core.model.ExpenseCategoryKey
 import ae.sayyara.core.model.FuelGrade
@@ -48,6 +49,10 @@ object StatsPreviewData {
             totalKm = totalKm,
             averagePer100km = 100 / 11.1,
             costPerKmAed = totalAed / totalKm,
+            breakdown = Insights.categoryBreakdown(monthly),
+            insights = Insights.period(monthly.map { it.copy(per100km = 100 / (10.5 + it.month.month % 3)) }, monthly.map { it.copy(totalAed = it.totalAed * 0.9) }),
+            vehicleName = "Patrol",
+            plate = "D 48213",
         )
     }
 }

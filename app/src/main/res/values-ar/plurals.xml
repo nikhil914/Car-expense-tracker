@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="history_entries">
+        <item quantity="zero">لا توجد إدخالات</item>
+        <item quantity="one">إدخال واحد</item>
+        <item quantity="two">إدخالان</item>
+        <item quantity="few">%d إدخالات</item>
+        <item quantity="many">%d إدخالًا</item>
+        <item quantity="other">%d إدخال</item>
+    </plurals>
+</resources>
