@@ -320,4 +320,12 @@
     <string name="history_no_match_title">لا توجد نتائج</string>
     <string name="history_no_match_body">جرّب فلترًا أو كلمة بحث أخرى.</string>
     <string name="history_clear_filters">مسح الفلاتر</string>
+    <string name="insight_title">أبرز النقاط</string>
+    <string name="insight_best_economy">أفضل استهلاك</string>
+    <string name="insight_priciest_month">الشهر الأعلى تكلفة</string>
+    <string name="insight_average_month">المتوسط الشهري</string>
+    <string name="insight_vs_previous_up">▲ %1$s%% مقارنة بالسابق</string>
+    <string name="insight_vs_previous_down">▼ %1$s%% مقارنة بالسابق</string>
+    <string name="stats_by_category">أين ذهبت الأموال</string>
+    <string name="stats_by_category_empty">لا توجد مصاريف في هذه الفترة بعد.</string>
 </resources>

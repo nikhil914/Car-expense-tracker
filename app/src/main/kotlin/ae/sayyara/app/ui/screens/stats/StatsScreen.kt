@@ -7,6 +7,18 @@ import ae.sayyara.app.ui.appViewModel
 import ae.sayyara.app.ui.common.economyValue
 import ae.sayyara.app.ui.common.forStore
 import ae.sayyara.app.ui.common.labelRes
+import ae.sayyara.app.ui.components.CategoryIcon
+import ae.sayyara.app.ui.components.PillBadge
+import ae.sayyara.app.ui.theme.tabular
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.style.TextOverflow
+import kotlin.math.abs
 import ae.sayyara.app.ui.components.ChartLegend
 import ae.sayyara.app.ui.components.ChartPoint
 import ae.sayyara.app.ui.components.ChoiceChips
@@ -98,6 +110,8 @@ fun StatsContent(state: StatsState, actions: StatsActions) {
                     )
                 }
                 item { SummaryCard(state, fmt) }
+                item { InsightsCard(state, fmt) }
+                item { BreakdownCard(state, fmt) }
                 item { ConsumptionCard(state, fmt) }
                 item { SpendCard(state, fmt) }
                 item { CostPerKmCard(state, fmt) }
@@ -139,6 +153,99 @@ private fun SummaryCard(state: StatsState, fmt: UiFormatter) {
                 Modifier.weight(1f),
                 unit = state.costPerKmAed?.let { aed },
             )
+        }
+    }
+}
+
+@Composable
+private fun InsightsCard(state: StatsState, fmt: UiFormatter) {
+    val i = state.insights ?: return
+    val unit = state.settings.economyUnit.forStore(state.storeKind)
+    val tiles = buildList<Triple<String, String, String?>> {
+        i.bestEconomy?.let {
+            add(Triple(stringResource(R.string.insight_best_economy), fmt.monthLong(it.month), "${fmt.number(economyValue(it.value, unit), 1)} ${stringResource(unit.labelRes())}"))
+        }
+        i.priciestMonth?.let {
+            add(Triple(stringResource(R.string.insight_priciest_month), fmt.monthLong(it.month), fmt.aed(it.value)))
+        }
+        i.averageMonthlyAed?.let {
+            add(Triple(stringResource(R.string.insight_average_month), fmt.aed(it), null))
+        }
+    }
+    if (tiles.isEmpty() && i.changeVsPrevious == null) return
+    SayyaraCard {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Overline(stringResource(R.string.insight_title), Modifier.weight(1f))
+            i.changeVsPrevious?.let { change ->
+                val up = change > 0
+                PillBadge(
+                    stringResource(
+                        if (up) R.string.insight_vs_previous_up else R.string.insight_vs_previous_down,
+                        fmt.number(abs(change) * 100, 0),
+                    ),
+                    color = if (up) SayyaraTheme.colors.warning else SayyaraTheme.colors.success,
+                )
+            }
+        }
+        tiles.forEach { (label, value, detail) ->
+            Row(
+                Modifier.fillMaxWidth()
+                    .background(SayyaraTheme.colors.nested, MaterialTheme.shapes.medium)
+                    .heightIn(min = 48.dp)
+                    .padding(horizontal = 14.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(value, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+                if (detail != null) {
+                    Text(detail, style = MaterialTheme.typography.titleSmall.tabular(), color = MaterialTheme.colorScheme.primary, maxLines = 1)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun BreakdownCard(state: StatsState, fmt: UiFormatter) {
+    SayyaraCard {
+        Overline(stringResource(R.string.stats_by_category))
+        if (state.breakdown.isEmpty()) {
+            Text(
+                stringResource(R.string.stats_by_category_empty),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            return@SayyaraCard
+        }
+        state.breakdown.forEach { share ->
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    CategoryIcon(share.category, size = 32.dp)
+                    Text(
+                        stringResource(share.category.labelRes()),
+                        style = MaterialTheme.typography.bodyMedium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Text(
+                        "${fmt.number(share.share * 100, 0)}%",
+                        style = MaterialTheme.typography.labelMedium.tabular(),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                    )
+                    Text(fmt.aed(share.aed), style = MaterialTheme.typography.titleSmall.tabular(), maxLines = 1)
+                }
+                Box(Modifier.fillMaxWidth().height(6.dp).clip(CircleShape).background(SayyaraTheme.colors.nested)) {
+                    Box(
+                        Modifier.fillMaxWidth(share.share.toFloat().coerceIn(0.02f, 1f)).fillMaxHeight()
+                            .clip(CircleShape).background(share.category.color()),
+                    )
+                }
+            }
         }
     }
 }

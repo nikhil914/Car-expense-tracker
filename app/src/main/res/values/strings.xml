@@ -321,4 +321,12 @@
     <string name="history_no_match_title">Nothing matches</string>
     <string name="history_no_match_body">Try another filter or search word.</string>
     <string name="history_clear_filters">Clear filters</string>
+    <string name="insight_title">Highlights</string>
+    <string name="insight_best_economy">Best economy</string>
+    <string name="insight_priciest_month">Most expensive month</string>
+    <string name="insight_average_month">Average per month</string>
+    <string name="insight_vs_previous_up">▲ %1$s%% vs previous</string>
+    <string name="insight_vs_previous_down">▼ %1$s%% vs previous</string>
+    <string name="stats_by_category">Where the money went</string>
+    <string name="stats_by_category_empty">No spending in this period yet.</string>
 </resources>
