@@ -377,4 +377,17 @@
     <string name="settings_budget">Budget per month</string>
     <string name="settings_budget_help">All running costs for the selected car. Leave empty to turn off.</string>
     <string name="settings_budget_invalid">Enter a whole amount above zero</string>
+    <string name="report_title">Car running cost report</string>
+    <string name="report_generated">Generated %1$s with Sayyara</string>
+    <string name="report_col_share">Share</string>
+    <string name="report_col_amount">Amount</string>
+    <string name="report_by_month">By month</string>
+    <string name="report_col_month">Month</string>
+    <string name="report_col_fuel">Fuel AED</string>
+    <string name="report_col_other">Other AED</string>
+    <string name="report_col_total">Total AED</string>
+    <string name="report_footer">Economy is distance-weighted from full tank to full tank. Income is subtracted from other costs.</string>
+    <string name="report_export">Export PDF report</string>
+    <string name="report_done">Report saved</string>
+    <string name="report_failed">Could not save the report</string>
 </resources>

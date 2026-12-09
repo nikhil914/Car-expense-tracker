@@ -376,4 +376,17 @@
     <string name="settings_budget">الميزانية الشهرية</string>
     <string name="settings_budget_help">كل تكاليف التشغيل للسيارة المختارة. اتركه فارغًا لإيقافه.</string>
     <string name="settings_budget_invalid">أدخل مبلغًا صحيحًا أكبر من صفر</string>
+    <string name="report_title">تقرير تكاليف تشغيل السيارة</string>
+    <string name="report_generated">أُنشئ في %1$s بواسطة سيّارة</string>
+    <string name="report_col_share">النسبة</string>
+    <string name="report_col_amount">المبلغ</string>
+    <string name="report_by_month">حسب الشهر</string>
+    <string name="report_col_month">الشهر</string>
+    <string name="report_col_fuel">الوقود درهم</string>
+    <string name="report_col_other">أخرى درهم</string>
+    <string name="report_col_total">المجموع درهم</string>
+    <string name="report_footer">الاستهلاك محسوب حسب المسافة من خزان ممتلئ إلى خزان ممتلئ. يُطرح الدخل من التكاليف الأخرى.</string>
+    <string name="report_export">تصدير تقرير PDF</string>
+    <string name="report_done">تم حفظ التقرير</string>
+    <string name="report_failed">تعذّر حفظ التقرير</string>
 </resources>
