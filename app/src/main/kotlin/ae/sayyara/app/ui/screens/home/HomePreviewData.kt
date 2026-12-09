@@ -2,6 +2,7 @@ package ae.sayyara.app.ui.screens.home
 
 import ae.sayyara.app.ui.settings.UiSettings
 import ae.sayyara.core.consumption.EconomyUnit
+import ae.sayyara.core.insights.Insights
 import ae.sayyara.core.model.Emirate
 import ae.sayyara.core.model.EnergyStoreKind
 import ae.sayyara.core.model.ExpenseCategoryKey
@@ -56,6 +57,7 @@ object HomePreviewData {
                 ExpenseCategoryKey.PARKING to 96.0,
                 ExpenseCategoryKey.DARB to 48.0,
             ),
+            budget = Insights.budget(1500.0, 1240.0, dayOfMonth = 20, daysInMonth = 30),
             priceGrade = FuelGrade.SPECIAL_95,
             priceNow = PriceQuote(YearMonth(2026, 11), FuelGrade.SPECIAL_95, 4.04, QuoteStatus.FINAL),
             pricePrevious = PriceQuote(YearMonth(2026, 10), FuelGrade.SPECIAL_95, 4.28, QuoteStatus.FINAL),

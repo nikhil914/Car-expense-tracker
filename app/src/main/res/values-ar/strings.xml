@@ -308,4 +308,7 @@
     <string name="route_section_when">المغادرة</string>
     <string name="route_section_car">السيارة</string>
     <string name="route_section_trip">الرحلة</string>
+    <string name="budget_left">متبقٍ %1$s من %2$s</string>
+    <string name="budget_over">تجاوزت الميزانية بمقدار %1$s</string>
+    <string name="budget_projected">≈ %1$s بنهاية الشهر</string>
 </resources>

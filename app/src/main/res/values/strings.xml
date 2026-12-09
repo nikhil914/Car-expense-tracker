@@ -309,4 +309,7 @@
     <string name="route_section_when">Departure</string>
     <string name="route_section_car">Car</string>
     <string name="route_section_trip">Trip</string>
+    <string name="budget_left">%1$s left of %2$s</string>
+    <string name="budget_over">Over budget by %1$s</string>
+    <string name="budget_projected">≈ %1$s by month end</string>
 </resources>

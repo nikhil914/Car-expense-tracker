@@ -9,6 +9,8 @@ import ae.sayyara.app.ui.settings.UiSettingsStore
 import ae.sayyara.core.consumption.ConsumptionEngine
 import ae.sayyara.core.consumption.Stats
 import ae.sayyara.core.consumption.averageSegments
+import ae.sayyara.core.insights.BudgetProjection
+import ae.sayyara.core.insights.Insights
 import ae.sayyara.core.model.EnergyStoreKind
 import ae.sayyara.core.model.ExpenseCategoryKey
 import ae.sayyara.core.model.FuelGrade
@@ -55,6 +57,7 @@ data class HomeUiState(
     val month: YearMonth? = null,
     val monthTotalAed: Double = 0.0,
     val monthBreakdown: List<Pair<ExpenseCategoryKey, Double>> = emptyList(),
+    val budget: BudgetProjection? = null,
     val priceGrade: FuelGrade? = null,
     val priceNow: PriceQuote? = null,
     val pricePrevious: PriceQuote? = null,
@@ -149,6 +152,10 @@ class HomeViewModel(
             month = month,
             monthTotalAed = thisMonth?.totalAed ?: 0.0,
             monthBreakdown = breakdown,
+            budget = ui.monthlyBudgetAed?.let { b ->
+                val days = java.time.YearMonth.of(today.year, month.month).lengthOfMonth()
+                Insights.budget(b, thisMonth?.totalAed ?: 0.0, today.day, days)
+            },
             priceGrade = grade,
             priceNow = priceNow,
             pricePrevious = pricePrev?.takeIf { it.month != priceNow?.month },

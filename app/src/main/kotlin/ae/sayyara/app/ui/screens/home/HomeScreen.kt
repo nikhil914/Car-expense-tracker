@@ -24,6 +24,8 @@ import ae.sayyara.app.ui.theme.badgeColor
 import ae.sayyara.app.ui.theme.color
 import ae.sayyara.app.ui.settings.ThemeMode
 import ae.sayyara.core.consumption.EconomyUnit
+import ae.sayyara.core.insights.BudgetProjection
+import ae.sayyara.core.insights.BudgetStatus
 import ae.sayyara.core.model.Emirate
 import ae.sayyara.core.model.EnergyStoreKind
 import ae.sayyara.core.model.ExpenseCategoryKey
@@ -334,6 +336,7 @@ private fun MonthSpendCard(state: HomeUiState, fmt: UiFormatter) {
                 ?: stringResource(R.string.dashboard_month_spend_plain),
         )
         TabularMetricText(fmt.aed(state.monthTotalAed), size = MetricSize.Large)
+        state.budget?.let { BudgetBar(it, fmt) }
         val positive = state.monthBreakdown.filter { it.second > 0 }
         if (positive.isEmpty()) {
             Text(
@@ -355,6 +358,44 @@ private fun MonthSpendCard(state: HomeUiState, fmt: UiFormatter) {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             positive.forEach { (cat, aed) ->
                 CategoryIconPill(cat, Modifier.fillMaxWidth(), amount = fmt.aed(aed))
+            }
+        }
+    }
+}
+
+@Composable
+private fun BudgetBar(budget: BudgetProjection, fmt: UiFormatter) {
+    val colors = SayyaraTheme.colors
+    val tint = when (budget.status) {
+        BudgetStatus.ON_TRACK -> colors.success
+        BudgetStatus.WATCH -> colors.warning
+        BudgetStatus.OVER -> colors.alert
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        LinearProgressIndicator(
+            progress = { budget.fraction.toFloat().coerceIn(0f, 1f) },
+            modifier = Modifier.fillMaxWidth().height(8.dp).clip(CircleShape),
+            color = tint,
+            trackColor = colors.nested,
+        )
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                if (budget.remainingAed >= 0) {
+                    stringResource(R.string.budget_left, fmt.aed(budget.remainingAed), fmt.aed(budget.budgetAed))
+                } else {
+                    stringResource(R.string.budget_over, fmt.aed(-budget.remainingAed))
+                },
+                style = MaterialTheme.typography.bodySmall,
+                color = if (budget.status == BudgetStatus.OVER) colors.alert else MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
+            if (budget.status != BudgetStatus.OVER) {
+                PillBadge(
+                    stringResource(R.string.budget_projected, fmt.aed(budget.projectedAed)),
+                    color = tint,
+                )
             }
         }
     }
@@ -483,7 +524,6 @@ fun ReminderDueRow(
                         modifier = Modifier.fillMaxWidth().height(4.dp).clip(CircleShape),
                         color = tint,
                         trackColor = MaterialTheme.colorScheme.outlineVariant,
-                        drawStopIndicator = {},
                     )
                 }
             }
