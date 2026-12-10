@@ -90,21 +90,19 @@ jobs:
           ls -l dist
 
       - name: Verify signatures
+        env:
+          RELEASE_SHA256: b13ea40b6b25b1443a92f669da915ee0fc40b23f84a3c63e46e15b18ff71bf55
         run: |
-          for f in dist/*.apk; do
+          apksigner=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          for f in dist/*.apk dist/*.aab; do
             echo "== $f"
-            "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs "$f" | grep -E "Signer #1 certificate (DN|SHA-256)"
-          done
-          for f in dist/*.apk; do
-            if "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs "$f" | grep -q "CN=Android Debug"; then
-              echo "::error::$f is debug-signed"; exit 1
-            fi
-          done
-          for f in dist/*.aab; do
-            echo "== $f"
-            keytool -printcert -jarfile "$f" | grep -E "Owner|SHA256"
-            if keytool -printcert -jarfile "$f" | grep -q "CN=Android Debug"; then
-              echo "::error::$f is debug-signed"; exit 1
+            case "$f" in
+              *.apk) out=$("$apksigner" verify --print-certs "$f" 2>&1) || { echo "$out"; exit 1; } ;;
+              *.aab) out=$(keytool -printcert -jarfile "$f" 2>&1) || { echo "$out"; exit 1; } ;;
+            esac
+            echo "$out" | grep -iE "certificate (DN|SHA-256)|Owner:|SHA256:" || true
+            if ! echo "$out" | tr -d ':' | tr '[:upper:]' '[:lower:]' | grep -q "$RELEASE_SHA256"; then
+              echo "::error::$f is not signed with the release key"; exit 1
             fi
           done
 
