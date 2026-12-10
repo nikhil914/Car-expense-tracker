@@ -7,7 +7,7 @@ plugins {
 
 android {
     namespace = "ae.sayyara.app"
-    compileSdk = 37
+    compileSdk { version = release(37) { minorApiLevel = 2 } }
     defaultConfig {
         applicationId = "ae.sayyara.app"
         minSdk = 26

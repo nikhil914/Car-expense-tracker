@@ -4,7 +4,7 @@ plugins {
 
 android {
     namespace = "ae.sayyara.automotive"
-    compileSdk = 37
+    compileSdk { version = release(37) { minorApiLevel = 2 } }
     defaultConfig {
         applicationId = "ae.sayyara.app" // same package as phone app; separate AAOS APK/track
         minSdk = 29

@@ -29,7 +29,7 @@ Sayyara is a Fuelio alternative for UAE drivers. It covers:
 ## Build setup
 - `settings.gradle.kts` includes `:app` and `:automotive` only when an Android SDK is present.
 - With an SDK, the root build file is `build.android.gradle.kts`, which declares every plugin in one place so AGP and the Kotlin plugin share a classloader. Without one, it is `build.gradle.kts` (core only).
-- Gradle 9.9.4 runs through the wrapper. AGP 9.5.3 with built-in Kotlin (no `kotlin-android` plugin), Kotlin 2.5.0, compileSdk/targetSdk 37.
+- Gradle 9.9.4 runs through the wrapper. AGP 9.5.3 with built-in Kotlin (no `kotlin-android` plugin), Kotlin 2.5.0, compileSdk 37.2, targetSdk 37.
 - JVM target is 21 for both Java and Kotlin.
 - Cloud sessions usually cannot download the Android SDK (`dl.google.com` is blocked), so **compile the Android modules on GitHub Actions**:
   - `.github/workflows/build.yml` runs on every push to `main`: core tests plus `assembleDebug` for both apps.
