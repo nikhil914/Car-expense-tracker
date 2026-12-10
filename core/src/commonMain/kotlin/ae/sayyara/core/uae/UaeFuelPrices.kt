@@ -17,57 +17,44 @@ import kotlinx.serialization.json.Json
  */
 object UaeFuelPrices {
 
-    private const val DUBICARS = "https://www.dubicars.com/news/petrol-price-in-uae.html"
     private const val GN_HISTORY = "https://gulfnews.com/gold-forex/historical-fuel-rates"
-    private const val GN_JAN26 = "https://gulfnews.com/business/energy/uae-petrol-diesel-prices-for-january-2026-announced-1.500393811"
+    private const val GT_NOV25 = "https://www.gulftoday.ae/news/2025/10/31/uae-fuel-price-committee-announces-prices-for-november"
+    private const val GT_DEC25 = "https://www.gulftoday.ae/news/2025/11/30/uae-fuel-price-committee-announces-prices-for-december"
     private const val GT_FEB26 = "https://www.gulftoday.ae/news/2026/01/31/fuel-prices-from-february-2026-in-uae-announced"
     private const val WAM_MAR26 = "https://en.aletihad.ae/amp/news/business/4648017/uae-fuel-price-committee-announces-prices-for-march"
-    private const val GN_APR26 = "https://gulfnews.com/business/energy/uae-announces-petrol-and-diesel-prices-for-april-2026-1.500491487"
-    private const val DFL_JUN26 = "https://dubaifastliving.com/uae-fuel-prices-june-2026/"
-    private const val YM_OCT26 = "https://www.yallamotor.com/news/uae-fuel-prices-october-2026-analysis-55857"
-    private const val E247_OCT26 = "https://www.emirates247.com/uae/uae-fuel-prices-for-october-2026-announced/6171"
-    private const val KT_NOV26 = "https://www.khaleejtimes.com/business/energy/uae-petrol-diesel-prices-november-2026-announced"
+    private const val AE_MAY26 = "https://en.aletihad.ae/news/business/4662068/uae-fuel-price-committee-announces-prices-for-may-2026"
+    private const val TA_JUL26 = "https://tradearabia.com/News/464260/UAE-lowers-fuel-prices-for-July-2026"
 
     /*
-     * SEED PRICE TABLE, AED per litre, Nov 2025 .. Nov 2026.
+     * Seed price table, AED per litre incl. 5% VAT, Nov 2025 .. Dec 2026.
      *
-     * Source: research notes "uae_fuel_prices_route_cost.md" (5 Nov 2026), section 2. Every figure
-     * there was taken from WebSearch result snippets of news/aggregator sites (sourceUrl below);
-     * no WAM primary release page was read.
-     *
-     * !!! THESE FIGURES MUST BE CHECKED AGAINST THE WAM RELEASES ("UAE Fuel Price Committee
-     * !!! announces prices for <Month>") BEFORE THEY ARE TREATED AS PRODUCTION DATA.
-     *
-     * Status policy:
-     *  - Nov 2025 .. Mar 2026: VERIFIED in the sense that several independent outlets agree (Mar 2026
-     *    carries a WAM dateline via Aletihad). Still to be cross-checked against WAM.
-     *  - Apr 2026 .. Nov 2026: PROVISIONAL. The notes flag these as not solid: Apr diesel conflicts
-     *    (4.69 vs EZHire 4.62), May-Jul have missing grades, and the Nov WAM release was not seen.
-     *  - Missing grades are left ABSENT (May SP95; Jun SP95/EP91; Jul SP95/EP91). Never invent them.
+     * Checked 2026-12-05 against the Gulf News monthly history table (Jan-Dec 2026) and, per month,
+     * against a Fuel Price Committee release as republished by Gulf Today, Aletihad or TradeArabia
+     * (WAM pages do not render without JavaScript). Every figure agrees across at least two sources.
      */
     val seed: List<FuelPrice> = buildList {
-        fun row(y: Int, m: Int, s98: Double?, sp95: Double?, ep91: Double?, diesel: Double?, status: PriceStatus, src: String) {
+        fun row(y: Int, m: Int, s98: Double, sp95: Double, ep91: Double, diesel: Double, src: String) {
             val ym = YearMonth(y, m)
-            s98?.let { add(FuelPrice(ym, FuelGrade.SUPER_98, it, status, src)) }
-            sp95?.let { add(FuelPrice(ym, FuelGrade.SPECIAL_95, it, status, src)) }
-            ep91?.let { add(FuelPrice(ym, FuelGrade.E_PLUS_91, it, status, src)) }
-            diesel?.let { add(FuelPrice(ym, FuelGrade.DIESEL, it, status, src)) }
+            val st = PriceStatus.VERIFIED
+            add(FuelPrice(ym, FuelGrade.SUPER_98, s98, st, src))
+            add(FuelPrice(ym, FuelGrade.SPECIAL_95, sp95, st, src))
+            add(FuelPrice(ym, FuelGrade.E_PLUS_91, ep91, st, src))
+            add(FuelPrice(ym, FuelGrade.DIESEL, diesel, st, src))
         }
-        val v = PriceStatus.VERIFIED
-        val p = PriceStatus.PROVISIONAL
-        row(2025, 11, 2.63, 2.51, 2.44, 2.67, v, DUBICARS)
-        row(2025, 12, 2.70, 2.58, 2.51, 2.85, v, GN_HISTORY)
-        row(2026, 1, 2.53, 2.42, 2.34, 2.55, v, GN_JAN26)
-        row(2026, 2, 2.45, 2.33, 2.26, 2.52, v, GT_FEB26)
-        row(2026, 3, 2.59, 2.48, 2.40, 2.72, v, WAM_MAR26)
-        row(2026, 4, 3.39, 3.28, 3.20, 4.69, p, GN_APR26) // diesel: EZHire says 4.62
-        row(2026, 5, 3.66, null, 3.48, 4.69, p, GN_HISTORY) // SP95 not found
-        row(2026, 6, 3.95, null, null, 4.33, p, DFL_JUN26) // SP95, EP91 not found
-        row(2026, 7, 3.40, null, null, 3.60, p, GN_HISTORY) // SP95, EP91 not found
-        row(2026, 8, 3.60, 3.49, 3.41, 3.80, p, YM_OCT26)
-        row(2026, 9, 3.80, 3.69, 3.61, 4.30, p, YM_OCT26)
-        row(2026, 10, 4.40, 4.28, 4.21, 4.80, p, E247_OCT26)
-        row(2026, 11, 4.16, 4.04, 3.97, 4.75, p, KT_NOV26)
+        row(2025, 11, 2.63, 2.51, 2.44, 2.67, GT_NOV25)
+        row(2025, 12, 2.70, 2.58, 2.51, 2.85, GT_DEC25)
+        row(2026, 1, 2.53, 2.42, 2.34, 2.55, GN_HISTORY)
+        row(2026, 2, 2.45, 2.33, 2.26, 2.52, GT_FEB26)
+        row(2026, 3, 2.59, 2.48, 2.40, 2.72, WAM_MAR26)
+        row(2026, 4, 3.39, 3.28, 3.20, 4.69, GN_HISTORY)
+        row(2026, 5, 3.66, 3.55, 3.48, 4.69, AE_MAY26)
+        row(2026, 6, 3.95, 3.83, 3.76, 4.33, GN_HISTORY)
+        row(2026, 7, 3.40, 3.29, 3.21, 3.60, TA_JUL26)
+        row(2026, 8, 3.60, 3.49, 3.41, 3.80, GN_HISTORY)
+        row(2026, 9, 3.80, 3.69, 3.61, 4.30, GN_HISTORY)
+        row(2026, 10, 4.40, 4.28, 4.21, 4.80, GN_HISTORY)
+        row(2026, 11, 4.16, 4.04, 3.97, 4.75, GN_HISTORY)
+        row(2026, 12, 3.28, 3.16, 3.09, 4.24, GN_HISTORY)
     }
 
     /** Plausible retail band, AED/litre. */

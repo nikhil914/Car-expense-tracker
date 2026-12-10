@@ -90,9 +90,8 @@ data class TollTariffs(
          * Salik variable pricing since 31 Jan 2025: AED 6 peak 06-10 and 16-20 Mon-Sat; AED 4 off-peak
          * and all chargeable hours on Sunday; free 01:00-06:00 every day.
          *
-         * VAT: 5% VAT on Salik (AED 6.30 / 4.20) is reported from 1 Jun 2026 by one source and 1 Jul 2026
-         * by another; the start date is UNVERIFIED against Salik/FTA. Default is VAT-inclusive since both
-         * dates are before today. Ramadan/Eid/public-holiday schedules are NOT modelled.
+         * VAT: 5% on gate fees from 1 Jun 2026 (AED 6.30 / 4.20), per Salik's 22 May 2026 announcement
+         * as reported by Gulf News. Ramadan/Eid/public-holiday schedules are not modelled.
          */
         fun salikSchedule(vatInclusive: Boolean = true) = TollSchedule(
             id = SALIK_SCHEDULE,

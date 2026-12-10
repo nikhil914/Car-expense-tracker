@@ -110,8 +110,9 @@ class ParkingTest {
     @Test
     fun smsDrafts() {
         assertEquals(SmsDraft("7275", "A12345 365C 2"), Parking.smsDraft(Emirate.DUBAI, "A 12345", "365c", 2))
-        assertEquals(SmsDraft("3009", "12345 STANDARD 1"), Parking.smsDraft(Emirate.ABU_DHABI, "12345", "standard", 1))
-        assertEquals("5566", Parking.smsDraft(Emirate.SHARJAH, "3 12345", "Z1", 3).number)
+        assertEquals(SmsDraft("3009", "AUH5 12345 S 1"), Parking.smsDraft(Emirate.ABU_DHABI, "5 12345", "standard", 1))
+        assertEquals(SmsDraft("3009", "DXBQ 48213 P 2"), Parking.smsDraft(Emirate.ABU_DHABI, "Q 48213", "P", 2, Emirate.DUBAI))
+        assertEquals(SmsDraft("5566", "SHJ 12345 3"), Parking.smsDraft(Emirate.SHARJAH, "3 12345", "", 3))
         assertEquals("sms:7275?body=A12345%20365C%202", Parking.smsUri(Parking.smsDraft(Emirate.DUBAI, "A12345", "365C", 2)))
         assertFailsWith<IllegalArgumentException> { Parking.smsDraft(Emirate.DUBAI, "A1", "365C", 0) }
         assertFailsWith<IllegalArgumentException> { Parking.smsDraft(Emirate.FUJAIRAH, "A1", "1", 1) }
@@ -119,10 +120,11 @@ class ParkingTest {
 
     @Test
     fun dubaiRates() {
-        assertEquals(6.0, Parking.hourlyRate(Emirate.DUBAI, "PREMIUM", at("2026-11-02T09:00:00")))
-        assertEquals(4.0, Parking.hourlyRate(Emirate.DUBAI, "365B", at("2026-11-02T09:00:00")))
-        assertEquals(3.0, Parking.hourlyRate(Emirate.DUBAI, "365B", at("2026-11-02T12:00:00")))
-        assertEquals(2.0, Parking.hourlyRate(Emirate.DUBAI, "D", at("2026-11-02T12:00:00")))
+        assertEquals(6.30, Parking.hourlyRate(Emirate.DUBAI, "PREMIUM", at("2026-11-02T09:00:00")))
+        assertEquals(3.15, Parking.hourlyRate(Emirate.DUBAI, "365BP", at("2026-11-02T12:00:00")))
+        assertEquals(4.20, Parking.hourlyRate(Emirate.DUBAI, "365B", at("2026-11-02T09:00:00")))
+        assertEquals(3.15, Parking.hourlyRate(Emirate.DUBAI, "365B", at("2026-11-02T12:00:00")))
+        assertEquals(2.10, Parking.hourlyRate(Emirate.DUBAI, "D", at("2026-11-02T12:00:00")))
         assertEquals(0.0, Parking.hourlyRate(Emirate.DUBAI, "365B", at("2026-11-08T12:00:00"))) // Sunday
         assertEquals(0.0, Parking.hourlyRate(Emirate.DUBAI, "365B", at("2026-11-02T23:00:00")))
         assertNull(Parking.hourlyRate(Emirate.DUBAI, "365Z", at("2026-11-02T12:00:00")))
@@ -134,11 +136,16 @@ class ParkingTest {
         assertEquals(3.0, Parking.hourlyRate(Emirate.ABU_DHABI, "P", at("2026-11-02T12:00:00")))
         assertEquals(0.0, Parking.hourlyRate(Emirate.ABU_DHABI, "STANDARD", at("2026-11-08T12:00:00")))
         assertEquals(2.38, Parking.cost(Emirate.SHARJAH, "STANDARD", at("2026-11-02T12:00:00"), 1.0))
+        assertEquals(5.38, Parking.cost(Emirate.SHARJAH, "STANDARD", at("2026-11-02T12:00:00"), 2.0))
+        assertEquals(12.38, Parking.cost(Emirate.SHARJAH, "STANDARD", at("2026-11-02T12:00:00"), 4.0))
+        assertEquals(0.0, Parking.cost(Emirate.SHARJAH, "STANDARD", at("2026-11-06T12:00:00"), 2.0)) // Friday
+        assertEquals(5.38, Parking.cost(Emirate.SHARJAH, "BLUE", at("2026-11-06T12:00:00"), 2.0))
+        assertEquals(2.0, Parking.hourlyRate(Emirate.SHARJAH, "STANDARD", at("2026-11-02T23:00:00")))
     }
 
     @Test
     fun dubaiCostAcrossPeakBoundary() {
-        // 09:00-11:00 zone B: 1 h peak (4) + 1 h off-peak (3); 1.5 h billed as 2 h.
-        assertEquals(7.0, Parking.cost(Emirate.DUBAI, "B", at("2026-11-02T09:00:00"), 1.5))
+        // 09:00-11:00 zone B: 1 h peak (4.20) + 1 h off-peak (3.15) + 0.30 SMS; 1.5 h billed as 2 h.
+        assertEquals(7.65, Parking.cost(Emirate.DUBAI, "B", at("2026-11-02T09:00:00"), 1.5))
     }
 }

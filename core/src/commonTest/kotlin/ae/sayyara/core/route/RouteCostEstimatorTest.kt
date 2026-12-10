@@ -16,7 +16,7 @@ import kotlin.time.Instant
 
 class RouteCostEstimatorTest {
     private val now = Instant.parse("2026-11-05T10:00:00Z")
-    private val book = FuelPriceBook(UaeFuelPrices.seed, now = { now })
+    private val book = FuelPriceBook(UaeFuelPrices.seed.filter { it.month <= YearMonth(2026, 11) }, now = { now })
     private val estimator = RouteCostEstimator(book)
     private fun at(local: String) = Instant.parse("$local+04:00")
 
@@ -51,9 +51,9 @@ class RouteCostEstimatorTest {
         )
         assertEquals(16.0, e.litres)
         assertEquals(64.64, e.fuelAed)
-        assertEquals(6.0, e.parkingAed) // arrive 10:00 Mon, zone B off-peak 3 + 3
-        assertEquals(70.64, e.totalAed)
-        assertEquals(35.32, e.perPersonAed)
+        assertEquals(6.60, e.parkingAed) // arrive 10:00 Mon, zone B off-peak 3.15 + 3.15 + 0.30 SMS
+        assertEquals(71.24, e.totalAed)
+        assertEquals(35.62, e.perPersonAed)
     }
 
     @Test

@@ -150,7 +150,8 @@ class ExpenseViewModel(
     /** SMS draft for paying parking (e.g. Dubai 7275, Abu Dhabi 3009, Sharjah 5566). */
     override fun smsDraft(): SmsDraft? {
         val s = _state.value
-        if (s.plate.isBlank() || s.zone.isBlank()) return null
+        // Sharjah SMS has no zone field; Dubai needs one.
+        if (s.plate.isBlank() || (s.zone.isBlank() && s.emirate != Emirate.SHARJAH)) return null
         return runCatching { Parking.smsDraft(s.emirate, s.plate.trim(), s.zone.trim(), s.hours) }.getOrNull()
     }
 
