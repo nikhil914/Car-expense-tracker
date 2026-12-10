@@ -31,6 +31,12 @@ import ae.sayyara.core.route.RouteCostEstimate
 import ae.sayyara.core.uae.PriceQuote
 import ae.sayyara.core.uae.QuoteStatus
 import ae.sayyara.core.uae.TollCharge
+import ae.sayyara.core.uae.TollGate
+import ae.sayyara.core.uae.TollTariffs
+import ae.sayyara.core.model.LatLon
+import ae.sayyara.app.ui.theme.NestedShape
+import androidx.compose.ui.draw.clip
+import java.util.Locale
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -102,6 +108,25 @@ fun RouteCostContent(s: RouteUiState, actions: RouteActions, onBack: () -> Unit)
                     label = { stringResource(if (it == DistanceMode.COORDINATES) R.string.route_mode_coords else R.string.route_mode_manual) },
                 )
                 if (s.mode == DistanceMode.COORDINATES) {
+                    val from = latLonOrNull(s.fromLat, s.fromLon)
+                    val to = latLonOrNull(s.toLat, s.toLon)
+                    RouteMap(
+                        from = from,
+                        to = to,
+                        polyline = s.route?.polyline.orEmpty(),
+                        chargedGates = s.estimate?.tolls.orEmpty().mapNotNull { t -> TollGates[t.gateId] }.distinct(),
+                        onTap = { p ->
+                            val lat = String.format(Locale.US, "%.5f", p.lat)
+                            val lon = String.format(Locale.US, "%.5f", p.lon)
+                            if (from == null || to != null) {
+                                actions.update { it.copy(fromLat = lat, fromLon = lon, toLat = "", toLon = "", route = null, estimate = null) }
+                            } else {
+                                actions.update { it.copy(toLat = lat, toLon = lon, route = null, estimate = null) }
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth().height(280.dp).clip(NestedShape),
+                    )
+                    Text(stringResource(R.string.route_map_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         TextInput(s.fromLat, { v -> actions.update { it.copy(fromLat = v) } }, stringResource(R.string.route_from_lat), Modifier.weight(1f))
                         TextInput(s.fromLon, { v -> actions.update { it.copy(fromLon = v) } }, stringResource(R.string.route_from_lon), Modifier.weight(1f))
@@ -250,6 +275,14 @@ private fun ErrorRow(message: String) {
         Icon(Icons.Filled.Warning, contentDescription = null, tint = SayyaraTheme.colors.alert, modifier = Modifier.size(18.dp))
         Text(message, style = MaterialTheme.typography.bodyMedium, color = SayyaraTheme.colors.alert)
     }
+}
+
+private val TollGates: Map<String, TollGate> by lazy { TollTariffs.default2026().gates.associateBy { it.id } }
+
+private fun latLonOrNull(lat: String, lon: String): LatLon? {
+    val la = lat.trim().toDoubleOrNull() ?: return null
+    val lo = lon.trim().toDoubleOrNull() ?: return null
+    return if (la in -90.0..90.0 && lo in -180.0..180.0) LatLon(la, lo) else null
 }
 
 private fun errorRes(e: RouteError): Int = when (e) {
