@@ -73,7 +73,7 @@ fun TabularMetricText(
         BasicText(
             text = value,
             modifier = m,
-            style = size.style.merge(TextStyle(color = color)),
+            style = MaterialTheme.typography.bodyLarge.merge(size.style).merge(TextStyle(color = color)),
             maxLines = 1,
             softWrap = false,
             autoSize = TextAutoSize.StepBased(
@@ -84,7 +84,7 @@ fun TabularMetricText(
         )
     }
     val unitText: @Composable () -> Unit = {
-        if (unit != null) Text(unit, style = size.unitStyle, color = unitColor, maxLines = 1, softWrap = false)
+        if (unit != null) Text(unit, style = MaterialTheme.typography.bodyLarge.merge(size.unitStyle), color = unitColor, maxLines = 1, softWrap = false)
     }
     when (placement) {
         UnitPlacement.Beside -> Row(modifier, verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
