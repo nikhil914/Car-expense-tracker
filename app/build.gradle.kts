@@ -90,6 +90,7 @@ dependencies {
     implementation("androidx.car.app:app-projected:1.7.0")
     implementation("com.google.android.gms:play-services-location:21.4.0")
     implementation("com.google.mlkit:text-recognition:16.0.1")
+    implementation("com.google.android.play:app-update:2.1.0") // in-app update prompt for Play installs
     implementation("org.maplibre.gl:android-sdk:13.8.0") // trip map, OpenFreeMap tiles (no API key)
 
     testImplementation(kotlin("test"))
