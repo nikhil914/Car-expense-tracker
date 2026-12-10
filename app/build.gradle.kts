@@ -12,8 +12,8 @@ android {
         applicationId = "ae.sayyara.app"
         minSdk = 26
         targetSdk = 37
-        versionCode = 7
-        versionName = "0.2.0"
+        versionCode = 8
+        versionName = "0.2.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true; buildConfig = true }

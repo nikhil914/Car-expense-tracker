@@ -65,7 +65,7 @@ Sayyara is a Fuelio alternative for UAE drivers. It covers:
 5. It also verifies that both APKs are signed with the release key, SHA-256 `b13ea40b6b25b1443a92f669da915ee0fc40b23f84a3c63e46e15b18ff71bf55`. Never fall back to a debug key, or updates break.
 6. Never commit the keystore or passwords. Cloud sessions cannot set GitHub secrets; the owner does that.
 
-Latest release: v0.1.5 (versionCode 6).
+Latest release: v0.2.1 (versionCode 8).
 
 ## Known gaps and next work
 - **UAE reference data needs checking against official sources.** In `core/.../uae`, verify:
