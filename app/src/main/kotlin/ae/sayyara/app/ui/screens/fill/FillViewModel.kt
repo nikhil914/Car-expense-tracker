@@ -18,6 +18,7 @@ import ae.sayyara.core.model.Id
 import ae.sayyara.core.model.PriceSource
 import ae.sayyara.core.model.YearMonth
 import ae.sayyara.core.ocr.ReceiptFields
+import ae.sayyara.core.ocr.ReceiptParser
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlin.math.roundToLong
@@ -266,11 +267,14 @@ class FillViewModel(
 
     override fun acceptPartial() = edit { it.copy(isFull = false, suggestPartial = false) }
 
-    override fun onReceipt(fields: ReceiptFields?) {
-        if (fields == null) {
+    override fun onReceipt(scanned: ReceiptFields?) {
+        if (scanned == null) {
             edit { it.copy(scanFailed = true) }
             return
         }
+        // The official price in state is for the selected grade; only use it when the receipt agrees.
+        val cur = _state.value
+        val fields = if (scanned.grade == null || scanned.grade == cur.grade) ReceiptParser.reconcile(scanned, cur.officialPrice) else scanned
         // Locals: properties of a core-module class cannot be smart-cast here.
         val litres = fields.litres?.takeIf { it > 0 }
         val unitPrice = fields.unitPriceAed?.takeIf { it > 0 }

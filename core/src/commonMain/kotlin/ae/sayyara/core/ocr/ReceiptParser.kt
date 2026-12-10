@@ -13,6 +13,8 @@ data class ReceiptFields(
     val timestampText: String?,
     val vatAed: Double?,
     val confidence: Double,
+    /** Set by [ReceiptParser.reconcile]: true when the receipt price is within 3% of the official price. */
+    val matchesOfficialPrice: Boolean? = null,
 )
 
 /** Shared OCR text normalization. */
@@ -171,6 +173,40 @@ object ReceiptParser {
         if (p != null && p !in 1.5..6.0) conf -= 0.1 // outside any plausible UAE AED/L
         if (vat != null && total != null && vat!! > total!! * 0.2) vat = null
         return ReceiptFields(litres, price, total, grade, brand, date, vat, conf.coerceIn(0.0, 1.0))
+    }
+
+    /**
+     * Checks parsed fields against the official UAE price for the fill's month and grade (one
+     * national price, so a real receipt matches it within rounding):
+     * - only a total read (common on pump slips): litres = total / official price;
+     * - a price that disagrees by more than 3% is treated as a misread and replaced by the official
+     *   price when total or litres can still be derived consistently.
+     */
+    fun reconcile(fields: ReceiptFields, officialPriceAed: Double?): ReceiptFields {
+        val official = officialPriceAed?.takeIf { it > 0 } ?: return fields
+        val price = fields.unitPriceAed
+        val matches = price != null && abs(price - official) / official <= 0.03
+        val litres = fields.litres
+        val total = fields.totalAed
+        return when {
+            matches -> fields.copy(matchesOfficialPrice = true)
+            price == null && total != null && litres == null ->
+                fields.copy(unitPriceAed = official, litres = r2(total / official), matchesOfficialPrice = true)
+            price == null && litres != null && total == null ->
+                fields.copy(unitPriceAed = official, totalAed = r2(litres * official), matchesOfficialPrice = true)
+            price == null && litres != null && total != null -> {
+                val ok = abs(litres * official - total) / total <= 0.03
+                fields.copy(unitPriceAed = if (ok) official else r2(total / litres), matchesOfficialPrice = ok)
+            }
+            price != null && total != null && (litres == null || abs(litres * official - total) / total <= 0.03) ->
+                fields.copy(
+                    unitPriceAed = official,
+                    litres = litres ?: r2(total / official),
+                    matchesOfficialPrice = true,
+                    confidence = (fields.confidence - 0.1).coerceAtLeast(0.0),
+                )
+            else -> fields.copy(matchesOfficialPrice = false)
+        }
     }
 
     private fun parseNum(s: String): Double? = s.replace(',', '.').toDoubleOrNull()

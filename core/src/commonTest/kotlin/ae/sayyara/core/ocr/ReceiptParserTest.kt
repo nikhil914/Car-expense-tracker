@@ -110,4 +110,40 @@ class ReceiptParserTest {
         assertEquals("123.45", OcrText.normalizeDigits("١٢٣٫٤٥"))
         assertEquals("1234", OcrText.normalizeDigits("۱۲۳۴"))
     }
+
+    private fun fields(litres: Double?, price: Double?, total: Double?) =
+        ReceiptFields(litres, price, total, FuelGrade.SPECIAL_95, null, null, null, 0.6)
+
+    @Test fun reconcileTotalOnlyUsesOfficialPrice() {
+        val r = ReceiptParser.reconcile(fields(null, null, 100.0), 4.04)
+        near(4.04, r.unitPriceAed)
+        near(24.75, r.litres)
+        assertEquals(true, r.matchesOfficialPrice)
+    }
+
+    @Test fun reconcileKeepsMatchingPrice() {
+        val r = ReceiptParser.reconcile(fields(40.0, 4.04, 161.6), 4.04)
+        near(4.04, r.unitPriceAed)
+        near(40.0, r.litres)
+        assertEquals(true, r.matchesOfficialPrice)
+    }
+
+    @Test fun reconcileReplacesMisreadPrice() {
+        // "4.04" read as "4.84"; litres and total still agree with the official price.
+        val r = ReceiptParser.reconcile(fields(40.0, 4.84, 161.6), 4.04)
+        near(4.04, r.unitPriceAed)
+        assertEquals(true, r.matchesOfficialPrice)
+    }
+
+    @Test fun reconcileFlagsRealMismatch() {
+        // Consistent receipt from another month: keep what was read, flag it.
+        val r = ReceiptParser.reconcile(fields(40.0, 3.28, 131.2), 4.04)
+        near(3.28, r.unitPriceAed)
+        assertEquals(false, r.matchesOfficialPrice)
+    }
+
+    @Test fun reconcileWithoutOfficialPriceIsNoOp() {
+        val f = fields(null, null, 100.0)
+        assertEquals(f, ReceiptParser.reconcile(f, null))
+    }
 }
