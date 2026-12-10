@@ -38,12 +38,12 @@ roadmap: P0 foundations wk1–4 | P1 Android MVP m2–4 | P2 sync/OCR/billing/SM
 
 ## ENV (cloud session constraints — critical)
 BLOCKED: dl.google.com (no Android SDK, google() repo) → use maven("https://maven.google.com"); compile Android ONLY on GH Actions. git push of TAGS blocked (send-pack disconnect) → release via `gh workflow run release.yml -f tag=vX`. GH Actions secrets API 403 via proxy → owner sets secrets. gh GraphQL 403 → use REST `gh api`. many research hosts ENOTFOUND (fuel.io, app stores, gulfnews, khaleejtimes, revenuecat, sygic...) → WebSearch snippets only. maven central 429 sometimes → retry. repo remote moved → use https://github.com/nikhil914/Car-expense-tracker. commit author nikhil914, end msgs w/ Claude-Session line; no model ids in commits.
-ci: .github/workflows/build.yml (push main: wrapper, sdkmanager platforms;android-36 build-tools;36.0.0 via $ANDROID_HOME, core tests, assembleDebug app+automotive). release.yml (dispatch tag: check 4 secrets present, decode keystore, assembleRelease, apksigner verify, fail if CN=Android Debug, gh release create --prerelease). wait: `gh run watch <id> --exit-status`; errors: `gh run view <id> --log-failed | grep -oE '(e: .*|What went wrong.*)'`.
+ci: .github/workflows/build.yml (push main: wrapper, sdkmanager platforms;android-37 build-tools;37.0.0 via $ANDROID_HOME, core tests, assembleDebug app+automotive). release.yml (dispatch tag: check 4 secrets present, decode keystore, assembleRelease, apksigner verify, fail if CN=Android Debug, gh release create --prerelease). wait: `gh run watch <id> --exit-status`; errors: `gh run view <id> --log-failed | grep -oE '(e: .*|What went wrong.*)'`.
 signing: single release key PKCS12 alias sayyara RSA4096 CN=Sayyara,O=Sayyara,C=AE SHA256 b13ea40b…ff71bf55. secrets SAYYARA_KEYSTORE_BASE64/_KEYSTORE_PASSWORD/_KEY_ALIAS/_KEY_PASSWORD (owner holds files; NEVER commit). releases: v0.1.0–0.1.2 debug-signed (random key per run, uninstall needed), v0.1.3 first proper key, v0.1.4 redesign, v0.1.5 DS+home+sheets (versionCode 6). bump BOTH app+automotive versionCode/Name.
 
 ## AVOID (bugs hit + fixes)
 - AGP+kotlin-android in diff classloaders → "Could not generate decorated class KotlinAndroidTarget / BaseVariant": declare all plugins in ONE root build; repo uses settings `rootProject.buildFileName = hasAndroidSdk ? build.android.gradle.kts : build.gradle.kts` + versions in pluginManagement.
-- AGP 8.13 + Gradle 9.x → InternalProblems removed: pin wrapper 8.14.3, never system gradle in CI.
+- AGP 9.5.3 + Gradle 9.9.4 wrapper (built-in Kotlin, no kotlin-android plugin). Never system gradle in CI.
 - android-actions/setup-android@v3 failed (pkg 'tools') → use preinstalled $ANDROID_HOME sdkmanager.
 - generateLocaleConfig=true + manifest localeConfig → error: remove manifest attr.
 - Java 17 vs Kotlin 21 → "Inconsistent JVM Target": both 21.
