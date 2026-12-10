@@ -1,17 +1,16 @@
 plugins {
     id("com.android.application")
-    kotlin("android")
 }
 
 android {
     namespace = "ae.sayyara.automotive"
-    compileSdk = 36
+    compileSdk { version = release(37) { minorApiLevel = 2 } }
     defaultConfig {
         applicationId = "ae.sayyara.app" // same package as phone app; separate AAOS APK/track
         minSdk = 29
-        targetSdk = 36
-        versionCode = 7
-        versionName = "0.2.0"
+        targetSdk = 37
+        versionCode = 8
+        versionName = "0.2.1"
     }
     useLibrary("android.car")
     signingConfigs {
@@ -46,9 +45,9 @@ kotlin {
 
 dependencies {
     implementation(project(":core"))
-    implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.7.1")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
-    implementation("androidx.core:core-ktx:1.17.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.8.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
+    implementation("androidx.core:core-ktx:1.19.1")
     implementation("androidx.car.app:app:1.7.0")
     implementation("androidx.car.app:app-automotive:1.7.0")
 }

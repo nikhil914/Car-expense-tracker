@@ -14,7 +14,7 @@ Sayyara is a UAE-first, Android-first fuel and vehicle expense tracker. It is me
 - `core/src/commonMain/kotlin/ae/sayyara/core/model/Model.kt` is the shared domain model. It is owned by the coordinator; do NOT edit it.
   - If you need a model change, put a small extension or a new type in your own package.
   - Note it in your final report.
-- `app/` is the Android phone app and Android Auto. It uses Kotlin, Jetpack Compose and Material 3, minSdk 26, compileSdk 36.
+- `app/` is the Android phone app and Android Auto. It uses Kotlin, Jetpack Compose and Material 3, minSdk 26, compileSdk 37.2.
   - **It cannot be compiled in this environment, because the Android SDK is blocked.** Write code carefully against real, current AndroidX APIs, and double-check imports and signatures.
   - Dependencies are already declared in `app/build.gradle.kts`. Do not edit build files. If a dependency is missing, report it.
 - `automotive/` is the Android Automotive OS (AAOS) build for head units with Google built-in. It cannot be compiled here either.
