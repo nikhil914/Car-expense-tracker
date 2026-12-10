@@ -32,6 +32,8 @@ data class ParkingTariff(
     val maxHours: Int? = null,
     val smsSurchargeAed: Double = 0.0,
     val note: String? = null,
+    /** Fixed ticket prices by whole hours (Sharjah sells 1/2/3/5 h tickets). Empty = hourly billing. */
+    val tickets: Map<Int, Double> = emptyMap(),
 )
 
 @Serializable
@@ -44,47 +46,58 @@ data class ParkingTariffs(val version: Int = 1, val tariffs: List<ParkingTariff>
 }
 
 /**
- * UAE public parking: Dubai (Parkin/RTA), Abu Dhabi (Mawaqif), Sharjah. All figures are from secondary
- * sources (research notes, Nov 2026) and must be remote-configurable; verify before relying on them.
+ * UAE public parking: Dubai (Parkin/RTA), Abu Dhabi (Mawaqif), Sharjah. Figures checked 2026-12-10
+ * against two or more published guides each; operator sites were not readable. Remote-configurable.
  * Public holidays, Ramadan hours and multistorey/Parkonic sites are not modelled.
  */
+private val SHJ_TICKETS = mapOf(1 to 2.0, 2 to 5.0, 3 to 8.0, 5 to 12.0)
+
 object Parking {
     private val MON_SAT = listOf(1, 2, 3, 4, 5, 6)
     private fun h(x: Int) = x * 60
 
-    // Dubai: 14 chargeable hours 08-22 Mon-Sat (Sunday free); peak 08-10 and 16-20 (Parkin variable
-    // tariff, effective 4 Apr 2025, WAM/DFM filing). Dubai reportedly raised charges again ~Jun 2026
-    // (ZigWheels) - figures below may be stale.
+    private val ALL_DAYS = listOf(1, 2, 3, 4, 5, 6, 7)
+    private val SAT_THU = listOf(1, 2, 3, 4, 6, 7)
+
+    // Dubai (Parkin variable tariff since 4 Apr 2025): paid 08-22 Mon-Sat, Sunday free; peak 08-10 and
+    // 16-20. Rates include 5% VAT, applied from 1 Jun 2026. SMS to 7275 costs 30 fils.
+    // Source: uaeinform.com Salik/Parkin guide (Nov 2026), citing Parkin and RTA.
     private val dxbHours = listOf(TimeWindow(MON_SAT, h(8), h(22)))
     private val dxbPeak = listOf(TimeWindow(MON_SAT, h(8), h(10)), TimeWindow(MON_SAT, h(16), h(20)))
+    private const val DXB_SMS = 0.30
 
     val DEFAULT = ParkingTariffs(
         tariffs = listOf(
-            // Premium spaces: AED 6/h peak. Off-peak 4 is UNVERIFIED (notes only give "other paid spaces AED 4").
-            ParkingTariff(Emirate.DUBAI, "PREMIUM", 6.0, 4.0, dxbHours, dxbPeak, note = "off-peak unverified"),
-            // Standard zones: AED 4/h at peak. Off-peak per Yallamotor for B and D off-street (4/3, 4/2);
-            // A and C off-peak 4 is an assumption from "other paid spaces cost AED 4" - UNVERIFIED.
-            ParkingTariff(Emirate.DUBAI, "A", 4.0, 4.0, dxbHours, dxbPeak, note = "off-peak unverified"),
-            ParkingTariff(Emirate.DUBAI, "B", 4.0, 3.0, dxbHours, dxbPeak),
-            ParkingTariff(Emirate.DUBAI, "C", 4.0, 4.0, dxbHours, dxbPeak, note = "off-peak unverified"),
-            ParkingTariff(Emirate.DUBAI, "D", 4.0, 2.0, dxbHours, dxbPeak),
-            // Event congestion pricing near venues (DWTC from Feb 2025): AED 25/h; hours assumed = standard.
-            ParkingTariff(Emirate.DUBAI, "EVENT", 25.0, 25.0, dxbHours),
-            // Abu Dhabi Mawaqif: standard AED 2/h (AED 15 per 24 h), premium AED 3/h (max 4 h); free Sundays.
-            // Chargeable hours 08-24 Mon-Sat are from prior knowledge - UNVERIFIED.
+            // Premium spaces: 6.30 at peak; off-peak depends on the zone letter.
+            ParkingTariff(Emirate.DUBAI, "AP", 6.30, 4.20, dxbHours, dxbPeak, smsSurchargeAed = DXB_SMS),
+            ParkingTariff(Emirate.DUBAI, "BP", 6.30, 3.15, dxbHours, dxbPeak, smsSurchargeAed = DXB_SMS),
+            ParkingTariff(Emirate.DUBAI, "CP", 6.30, 2.10, dxbHours, dxbPeak, smsSurchargeAed = DXB_SMS),
+            ParkingTariff(Emirate.DUBAI, "DP", 6.30, 2.10, dxbHours, dxbPeak, smsSurchargeAed = DXB_SMS),
+            // Zone unknown but premium: assume the dearest premium rates.
+            ParkingTariff(Emirate.DUBAI, "PREMIUM", 6.30, 4.20, dxbHours, dxbPeak, smsSurchargeAed = DXB_SMS),
+            ParkingTariff(Emirate.DUBAI, "A", 4.20, 4.20, dxbHours, dxbPeak, smsSurchargeAed = DXB_SMS),
+            ParkingTariff(Emirate.DUBAI, "B", 4.20, 3.15, dxbHours, dxbPeak, smsSurchargeAed = DXB_SMS),
+            ParkingTariff(Emirate.DUBAI, "C", 4.20, 2.10, dxbHours, dxbPeak, smsSurchargeAed = DXB_SMS),
+            ParkingTariff(Emirate.DUBAI, "D", 4.20, 2.10, dxbHours, dxbPeak, smsSurchargeAed = DXB_SMS),
+            // Event pricing near venues: AED 25/h before VAT; not reconfirmed for 2026.
+            ParkingTariff(Emirate.DUBAI, "EVENT", 26.25, 26.25, dxbHours, smsSurchargeAed = DXB_SMS, note = "unverified"),
+            // Abu Dhabi Mawaqif: standard AED 2/h (AED 15 per 24 h), premium AED 3/h (max 4 h);
+            // paid 08-24, free Sundays and public holidays.
             ParkingTariff(Emirate.ABU_DHABI, "STANDARD", 2.0, 2.0, listOf(TimeWindow(MON_SAT, h(8), h(24))), note = "AED 15 per 24h"),
             ParkingTariff(Emirate.ABU_DHABI, "PREMIUM", 3.0, 3.0, listOf(TimeWindow(MON_SAT, h(8), h(24))), maxHours = 4),
-            // Sharjah: AED 2/h + 38 fils per SMS (AED 2.38 for 1 h via 5566). Chargeable hours 08-22 and
-            // Friday free (Sat-Thu charged) are from prior knowledge - UNVERIFIED; 7-day blue zones not modelled.
+            // Sharjah: tickets 1 h AED 2, 2 h 5, 3 h 8, 5 h 12, plus 38 fils per SMS. Paid 08-24 since
+            // Jul 2026; standard (yellow sign) zones free on Fridays, 7-day (blue sign) zones paid daily.
             ParkingTariff(
-                Emirate.SHARJAH, "STANDARD", 2.0, 2.0,
-                listOf(TimeWindow(listOf(1, 2, 3, 4, 6, 7), h(8), h(22))),
-                smsSurchargeAed = 0.38, note = "hours unverified",
+                Emirate.SHARJAH, "STANDARD", 2.0, 2.0, listOf(TimeWindow(SAT_THU, h(8), h(24))),
+                smsSurchargeAed = 0.38, tickets = SHJ_TICKETS,
+            ),
+            ParkingTariff(
+                Emirate.SHARJAH, "BLUE", 2.0, 2.0, listOf(TimeWindow(ALL_DAYS, h(8), h(24))),
+                smsSurchargeAed = 0.38, tickets = SHJ_TICKETS,
             ),
         ),
     )
 
-    /** Replace from a remote feed. */
     var tariffs: ParkingTariffs = DEFAULT
 
     private fun zoneKey(emirate: Emirate, zone: String): String {
@@ -92,11 +105,12 @@ object Parking {
         return when (emirate) {
             Emirate.DUBAI -> when {
                 z == "P" || z == "PREMIUM" -> "PREMIUM"
+                // Premium codes end in "P" after the zone letter, e.g. "365AP".
                 z == "EVENT" || z == "E" -> "EVENT"
                 // Parkin zone codes look like "365C": numeric area + zone letter.
                 else -> z.trimStart { it.isDigit() }.ifEmpty { z }
             }
-            else -> when (z) { "P" -> "PREMIUM"; "S", "" -> "STANDARD"; else -> z }
+            else -> when (z) { "P" -> "PREMIUM"; "S", "" -> "STANDARD"; "7DAY", "7-DAY" -> "BLUE"; else -> z }
         }
     }
 
@@ -126,6 +140,12 @@ object Parking {
         val t = tariff(emirate, zone, table) ?: return null
         if (hours <= 0.0) return 0.0
         val whole = kotlin.math.ceil(hours - 1e-9).toInt()
+        if (t.tickets.isNotEmpty()) {
+            if (hourlyRate(emirate, zone, start, table) == 0.0) return 0.0
+            val ticket = t.tickets.entries.filter { it.key >= whole }.minByOrNull { it.key }?.value
+                ?: return null
+            return kotlin.math.round((ticket + t.smsSurchargeAed) * 100) / 100.0
+        }
         var sum = 0.0
         for (i in 0 until whole) {
             sum += hourlyRate(emirate, zone, start + i.hours, table) ?: 0.0
@@ -135,25 +155,40 @@ object Parking {
     }
 
     /**
-     * SMS parking draft.
-     * - Dubai: 7275, "<plate> <zone> <hours>" (Parkin/RTA format per Gulf News/Dubizzle). Reply "Y" extends.
-     * - Abu Dhabi: 3009. Same "<plate> <zone> <hours>" layout is ASSUMED - format UNVERIFIED
-     *   (Mawaqif may require plate source/category); confirm with real samples.
-     * - Sharjah: 5566 (not 5155). "<plate> <zone> <hours>" layout ASSUMED - format UNVERIFIED.
-     * Spaces inside the plate are removed so the body stays three tokens.
+     * SMS parking draft. [plateEmirate] is where the car is registered; it defaults to [emirate].
+     * - Dubai, 7275: "<plate> <zone> <hours>", e.g. "A12345 365C 2".
+     * - Abu Dhabi, 3009: "<emirate+category> <number> <S|P> <hours>", e.g. "AUH5 12345 S 2".
+     * - Sharjah, 5566: "<emirate> <number> <hours>", e.g. "SHJ 12345 2". No zone code.
+     * Formats per uaeinform.com, propertywiki.ai, bayut.com and travelblogdubai.com (2026).
      */
-    fun smsDraft(emirate: Emirate, plate: String, zone: String, hours: Int): SmsDraft {
+    fun smsDraft(emirate: Emirate, plate: String, zone: String, hours: Int, plateEmirate: Emirate = emirate): SmsDraft {
         require(hours >= 1) { "hours must be >= 1" }
-        val number = when (emirate) {
-            Emirate.DUBAI -> "7275"
-            Emirate.ABU_DHABI -> "3009"
-            Emirate.SHARJAH -> "5566"
+        val tokens = plate.trim().uppercase().split(Regex("""\s+""")).filter { it.isNotEmpty() }
+        require(tokens.isNotEmpty()) { "plate required" }
+        val z = zone.trim().uppercase()
+        return when (emirate) {
+            Emirate.DUBAI -> {
+                require(z.isNotEmpty()) { "zone required" }
+                SmsDraft("7275", "${tokens.joinToString("")} $z $hours")
+            }
+            Emirate.ABU_DHABI -> {
+                val category = if (tokens.size > 1) tokens.dropLast(1).joinToString("") else ""
+                val type = if (zoneKey(emirate, z) == "PREMIUM") "P" else "S"
+                SmsDraft("3009", "${plateEmirate.smsCode()}$category ${tokens.last()} $type $hours")
+            }
+            Emirate.SHARJAH -> SmsDraft("5566", "${plateEmirate.smsCode()} ${tokens.last()} $hours")
             else -> throw IllegalArgumentException("SMS parking not supported for $emirate")
         }
-        val p = plate.filterNot { it.isWhitespace() }.uppercase()
-        val z = zone.trim().uppercase()
-        require(p.isNotEmpty() && z.isNotEmpty()) { "plate and zone required" }
-        return SmsDraft(number, "$p $z $hours")
+    }
+
+    private fun Emirate.smsCode(): String = when (this) {
+        Emirate.DUBAI -> "DXB"
+        Emirate.ABU_DHABI -> "AUH"
+        Emirate.SHARJAH -> "SHJ"
+        Emirate.AJMAN -> "AJM"
+        Emirate.UMM_AL_QUWAIN -> "UAQ"
+        Emirate.RAS_AL_KHAIMAH -> "RAK"
+        Emirate.FUJAIRAH -> "FUJ"
     }
 
     /** `sms:` URI for an intent, e.g. "sms:7275?body=A12345%20365C%202". */

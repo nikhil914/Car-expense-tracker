@@ -51,9 +51,9 @@ class RouteCostEstimatorTest {
         )
         assertEquals(16.0, e.litres)
         assertEquals(64.64, e.fuelAed)
-        assertEquals(6.0, e.parkingAed) // arrive 10:00 Mon, zone B off-peak 3 + 3
-        assertEquals(70.64, e.totalAed)
-        assertEquals(35.32, e.perPersonAed)
+        assertEquals(6.60, e.parkingAed) // arrive 10:00 Mon, zone B off-peak 3.15 + 3.15 + 0.30 SMS
+        assertEquals(71.24, e.totalAed)
+        assertEquals(35.62, e.perPersonAed)
     }
 
     @Test
