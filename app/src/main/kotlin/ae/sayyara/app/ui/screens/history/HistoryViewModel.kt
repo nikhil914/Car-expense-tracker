@@ -4,13 +4,15 @@ import ae.sayyara.app.data.AppContainer
 import ae.sayyara.app.ui.common.selectedVehicleData
 import ae.sayyara.core.model.EnergyEvent
 import ae.sayyara.core.model.Expense
+import ae.sayyara.core.model.ExpenseCategoryKey
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlin.time.Clock
 import kotlin.time.Instant
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -30,15 +32,66 @@ sealed interface TimelineItem {
     }
 }
 
+sealed interface HistoryFilter {
+    data object All : HistoryFilter
+    data object Fuel : HistoryFilter
+    data object Costs : HistoryFilter
+    data object Income : HistoryFilter
+    data class Category(val key: ExpenseCategoryKey) : HistoryFilter
+}
+
 data class HistoryState(
     val loading: Boolean = true,
     val hasVehicle: Boolean = false,
+    /** Items after filter and search. */
     val items: List<TimelineItem> = emptyList(),
+    /** True when the vehicle has any entry at all, before filtering. */
+    val hasAnyItems: Boolean = false,
+    val filter: HistoryFilter = HistoryFilter.All,
+    val query: String = "",
+    /** Expense categories that appear in the log, for the filter chips. */
+    val categories: List<ExpenseCategoryKey> = emptyList(),
+    val hasIncome: Boolean = false,
 )
 
-class HistoryViewModel(private val container: AppContainer) : ViewModel() {
+/** AED that an item adds to spend; income counts negative. */
+val TimelineItem.signedAed: Double
+    get() = when (this) {
+        is TimelineItem.Fill -> event.totalAed ?: event.unitPriceAed?.let { it * event.amount } ?: 0.0
+        is TimelineItem.Cost -> if (expense.isIncome) -expense.amountAed else expense.amountAed
+    }
 
-    val state: StateFlow<HistoryState> = container.selectedVehicleData().map { data ->
+internal fun TimelineItem.matches(filter: HistoryFilter): Boolean = when (filter) {
+    HistoryFilter.All -> true
+    HistoryFilter.Fuel -> this is TimelineItem.Fill
+    HistoryFilter.Costs -> this is TimelineItem.Cost && !expense.isIncome
+    HistoryFilter.Income -> this is TimelineItem.Cost && expense.isIncome
+    is HistoryFilter.Category -> this is TimelineItem.Cost && expense.category == filter.key
+}
+
+internal fun TimelineItem.matches(query: String): Boolean {
+    val q = query.trim()
+    if (q.isEmpty()) return true
+    val fields = when (this) {
+        is TimelineItem.Fill -> listOfNotNull(event.stationName, event.note, event.grade.name)
+        is TimelineItem.Cost -> listOfNotNull(expense.title, expense.customCategory, expense.note, expense.category.name)
+    }
+    return fields.any { it.contains(q, ignoreCase = true) }
+}
+
+class HistoryViewModel(private val container: AppContainer) : ViewModel() {
+    private val filter = MutableStateFlow<HistoryFilter>(HistoryFilter.All)
+    private val query = MutableStateFlow("")
+
+    fun setFilter(f: HistoryFilter) {
+        filter.value = f
+    }
+
+    fun setQuery(q: String) {
+        query.value = q
+    }
+
+    val state: StateFlow<HistoryState> = combine(container.selectedVehicleData(), filter, query) { data, f, q ->
         if (data == null) {
             HistoryState(loading = false)
         } else {
@@ -47,9 +100,18 @@ class HistoryViewModel(private val container: AppContainer) : ViewModel() {
                 val prev = fills.getOrNull(i - 1)?.takeIf { it.storeId == e.storeId }
                 TimelineItem.Fill(e, prev?.let { e.odometerKm - it.odometerKm })
             }
-            val items = (fillItems + data.expenses.map { TimelineItem.Cost(it) })
+            val all = (fillItems + data.expenses.map { TimelineItem.Cost(it) })
                 .sortedByDescending { it.timestamp }
-            HistoryState(loading = false, hasVehicle = true, items = items)
+            HistoryState(
+                loading = false,
+                hasVehicle = true,
+                items = all.filter { it.matches(f) && it.matches(q) },
+                hasAnyItems = all.isNotEmpty(),
+                filter = f,
+                query = q,
+                categories = data.expenses.filter { !it.isIncome }.map { it.category }.distinct().sortedBy { it.ordinal },
+                hasIncome = data.expenses.any { it.isIncome },
+            )
         }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HistoryState())
 

@@ -8,6 +8,9 @@ import ae.sayyara.core.consumption.ConsumptionEngine
 import ae.sayyara.core.consumption.MonthlyStat
 import ae.sayyara.core.consumption.Stats
 import ae.sayyara.core.consumption.averageSegments
+import ae.sayyara.core.insights.CategoryShare
+import ae.sayyara.core.insights.Insights
+import ae.sayyara.core.insights.PeriodInsights
 import ae.sayyara.core.model.EnergyStoreKind
 import ae.sayyara.core.model.FuelGrade
 import ae.sayyara.core.model.YearMonth
@@ -48,6 +51,10 @@ data class StatsState(
     val totalKm: Double = 0.0,
     val averagePer100km: Double? = null,
     val costPerKmAed: Double? = null,
+    val breakdown: List<CategoryShare> = emptyList(),
+    val insights: PeriodInsights? = null,
+    val vehicleName: String = "",
+    val plate: String? = null,
 )
 
 fun monthIndex(ym: YearMonth): Double = (ym.year * 12 + ym.month - 1).toDouble()
@@ -86,9 +93,15 @@ class StatsViewModel(container: AppContainer, settings: UiSettingsStore) : ViewM
                 XY(end.timestamp.toLocalDateTime(zone).date.toEpochDays().toDouble(), seg.per100km)
             }
 
-        val monthly = runCatching { Stats.monthly(data.events, data.expenses, zone) }.getOrDefault(emptyList())
-            .filter { fromMonth == null || it.month >= fromMonth }
+        val allMonthly = runCatching { Stats.monthly(data.events, data.expenses, zone) }.getOrDefault(emptyList())
             .sortedBy { it.month }
+        val monthly = allMonthly.filter { fromMonth == null || it.month >= fromMonth }
+        val previous = if (fromMonth == null || p.months == null) {
+            emptyList()
+        } else {
+            val prevFrom = (0 until p.months).fold(fromMonth) { m, _ -> m.previous() }
+            allMonthly.filter { it.month >= prevFrom && it.month < fromMonth }
+        }
         val costPerKm = monthly.mapNotNull { m -> m.costPerKmAed?.let { XY(monthIndex(m.month), it) } }
 
         val grade = store?.defaultGrade ?: data.vehicle.defaultGrade
@@ -126,6 +139,10 @@ class StatsViewModel(container: AppContainer, settings: UiSettingsStore) : ViewM
             totalKm = totalKm,
             averagePer100km = avg,
             costPerKmAed = if (totalKm > 0) totalAed / totalKm else null,
+            breakdown = Insights.categoryBreakdown(monthly),
+            insights = Insights.period(monthly, previous),
+            vehicleName = data.vehicle.name,
+            plate = data.vehicle.plate,
         )
     }.flowOn(Dispatchers.Default)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), StatsState())

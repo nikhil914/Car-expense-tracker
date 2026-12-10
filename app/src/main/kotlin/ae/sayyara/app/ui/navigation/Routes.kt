@@ -26,4 +26,5 @@ import kotlinx.serialization.Serializable
 @Serializable data class ImportRoute(val uri: String? = null)
 
 @Serializable data object SettingsRoute
+@Serializable data object BackupRoute
 @Serializable data object AboutRoute

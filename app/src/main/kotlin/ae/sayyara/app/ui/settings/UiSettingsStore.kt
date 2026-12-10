@@ -22,6 +22,8 @@ data class UiSettings(
     val onboardingDone: Boolean = false,
     /** PDPL: explicit, specific consent to store vehicle data on this device. */
     val consentAccepted: Boolean = false,
+    /** Monthly running-cost budget for the selected car; null when not set. */
+    val monthlyBudgetAed: Double? = null,
 )
 
 /**
@@ -44,6 +46,7 @@ class UiSettingsStore(context: Context) {
             putBoolean(K_DYNAMIC, next.dynamicColor)
             putBoolean(K_ONBOARDED, next.onboardingDone)
             putBoolean(K_CONSENT, next.consentAccepted)
+            if (next.monthlyBudgetAed != null) putFloat(K_BUDGET, next.monthlyBudgetAed.toFloat()) else remove(K_BUDGET)
         }
         _state.value = next
     }
@@ -62,6 +65,7 @@ class UiSettingsStore(context: Context) {
             dynamicColor = prefs.getBoolean(K_DYNAMIC, d.dynamicColor),
             onboardingDone = prefs.getBoolean(K_ONBOARDED, d.onboardingDone),
             consentAccepted = prefs.getBoolean(K_CONSENT, d.consentAccepted),
+            monthlyBudgetAed = if (prefs.contains(K_BUDGET)) prefs.getFloat(K_BUDGET, 0f).toDouble().takeIf { it > 0 } else null,
         )
     }
 
@@ -73,6 +77,7 @@ class UiSettingsStore(context: Context) {
         private const val K_DYNAMIC = "dynamic_color"
         private const val K_ONBOARDED = "onboarding_done"
         private const val K_CONSENT = "pdpl_consent"
+        private const val K_BUDGET = "monthly_budget_aed"
 
         private inline fun <reified E : Enum<E>> enumOr(name: String?, fallback: E): E =
             name?.let { n -> enumValues<E>().firstOrNull { it.name == n } } ?: fallback
