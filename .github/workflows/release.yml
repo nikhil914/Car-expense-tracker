@@ -57,10 +57,26 @@ jobs:
           echo "$KEYSTORE_B64" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/release.jks"
           echo "SAYYARA_KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
 
+      # AGP 9 matches the key alias exactly. PKCS12 stores aliases in lower case and the
+      # secret may differ in case or carry whitespace, so resolve the alias from the keystore.
+      - name: Resolve key alias
+        env:
+          STORE_PW: ${{ secrets.SAYYARA_KEYSTORE_PASSWORD }}
+          WANT: ${{ secrets.SAYYARA_KEY_ALIAS }}
+        run: |
+          want=$(printf '%s' "$WANT" | tr -d '[:space:]' | tr '[:upper:]' '[:lower:]')
+          keys=$(keytool -list -keystore "$RUNNER_TEMP/release.jks" -storepass "$STORE_PW" | grep PrivateKeyEntry | cut -d, -f1)
+          alias=$(printf '%s\n' "$keys" | while read -r a; do
+            [ "$(printf '%s' "$a" | tr '[:upper:]' '[:lower:]')" = "$want" ] && echo "$a"; done | head -1)
+          if [ -z "$alias" ] && [ "$(printf '%s\n' "$keys" | grep -c .)" = 1 ]; then alias="$keys"; fi
+          if [ -z "$alias" ]; then echo "::error::SAYYARA_KEY_ALIAS not found in keystore"; exit 1; fi
+          echo "::add-mask::$alias"
+          echo "SAYYARA_KEY_ALIAS_RESOLVED=$alias" >> "$GITHUB_ENV"
+
       - name: Build release APKs and bundles
         env:
           SAYYARA_KEYSTORE_PASSWORD: ${{ secrets.SAYYARA_KEYSTORE_PASSWORD }}
-          SAYYARA_KEY_ALIAS: ${{ secrets.SAYYARA_KEY_ALIAS }}
+          SAYYARA_KEY_ALIAS: ${{ env.SAYYARA_KEY_ALIAS_RESOLVED }}
           SAYYARA_KEY_PASSWORD: ${{ secrets.SAYYARA_KEY_PASSWORD }}
         run: ./gradlew :core:jvmTest :app:assembleRelease :automotive:assembleRelease :app:bundleRelease :automotive:bundleRelease --console=plain
 
