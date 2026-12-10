@@ -73,4 +73,13 @@
 
     <!-- Parking SMS -->
     <string name="parking_sms_no_app">لا يوجد تطبيق رسائل لإرسال رسالة المواقف</string>
+
+    <!-- App updates -->
+    <string name="update_available_title">يتوفر تحديث</string>
+    <string name="update_available_body">الإصدار %1$s من سيّارة جاهز للتنزيل.</string>
+    <string name="update_ready_title">تم تنزيل التحديث</string>
+    <string name="update_ready_body">أعد تشغيل سيّارة لإكمال تثبيت التحديث.</string>
+    <string name="update_action">تحديث</string>
+    <string name="update_restart">إعادة التشغيل</string>
+    <string name="update_later">لاحقًا</string>
 </resources>

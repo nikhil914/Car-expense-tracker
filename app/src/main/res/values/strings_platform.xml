@@ -70,4 +70,13 @@
 
     <!-- Parking SMS -->
     <string name="parking_sms_no_app">No SMS app found to send the parking message</string>
+
+    <!-- App updates -->
+    <string name="update_available_title">Update available</string>
+    <string name="update_available_body">Sayyara %1$s is ready to download.</string>
+    <string name="update_ready_title">Update downloaded</string>
+    <string name="update_ready_body">Restart Sayyara to finish installing the update.</string>
+    <string name="update_action">Update</string>
+    <string name="update_restart">Restart</string>
+    <string name="update_later">Later</string>
 </resources>
