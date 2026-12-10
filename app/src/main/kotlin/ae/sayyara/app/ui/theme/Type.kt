@@ -1,7 +1,14 @@
+@file:OptIn(ExperimentalTextApi::class)
+
 package ae.sayyara.app.ui.theme
 
+import ae.sayyara.app.R
 import androidx.compose.material3.Typography
+import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
@@ -10,10 +17,53 @@ private val Base = Typography()
 /** Tabular figures so AED, km and km/L columns align and do not jitter as values change. */
 const val TABULAR = "tnum"
 
+private fun jakarta(weight: FontWeight) = Font(
+    R.font.plus_jakarta_sans,
+    weight,
+    variationSettings = FontVariation.Settings(FontVariation.weight(weight.weight)),
+)
+
+/** Plus Jakarta Sans (variable, OFL) for Latin UI. */
+val JakartaFamily = FontFamily(
+    jakarta(FontWeight.Normal),
+    jakarta(FontWeight.Medium),
+    jakarta(FontWeight.SemiBold),
+    jakarta(FontWeight.Bold),
+)
+
+/** IBM Plex Sans Arabic (OFL) for Arabic UI; it also carries Latin glyphs and digits. */
+val PlexArabicFamily = FontFamily(
+    Font(R.font.ibm_plex_sans_arabic_regular, FontWeight.Normal),
+    Font(R.font.ibm_plex_sans_arabic_medium, FontWeight.Medium),
+    Font(R.font.ibm_plex_sans_arabic_semibold, FontWeight.SemiBold),
+    Font(R.font.ibm_plex_sans_arabic_bold, FontWeight.Bold),
+)
+
 /**
- * System font (Roboto for Latin, Noto Sans Arabic for Arabic). Body line heights are ~15% taller
- * than M3 defaults so Arabic ascenders and descenders are not clipped.
+ * Body line heights are ~15% taller than M3 defaults so Arabic ascenders and descenders are not
+ * clipped. [family] is chosen per locale by the theme.
  */
+fun sayyaraTypography(family: FontFamily): Typography {
+    val t = SayyaraTypography
+    return Typography(
+        displayLarge = t.displayLarge.copy(fontFamily = family),
+        displayMedium = t.displayMedium.copy(fontFamily = family),
+        displaySmall = t.displaySmall.copy(fontFamily = family),
+        headlineLarge = t.headlineLarge.copy(fontFamily = family),
+        headlineMedium = t.headlineMedium.copy(fontFamily = family),
+        headlineSmall = t.headlineSmall.copy(fontFamily = family),
+        titleLarge = t.titleLarge.copy(fontFamily = family),
+        titleMedium = t.titleMedium.copy(fontFamily = family),
+        titleSmall = t.titleSmall.copy(fontFamily = family),
+        bodyLarge = t.bodyLarge.copy(fontFamily = family),
+        bodyMedium = t.bodyMedium.copy(fontFamily = family),
+        bodySmall = t.bodySmall.copy(fontFamily = family),
+        labelLarge = t.labelLarge.copy(fontFamily = family),
+        labelMedium = t.labelMedium.copy(fontFamily = family),
+        labelSmall = t.labelSmall.copy(fontFamily = family),
+    )
+}
+
 val SayyaraTypography = Typography(
     displaySmall = Base.displaySmall.copy(fontWeight = FontWeight.Bold, fontFeatureSettings = TABULAR),
     headlineLarge = Base.headlineLarge.copy(fontWeight = FontWeight.Bold, fontFeatureSettings = TABULAR),

@@ -14,7 +14,9 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.remember
 
 private val LightColors = lightColorScheme(
     primary = PrimaryLight, onPrimary = OnPrimaryLight,
@@ -79,7 +81,9 @@ fun SayyaraTheme(
         else -> LightColors
     }
     CompositionLocalProvider(LocalSayyaraColors provides if (dark) DarkExtendedColors else LightExtendedColors) {
-        MaterialTheme(colorScheme = colors, typography = SayyaraTypography, shapes = SayyaraShapes, content = content)
+        val arabic = LocalConfiguration.current.locales[0].language == "ar"
+        val typography = remember(arabic) { sayyaraTypography(if (arabic) PlexArabicFamily else JakartaFamily) }
+        MaterialTheme(colorScheme = colors, typography = typography, shapes = SayyaraShapes, content = content)
     }
 }
 
