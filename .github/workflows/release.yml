@@ -8,6 +8,10 @@ on:
       tag:
         description: "Release tag, e.g. v0.1.0"
         required: true
+      publish:
+        description: "Publish a GitHub release (off: only build the signed files)"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -70,6 +74,7 @@ jobs:
             [ "$(printf '%s' "$a" | tr '[:upper:]' '[:lower:]')" = "$want" ] && echo "$a"; done | head -1)
           if [ -z "$alias" ]; then echo "::error::SAYYARA_KEY_ALIAS not found in keystore"; exit 1; fi
           echo "::add-mask::$alias"
+          keytool -list -v -keystore "$RUNNER_TEMP/release.jks" -storepass "$STORE_PW" -alias "$alias" | grep -E "Owner:|SHA256:"
           echo "SAYYARA_KEY_ALIAS_RESOLVED=$alias" >> "$GITHUB_ENV"
 
       - name: Build release APKs and bundles
@@ -105,7 +110,15 @@ jobs:
             fi
           done
 
+      - name: Upload signed files
+        uses: actions/upload-artifact@v6
+        with:
+          name: release-${{ env.TAG }}
+          path: dist/
+          retention-days: 14
+
       - name: Publish GitHub release
+        if: github.event_name == 'push' || inputs.publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
