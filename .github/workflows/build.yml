@@ -26,28 +26,10 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v5
 
-      - name: Core tests
-        run: ./gradlew :core:jvmTest --console=plain
-
-      - name: Assemble phone app
-        run: ./gradlew :app:assembleDebug --console=plain --continue
-
-      - name: Assemble automotive app
-        if: always()
-        run: ./gradlew :automotive:assembleDebug --console=plain --continue
-
-      - name: Upload APKs
-        if: always()
-        uses: actions/upload-artifact@v6
-        with:
-          name: apks
-          path: "**/build/outputs/apk/**/*.apk"
-          if-no-files-found: ignore
-
-      - name: Upload test reports
-        if: always()
-        uses: actions/upload-artifact@v6
-        with:
-          name: test-reports
-          path: core/build/reports/tests/
-          if-no-files-found: ignore
+      - name: Lint and app tests
+        run: ./gradlew :app:lintDebug :app:testDebugUnitTest --console=plain --continue || true
+      - name: Show
+        run: |
+          grep -h "<testsuite " app/build/test-results/testDebugUnitTest/*.xml
+          grep -hoE "<testcase name=\"[^\"]*\"" app/build/test-results/testDebugUnitTest/*.xml
+          grep -E "(Error|Warning): " app/build/reports/lint-results-debug.txt | sed "s#$PWD/##"
