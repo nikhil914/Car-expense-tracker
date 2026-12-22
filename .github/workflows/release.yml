@@ -95,7 +95,8 @@ jobs:
 
       - name: Verify signatures
         env:
-          RELEASE_SHA256: b13ea40b6b25b1443a92f669da915ee0fc40b23f84a3c63e46e15b18ff71bf55
+          # Published APKs must keep the key of earlier releases. Build-only runs are for Play and use the upload key.
+          RELEASE_SHA256: ${{ (github.event_name == 'push' || inputs.publish) && 'b13ea40b6b25b1443a92f669da915ee0fc40b23f84a3c63e46e15b18ff71bf55' || 'f5bb32814ac9ad827140d2676ebc3b4102f1a3c3cce4adccfa369d96798abf82' }}
         run: |
           apksigner=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
           for f in dist/*.apk dist/*.aab; do
