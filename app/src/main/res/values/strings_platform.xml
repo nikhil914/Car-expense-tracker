@@ -73,10 +73,13 @@
 
     <!-- App updates -->
     <string name="update_available_title">Update available</string>
-    <string name="update_available_body">Sayyara %1$s is ready to download.</string>
+    <string name="update_available_body">A new version of Sayyara is available. It downloads in the background while you keep using the app.</string>
     <string name="update_ready_title">Update downloaded</string>
     <string name="update_ready_body">Restart Sayyara to finish installing the update.</string>
+    <string name="update_failed_title">Update not finished</string>
+    <string name="update_failed_body">Check your connection and try again.</string>
+    <string name="update_retry">Try again</string>
     <string name="update_action">Update</string>
-    <string name="update_restart">Restart</string>
+    <string name="update_restart">Restart to update</string>
     <string name="update_later">Later</string>
 </resources>
