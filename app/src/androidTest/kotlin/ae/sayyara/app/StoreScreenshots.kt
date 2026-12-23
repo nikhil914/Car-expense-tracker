@@ -40,7 +40,7 @@ class StoreScreenshots {
         try { block() } catch (t: Throwable) {
             android.util.Log.e("SHOTS", name, t)
             sh("screencap -p /data/local/tmp/shots/fail-$name.png")
-            device.dumpWindowHierarchy(java.io.File(ctx.cacheDir, "d.xml"))
+            sh("am start -W --activity-clear-task -n ae.sayyara.app/.MainActivity"); Thread.sleep(3000)
         }
     }
 
@@ -91,7 +91,7 @@ class StoreScreenshots {
         open(null); Thread.sleep(3000)
         attempt("setup") {
             tap("English"); shot("10-consent"); tapStart("I agree"); Thread.sleep(500); tap("Continue")
-            shot("11-setup"); type(0, "Family SUV"); device.pressBack(); shot("12-setup-named"); tapStart("Save"); Thread.sleep(2500); shot("13-home-empty")
+            shot("11-setup"); type(0, "Family SUV"); shot("12-setup-named"); tapStart("Save"); Thread.sleep(2500); shot("13-home-empty")
         }
         attempt("firstfill") {
             tap("Add fill-up"); type(0, "180"); type(1, "41000"); shot("14-first-fill")
@@ -106,11 +106,11 @@ class StoreScreenshots {
             sh("screencap -p /data/local/tmp/shots/18-cost-saved.png"); Thread.sleep(5000)
         }
         attempt("fill") {
-            tap("Add fill-up"); type(0, "137"); device.pressBack(); shot("19-fill")
+            tap("Add fill-up"); type(0, "137"); shot("19-fill")
             tapStart("Save fill-up"); Thread.sleep(700); sh("screencap -p /data/local/tmp/shots/20-fill-saved.png"); Thread.sleep(5000)
         }
         attempt("backdate") {
-            tap("Add fill-up"); type(0, "100"); device.pressBack(); scrollTo("Date"); 
+            tap("Add fill-up"); type(0, "100"); scrollTo("Date"); 
             device.findObject(By.desc("Pick date")).click(); Thread.sleep(1500); shot("21-picker")
             device.findObject(By.descContains("Previous month"))?.click() ?: device.findObject(By.descContains("previous month"))?.click(); Thread.sleep(1200)
             (device.findObject(By.textContains("November 10")) ?: device.findObject(By.descContains("November 10")) ?: device.findObject(By.text("10")))?.click()
@@ -119,7 +119,7 @@ class StoreScreenshots {
         }
         attempt("reminders") {
             tap("More"); tap("Reminders"); shot("24-reminders-off")
-            tap("Add reminder"); type(0, "Car wash plan"); device.pressBack(); type(2, "60000"); device.pressBack()
+            tap("Add reminder"); type(0, "Car wash plan"); type(2, "60000")
             tapStart("Save"); Thread.sleep(2500); shot("25-permission")
             device.findObject(By.text("Allow"))?.click(); Thread.sleep(2500); shot("26-reminders-on"); device.pressBack(); Thread.sleep(800)
         }
@@ -127,7 +127,7 @@ class StoreScreenshots {
             sh("settings put global auto_time 0"); sh("su 0 date 010510002027.00"); Thread.sleep(1500)
             android.util.Log.i("SHOTS", "date " + sh("date"))
             sh("am start -W -n ae.sayyara.app/.MainActivity -a android.intent.action.VIEW -d sayyara://add-fill"); Thread.sleep(3000)
-            type(0, "100"); device.pressBack(); shot("27-january-fill"); device.pressBack(); Thread.sleep(1200); shot("28-january-home")
+            type(0, "100"); shot("27-january-fill"); device.pressBack(); Thread.sleep(1200); shot("28-january-home")
         }
         attempt("arabic") {
             sh("cmd locale set-app-locales ae.sayyara.app --user 0 --locales ar"); Thread.sleep(3000)
