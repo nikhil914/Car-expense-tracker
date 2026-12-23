@@ -1,0 +1,8 @@
+
+ae.sayyara.app.StoreScreenshots:.
+
+Time: ١٥٠٫٩٨٦
+
+OK (1 test)
+
+

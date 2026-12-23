@@ -1,0 +1,168 @@
+package: name='ae.sayyara.app' versionCode='9' versionName='0.2.2' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+minSdkVersion:'26'
+targetSdkVersion:'37'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'
+uses-permission: name='android.permission.ACCESS_COARSE_LOCATION'
+uses-permission: name='android.permission.ACCESS_FINE_LOCATION'
+uses-permission: name='com.google.android.gms.permission.CAR_FUEL'
+uses-permission: name='com.google.android.gms.permission.CAR_MILEAGE'
+uses-permission: name='com.google.android.gms.permission.CAR_SPEED'
+uses-permission: name='android.permission.WAKE_LOCK'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+uses-permission: name='android.permission.FOREGROUND_SERVICE'
+uses-permission: name='android.permission.ACCESS_WIFI_STATE'
+uses-permission: name='ae.sayyara.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+application-label:'Sayyara'
+application-label-af:'Sayyara'
+application-label-am:'Sayyara'
+application-label-ar:'سيّارة'
+application-label-as:'Sayyara'
+application-label-az:'Sayyara'
+application-label-be:'Sayyara'
+application-label-bg:'Sayyara'
+application-label-bn:'Sayyara'
+application-label-bs:'Sayyara'
+application-label-ca:'Sayyara'
+application-label-cs:'Sayyara'
+application-label-da:'Sayyara'
+application-label-de:'Sayyara'
+application-label-el:'Sayyara'
+application-label-en-AU:'Sayyara'
+application-label-en-CA:'Sayyara'
+application-label-en-GB:'Sayyara'
+application-label-en-IN:'Sayyara'
+application-label-en-XC:'Sayyara'
+application-label-es:'Sayyara'
+application-label-es-US:'Sayyara'
+application-label-et:'Sayyara'
+application-label-eu:'Sayyara'
+application-label-fa:'Sayyara'
+application-label-fi:'Sayyara'
+application-label-fr:'Sayyara'
+application-label-fr-CA:'Sayyara'
+application-label-gl:'Sayyara'
+application-label-gu:'Sayyara'
+application-label-he:'Sayyara'
+application-label-hi:'Sayyara'
+application-label-hr:'Sayyara'
+application-label-hu:'Sayyara'
+application-label-hy:'Sayyara'
+application-label-in:'Sayyara'
+application-label-is:'Sayyara'
+application-label-it:'Sayyara'
+application-label-iw:'Sayyara'
+application-label-ja:'Sayyara'
+application-label-ka:'Sayyara'
+application-label-kk:'Sayyara'
+application-label-km:'Sayyara'
+application-label-kn:'Sayyara'
+application-label-ko:'Sayyara'
+application-label-ky:'Sayyara'
+application-label-lo:'Sayyara'
+application-label-lt:'Sayyara'
+application-label-lv:'Sayyara'
+application-label-mk:'Sayyara'
+application-label-ml:'Sayyara'
+application-label-mn:'Sayyara'
+application-label-mr:'Sayyara'
+application-label-ms:'Sayyara'
+application-label-my:'Sayyara'
+application-label-nb:'Sayyara'
+application-label-ne:'Sayyara'
+application-label-nl:'Sayyara'
+application-label-or:'Sayyara'
+application-label-pa:'Sayyara'
+application-label-pl:'Sayyara'
+application-label-pt:'Sayyara'
+application-label-pt-BR:'Sayyara'
+application-label-pt-PT:'Sayyara'
+application-label-ro:'Sayyara'
+application-label-ru:'Sayyara'
+application-label-si:'Sayyara'
+application-label-sk:'Sayyara'
+application-label-sl:'Sayyara'
+application-label-sq:'Sayyara'
+application-label-sr:'Sayyara'
+application-label-sr-Latn:'Sayyara'
+application-label-sv:'Sayyara'
+application-label-sw:'Sayyara'
+application-label-ta:'Sayyara'
+application-label-te:'Sayyara'
+application-label-th:'Sayyara'
+application-label-tl:'Sayyara'
+application-label-tr:'Sayyara'
+application-label-uk:'Sayyara'
+application-label-ur:'Sayyara'
+application-label-uz:'Sayyara'
+application-label-vi:'Sayyara'
+application-label-zh-CN:'Sayyara'
+application-label-zh-HK:'Sayyara'
+application-label-zh-TW:'Sayyara'
+application-label-zu:'Sayyara'
+application-icon-120:'res/mipmap-anydpi-v21/ic_launcher.xml'
+application-icon-160:'res/mipmap-anydpi-v21/ic_launcher.xml'
+application-icon-240:'res/mipmap-anydpi-v21/ic_launcher.xml'
+application-icon-320:'res/mipmap-anydpi-v21/ic_launcher.xml'
+application-icon-480:'res/mipmap-anydpi-v21/ic_launcher.xml'
+application-icon-640:'res/mipmap-anydpi-v21/ic_launcher.xml'
+application-icon-65534:'res/mipmap-anydpi-v21/ic_launcher.xml'
+application: label='Sayyara' icon='res/mipmap-anydpi-v21/ic_launcher.xml'
+application-debuggable
+launchable-activity: name='ae.sayyara.app.MainActivity'  label='' icon=''
+uses-library-not-required:'androidx.window.extensions'
+uses-library-not-required:'androidx.window.sidecar'
+feature-group: label=''
+  uses-feature: name='android.hardware.vulkan.version' version='4194307'
+  uses-feature-not-required: name='android.hardware.wifi'
+  uses-feature: name='android.hardware.faketouch'
+  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'
+  uses-feature: name='android.hardware.location'
+  uses-implied-feature: name='android.hardware.location' reason='requested android.permission.ACCESS_COARSE_LOCATION permission, and requested android.permission.ACCESS_FINE_LOCATION permission'
+provides-component:'app-widget'
+main
+other-activities
+other-receivers
+other-services
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+supports-any-density: 'true'
+locales: '--_--' 'af' 'am' 'ar' 'as' 'az' 'be' 'bg' 'bn' 'bs' 'ca' 'cs' 'da' 'de' 'el' 'en-AU' 'en-CA' 'en-GB' 'en-IN' 'en-XC' 'es' 'es-US' 'et' 'eu' 'fa' 'fi' 'fr' 'fr-CA' 'gl' 'gu' 'he' 'hi' 'hr' 'hu' 'hy' 'in' 'is' 'it' 'iw' 'ja' 'ka' 'kk' 'km' 'kn' 'ko' 'ky' 'lo' 'lt' 'lv' 'mk' 'ml' 'mn' 'mr' 'ms' 'my' 'nb' 'ne' 'nl' 'or' 'pa' 'pl' 'pt' 'pt-BR' 'pt-PT' 'ro' 'ru' 'si' 'sk' 'sl' 'sq' 'sr' 'sr-Latn' 'sv' 'sw' 'ta' 'te' 'th' 'tl' 'tr' 'uk' 'ur' 'uz' 'vi' 'zh-CN' 'zh-HK' 'zh-TW' 'zu'
+densities: '120' '160' '240' '320' '480' '640' '65534'
+native-code: 'arm64-v8a' 'armeabi-v7a' 'x86' 'x86_64'
+--- 16K zip
+Verifying alignment of app/build/outputs/apk/debug/app-debug.apk (4)...
+27656192 lib/arm64-v8a/libandroidx.graphics.path.so (OK)
+27672576 lib/arm64-v8a/libdatastore_shared_counter.so (OK)
+27688960 lib/arm64-v8a/libmaplibre.so (OK)
+40763392 lib/arm64-v8a/libmlkit_google_ocr_pipeline.so (OK)
+51838976 lib/armeabi-v7a/libandroidx.graphics.path.so (OK)
+51855360 lib/armeabi-v7a/libdatastore_shared_counter.so (OK)
+51871744 lib/armeabi-v7a/libmaplibre.so (OK)
+61521920 lib/armeabi-v7a/libmlkit_google_ocr_pipeline.so (OK)
+68304896 lib/x86/libandroidx.graphics.path.so (OK)
+68321280 lib/x86/libdatastore_shared_counter.so (OK)
+68337664 lib/x86/libmaplibre.so (OK)
+81788928 lib/x86/libmlkit_google_ocr_pipeline.so (OK)
+93356032 lib/x86_64/libandroidx.graphics.path.so (OK)
+93372416 lib/x86_64/libdatastore_shared_counter.so (OK)
+93388800 lib/x86_64/libmaplibre.so (OK)
+107053056 lib/x86_64/libmlkit_google_ocr_pipeline.so (OK)
+Verification successful
+--- ELF
+/tmp/x/lib/x86_64/libmlkit_google_ocr_pipeline.so 0x4000 
+/tmp/x/lib/x86_64/libdatastore_shared_counter.so 0x4000 
+/tmp/x/lib/x86_64/libandroidx.graphics.path.so 0x4000 
+/tmp/x/lib/x86_64/libmaplibre.so 0x4000 
+/tmp/x/lib/armeabi-v7a/libmlkit_google_ocr_pipeline.so 0x1000 
+/tmp/x/lib/armeabi-v7a/libdatastore_shared_counter.so 0x4000 
+/tmp/x/lib/armeabi-v7a/libandroidx.graphics.path.so 0x4000 
+/tmp/x/lib/armeabi-v7a/libmaplibre.so 0x1000 
+/tmp/x/lib/x86/libmlkit_google_ocr_pipeline.so 0x1000 
+/tmp/x/lib/x86/libdatastore_shared_counter.so 0x4000 
+/tmp/x/lib/x86/libandroidx.graphics.path.so 0x4000 
+/tmp/x/lib/x86/libmaplibre.so 0x1000 
+/tmp/x/lib/arm64-v8a/libmlkit_google_ocr_pipeline.so 0x4000 
+/tmp/x/lib/arm64-v8a/libdatastore_shared_counter.so 0x4000 
+/tmp/x/lib/arm64-v8a/libandroidx.graphics.path.so 0x4000 
+/tmp/x/lib/arm64-v8a/libmaplibre.so 0x4000 
