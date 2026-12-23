@@ -88,18 +88,22 @@ class StoreScreenshots {
         inst.runOnMainSync {
             UiSettingsStore(ctx).update { it.copy(onboardingDone = true, consentAccepted = true, monthlyBudgetAed = 1200.0) }
         }
-        open(null)
+        open(null); Thread.sleep(3000)
+        val demo = "am broadcast -a com.android.systemui.demo -e command"
+        sh("settings put global sysui_demo_allowed 1"); Thread.sleep(1000)
+        listOf("enter", "clock -e hhmm 0930", "battery -e level 100 -e plugged false", "network -e wifi show -e level 4 -e fully true",
+            "network -e mobile hide", "notifications -e visible false").forEach { sh("$demo $it"); Thread.sleep(400) }
         attempt("home") { device.wait(Until.hasObject(By.text("Stats")), 20000); Thread.sleep(3000); shot("01-home") }
         attempt("history") { tap("History"); shot("04-history") }
         attempt("stats") { tap("Stats"); shot("03-stats")
             device.swipe(540, 1500, 540, 500, 40); shot("03-stats-b") }
         attempt("reminders") { tap("More"); shot("x-more"); tap("Reminders"); shot("06-reminders"); device.pressBack(); Thread.sleep(800) }
-        attempt("about") { tap("About"); shot("x-about"); device.pressBack(); Thread.sleep(800) }
+        attempt("about") { device.swipe(540, 1400, 540, 400, 30); Thread.sleep(800); tap("About"); shot("x-about"); device.pressBack(); Thread.sleep(800) }
         attempt("backup") { tap("Backup and restore"); shot("x-backup"); device.pressBack(); Thread.sleep(800) }
         attempt("fill") {
             open("sayyara://add-fill")
             device.wait(Until.findObject(By.textContains("AED 150")), 8000)?.click()
-            shot("02-fill"); device.pressBack(); Thread.sleep(1000); device.pressBack(); Thread.sleep(1000)
+            Thread.sleep(800); device.pressBack(); shot("02-fill"); device.pressBack(); Thread.sleep(1000); device.pressBack(); Thread.sleep(1000)
         }
         attempt("expense") { open("sayyara://expenses/add?category=PARKING"); shot("07-expense"); device.pressBack(); Thread.sleep(1000) }
         attempt("route") {
@@ -108,12 +112,12 @@ class StoreScreenshots {
             device.swipe(540, 1750, 540, 1100, 40); Thread.sleep(1500)
             val f = fields()
             android.util.Log.i("SHOTS", "fields " + f.map { it.text })
-            listOf("25.25320", "55.36570", "25.08050", "55.14030").forEachIndexed { i, t -> fields()[i].text = t; Thread.sleep(400) }
+            listOf("25.19720", "55.27440", "24.48700", "54.35600").forEachIndexed { i, t -> fields()[i].text = t; Thread.sleep(400) }
             shot("x-route-filled")
             for (k in 0 until 8) { if (device.hasObject(By.text("Estimate cost"))) break; device.swipe(540, 1500, 540, 500, 40); Thread.sleep(600) }
             tap("Estimate cost"); Thread.sleep(15000); shot("x-route-after")
             repeat(6) { device.swipe(1040, 400, 1040, 1700, 20); Thread.sleep(400) }
-            Thread.sleep(6000); shot("05-trip")
+            Thread.sleep(6000); shot("05-trip"); device.swipe(1050, 1500, 1050, 1050, 60); Thread.sleep(2500); shot("05-trip-b")
             device.pressBack()
         }
         attempt("arabic") {
