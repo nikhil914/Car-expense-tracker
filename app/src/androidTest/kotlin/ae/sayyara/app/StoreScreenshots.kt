@@ -85,8 +85,9 @@ class StoreScreenshots {
         rem("r4", ReminderKind.TYRES, "Rotate tyres", 90)
     }
 
-    private fun type(index: Int, text: String) { clearDialog(); device.findObjects(By.clazz("android.widget.EditText"))[index].text = text; Thread.sleep(500) }
-    private fun scrollTo(text: String) { for (k in 0 until 8) { if (device.hasObject(By.textStartsWith(text))) return; device.swipe(540, 1500, 540, 800, 40); Thread.sleep(500) } }
+    private fun type(index: Int, text: String) { clearDialog(); device.findObjects(By.clazz("android.widget.EditText"))[index].text = text; Thread.sleep(700); hideKeyboard() }
+    private fun hideKeyboard() { if (sh("dumpsys input_method").contains("mInputShown=true")) { device.pressBack(); Thread.sleep(800) } }
+    private fun scrollTo(text: String) { hideKeyboard(); for (k in 0 until 8) { if (device.hasObject(By.textStartsWith(text))) return; device.swipe(540, 1500, 540, 800, 40); Thread.sleep(500) } }
     private fun tapStart(text: String) { scrollTo(text); (device.findObject(By.textStartsWith(text)) ?: error("not found: $text")).click() }
 
     @Test fun capture() {
