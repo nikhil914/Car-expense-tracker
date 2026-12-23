@@ -16,6 +16,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -93,21 +97,30 @@ jobs:
           cp automotive/build/outputs/bundle/release/*.aab "dist/sayyara-automotive-$TAG.aab"
           ls -l dist
 
+      # Bundles go to Play and must carry the upload key. Published APKs must carry the key of the
+      # earlier GitHub releases, or phones refuse the update; otherwise they are left out of the release.
       - name: Verify signatures
         env:
-          # Published APKs must keep the key of earlier releases. Build-only runs are for Play and use the upload key.
-          RELEASE_SHA256: ${{ (github.event_name == 'push' || inputs.publish) && 'b13ea40b6b25b1443a92f669da915ee0fc40b23f84a3c63e46e15b18ff71bf55' || 'f5bb32814ac9ad827140d2676ebc3b4102f1a3c3cce4adccfa369d96798abf82' }}
+          UPLOAD_SHA256: f5bb32814ac9ad827140d2676ebc3b4102f1a3c3cce4adccfa369d96798abf82
+          SIDELOAD_SHA256: b13ea40b6b25b1443a92f669da915ee0fc40b23f84a3c63e46e15b18ff71bf55
+          PUBLISH: ${{ github.event_name == 'push' || inputs.publish }}
         run: |
           apksigner=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
-          for f in dist/*.apk dist/*.aab; do
-            echo "== $f"
-            case "$f" in
-              *.apk) out=$("$apksigner" verify --print-certs "$f" 2>&1) || { echo "$out"; exit 1; } ;;
-              *.aab) out=$(keytool -printcert -jarfile "$f" 2>&1) || { echo "$out"; exit 1; } ;;
-            esac
-            echo "$out" | grep -iE "certificate (DN|SHA-256)|Owner:|SHA256:" || true
-            if ! echo "$out" | tr -d ':' | tr '[:upper:]' '[:lower:]' | grep -q "$RELEASE_SHA256"; then
-              echo "::error::$f is not signed with the release key"; exit 1
+          signed_with() { echo "$out" | tr -d ':' | tr '[:upper:]' '[:lower:]' | grep -q "$1"; }
+          for f in dist/*.aab; do
+            out=$(keytool -printcert -jarfile "$f" 2>&1) || { echo "$out"; exit 1; }
+            signed_with "$UPLOAD_SHA256" || { echo "::error::$f is not signed with the Play upload key"; exit 1; }
+            echo "$f: Play upload key"
+          done
+          for f in dist/*.apk; do
+            out=$("$apksigner" verify --print-certs "$f" 2>&1) || { echo "$out"; exit 1; }
+            if signed_with "$SIDELOAD_SHA256"; then
+              echo "$f: sideload key"
+            elif ! signed_with "$UPLOAD_SHA256"; then
+              echo "::error::$f is signed with an unknown key"; exit 1
+            elif [ "$PUBLISH" = true ]; then
+              echo "::notice::$f left out: it cannot update installs of earlier GitHub releases"
+              rm "$f"
             fi
           done
 
@@ -123,6 +136,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$TAG" dist/*.apk dist/*.aab --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+          gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "Sayyara $TAG" --prerelease \
-            --notes "Phone app (Android 8.0+, includes Android Auto) and Android Automotive OS build. The .aab files are for Play Console upload. Untested pre-release built from $GITHUB_SHA."
+            --notes "Signed app bundles for Play Console: sayyara-phone for phones (Android 8.0+, includes Android Auto), sayyara-automotive for Android Automotive OS. Built from $GITHUB_SHA."
