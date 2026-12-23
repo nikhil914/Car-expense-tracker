@@ -1,7 +1,7 @@
 
 ae.sayyara.app.StoreScreenshots:.
 
-Time: ١٥٠٫٩٨٦
+Time: ١٥٢٫٢٢٧
 
 OK (1 test)
 
