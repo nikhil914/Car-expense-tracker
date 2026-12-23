@@ -93,7 +93,7 @@
     <string name="fill_mode_by_amount">بـ %1$s</string>
     <string name="fill_no_vehicle">أضف مركبة أولًا</string>
     <string name="fill_odometer">عداد المسافة (كم)</string>
-    <string name="fill_odometer_estimated">مقدّر من قيادتك</string>
+    <string name="fill_odometer_estimated">قراءة تقديرية، تحقق من عداد السيارة</string>
     <string name="fill_odometer_last">الأخير: %1$s كم</string>
     <string name="fill_price_official">السعر الرسمي في الإمارات لشهر %1$s</string>
     <string name="fill_price_per_kwh">السعر لكل كيلوواط ساعة</string>
@@ -168,7 +168,7 @@
     <string name="price_forecast">تقدير</string>
     <string name="price_per_litre_value">%1$s / لتر</string>
     <string name="price_provisional">مؤقت</string>
-    <string name="price_provisional_explain">لم يُعلن سعر الشهر القادم بعد. يُستخدم أحدث سعر.</string>
+    <string name="price_provisional_explain">السعر الرسمي لهذا الشهر غير متوفر في التطبيق بعد. يُستخدم آخر سعر معروف.</string>
     <string name="privacy_body">تبقى سجلاتك على هذا الهاتف، وفي النسخ الاحتياطية التي تنشئها، وفي نسخة أندرويد الاحتياطية إذا كانت مفعّلة. ترسل خريطة الرحلة وحساب المسار طلبات الخريطة والنقاط التي تختارها إلى خدمات الخرائط. لا يوجد حساب ولا إعلانات.</string>
     <string name="privacy_policy_link">اقرأ سياسة الخصوصية</string>
     <string name="privacy_title">الخصوصية</string>
@@ -283,7 +283,7 @@
     <string name="warning_implausible_price">السعر يبدو غير معتاد</string>
     <string name="warning_level_out_of_range">مستوى الخزان خارج النطاق</string>
     <string name="warning_odo_date_mismatch">عداد المسافة لا يطابق ترتيب التواريخ</string>
-    <string name="warning_odo_not_increasing">يجب أن يكون العداد أعلى من التعبئة السابقة</string>
+    <string name="warning_odo_not_increasing">قراءة العداد لا تتوافق مع التعبئات قبل هذا التاريخ وبعده</string>
     <string name="warning_possible_missed_fill">هل فاتتك تعبئة؟</string>
     <string name="warning_total_mismatch">الإجمالي لا يطابق الكمية × السعر</string>
     <string name="dashboard_running_cost">تكلفة التشغيل</string>
@@ -392,4 +392,22 @@
     <string name="report_done">تم حفظ التقرير</string>
     <string name="report_failed">تعذّر حفظ التقرير</string>
     <string name="route_map_hint">اضغط على الخريطة لتحديد نقطة البداية، ثم اضغط مرة أخرى لتحديد الوجهة.</string>
+    <string name="dashboard_add_cost">إضافة تكلفة</string>
+    <string name="fill_odometer_estimated_last">قراءة تقديرية، تحقق من عداد السيارة. الأخيرة: %1$s كم</string>
+    <string name="fill_provisional_pill">مبدئي · سعر %1$s · %2$s / %3$s</string>
+    <string name="fill_from_car_hint_provisional">تحقق من المبلغ ثم احفظ. السعر الرسمي لهذا الشهر غير متوفر في التطبيق بعد، لذلك يُستخدم آخر سعر معروف.</string>
+    <string name="saved_plain">تم الحفظ</string>
+    <string name="saved_fill">تم حفظ التعبئة</string>
+    <string name="saved_economy_better">%1$s هذه المرة، أفضل من معدلك المعتاد %2$s</string>
+    <string name="saved_economy_same">%1$s هذه المرة، قريب من معدلك المعتاد</string>
+    <string name="saved_economy_worse">%1$s هذه المرة. معدلك المعتاد %2$s</string>
+    <string name="saved_economy_first">أول نتيجة لك: %1$s</string>
+    <string name="saved_first_full">تم حفظ التعبئة. املأ الخزان مرة أخرى لمعرفة استهلاكك</string>
+    <string name="saved_partial">تم حفظ التعبئة. ستُحتسب مع الخزان الممتلئ التالي</string>
+    <string name="saved_cost">تم حفظ %1$s. أنفقت %2$s في %3$s</string>
+    <string name="notifications_off_title">الإشعارات متوقفة</string>
+    <string name="notifications_off_body">لن تصلك التذكيرات حتى تفعّل الإشعارات.</string>
+    <string name="notifications_turn_on">تفعيل الإشعارات</string>
+    <string name="vehicle_more_optional">تفاصيل إضافية (اختياري)</string>
+    <string name="vehicle_tank_hint">اتركه فارغًا إذا لم تكن متأكدًا. يحتاجه اكتشاف التعبئة في السيارة.</string>
 </resources>

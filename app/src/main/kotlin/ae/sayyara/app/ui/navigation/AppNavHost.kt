@@ -30,12 +30,15 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -48,6 +51,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import kotlin.reflect.KClass
+import kotlinx.coroutines.launch
 
 private data class Tab(val route: Any, val cls: KClass<*>, val icon: ImageVector, val label: Int)
 
@@ -67,6 +71,12 @@ fun AppNavHost(onboardingDone: Boolean, pendingLink: DeepLinkAction?, onLinkHand
     val nav = rememberNavController()
     var fill by remember { mutableStateOf<FillSheetRequest?>(null) }
     var expense by remember { mutableStateOf<ExpenseSheetRequest?>(null) }
+    val snackbar = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    val showSaved: (String) -> Unit = { message ->
+        snackbar.currentSnackbarData?.dismiss()
+        scope.launch { snackbar.showSnackbar(message) }
+    }
     val entry by nav.currentBackStackEntryAsState()
     val dest = entry?.destination
     val showBar = tabs.any { t -> dest?.hasRoute(t.cls) == true }
@@ -82,7 +92,7 @@ fun AppNavHost(onboardingDone: Boolean, pendingLink: DeepLinkAction?, onLinkHand
         onLinkHandled()
     }
 
-    Scaffold(bottomBar = {
+    Scaffold(snackbarHost = { SnackbarHost(snackbar) }, bottomBar = {
         if (showBar) NavigationBar {
             tabs.forEach { t ->
                 NavigationBarItem(
@@ -109,6 +119,7 @@ fun AppNavHost(onboardingDone: Boolean, pendingLink: DeepLinkAction?, onLinkHand
             composable<DashboardRoute> {
                 HomeScreen(
                     onAddFill = { fill = FillSheetRequest() },
+                    onAddCost = { expense = ExpenseSheetRequest(category = it) },
                     onAddVehicle = { nav.navigate(VehicleEditRoute()) },
                     onOpenReminders = { nav.navigate(RemindersRoute) },
                     onMulkiyaWizard = { nav.navigate(MulkiyaWizardRoute) },
@@ -153,6 +164,6 @@ fun AppNavHost(onboardingDone: Boolean, pendingLink: DeepLinkAction?, onLinkHand
         }
     }
 
-    fill?.let { req -> AddFillUpSheet(req, onDismiss = { fill = null }) }
-    expense?.let { req -> AddExpenseSheet(req, onDismiss = { expense = null }) }
+    fill?.let { req -> AddFillUpSheet(req, onDismiss = { fill = null }, onSaved = showSaved) }
+    expense?.let { req -> AddExpenseSheet(req, onDismiss = { expense = null }, onSaved = showSaved) }
 }
