@@ -1,4 +1,5 @@
 set -x
+adb shell settings put global hide_error_dialogs 1; sleep 30
 adb shell wm size 1080x1920; adb shell wm density 420
 adb shell cmd overlay enable com.android.internal.systemui.navbar.gestural
 adb shell settings put global sysui_demo_allowed 1
