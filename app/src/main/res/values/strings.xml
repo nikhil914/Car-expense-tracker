@@ -4,7 +4,8 @@
     <string name="app_name">Sayyara</string>
     <string name="about_title">About</string>
     <string name="about_body">Sayyara tracks fuel, charging and every car cost in the UAE, with exact monthly fuel prices.</string>
-    <string name="about_price_disclaimer">Fuel prices follow the UAE Fuel Price Committee monthly announcement. Verify before relying on them.</string>
+    <string name="about_price_disclaimer">Fuel prices are copied from the UAE Fuel Price Committee monthly announcement. Verify before relying on them. Sayyara is an independent app and does not represent any government entity.</string>
+    <string name="about_price_source_link">Price announcements: wam.ae</string>
     <string name="action_add_vehicle">Add vehicle</string>
     <string name="action_back">Back</string>
     <string name="action_cancel">Cancel</string>
@@ -168,7 +169,8 @@
     <string name="price_per_litre_value">%1$s / L</string>
     <string name="price_provisional">Provisional</string>
     <string name="price_provisional_explain">Next month\'s price is not announced yet. Using the latest price.</string>
-    <string name="privacy_body">Your data stays on this device unless you turn on backup. Location is used only when you choose it. You can export or delete everything at any time.</string>
+    <string name="privacy_body">Your records stay on this phone, in backups you make, and in your Android backup if it is on. The trip map and route lookup send map requests and the points you pick to map services. There is no account and there are no ads.</string>
+    <string name="privacy_policy_link">Read the privacy policy</string>
     <string name="privacy_title">Privacy</string>
     <string name="reminder_add">Add reminder</string>
     <string name="reminder_done">Done</string>

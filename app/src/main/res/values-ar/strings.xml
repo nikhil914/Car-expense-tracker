@@ -4,7 +4,8 @@
     <string name="app_name">سيّارة</string>
     <string name="about_title">حول التطبيق</string>
     <string name="about_body">يتتبع سيّارة الوقود والشحن وكل تكاليف السيارة في الإمارات، بأسعار الوقود الشهرية الرسمية.</string>
-    <string name="about_price_disclaimer">تتبع أسعار الوقود الإعلان الشهري للجنة أسعار الوقود في الإمارات. يرجى التحقق قبل الاعتماد عليها.</string>
+    <string name="about_price_disclaimer">أسعار الوقود منقولة من الإعلان الشهري للجنة أسعار الوقود في الإمارات. يرجى التحقق قبل الاعتماد عليها. سيّارة تطبيق مستقل ولا يمثّل أي جهة حكومية.</string>
+    <string name="about_price_source_link">إعلانات الأسعار: wam.ae</string>
     <string name="action_add_vehicle">إضافة مركبة</string>
     <string name="action_back">رجوع</string>
     <string name="action_cancel">إلغاء</string>
@@ -168,7 +169,8 @@
     <string name="price_per_litre_value">%1$s / لتر</string>
     <string name="price_provisional">مؤقت</string>
     <string name="price_provisional_explain">لم يُعلن سعر الشهر القادم بعد. يُستخدم أحدث سعر.</string>
-    <string name="privacy_body">تبقى بياناتك على هذا الجهاز ما لم تفعّل النسخ الاحتياطي. يُستخدم الموقع فقط عندما تختار ذلك. يمكنك تصدير كل شيء أو حذفه في أي وقت.</string>
+    <string name="privacy_body">تبقى سجلاتك على هذا الهاتف، وفي النسخ الاحتياطية التي تنشئها، وفي نسخة أندرويد الاحتياطية إذا كانت مفعّلة. ترسل خريطة الرحلة وحساب المسار طلبات الخريطة والنقاط التي تختارها إلى خدمات الخرائط. لا يوجد حساب ولا إعلانات.</string>
+    <string name="privacy_policy_link">اقرأ سياسة الخصوصية</string>
     <string name="privacy_title">الخصوصية</string>
     <string name="reminder_add">إضافة تذكير</string>
     <string name="reminder_done">تم</string>

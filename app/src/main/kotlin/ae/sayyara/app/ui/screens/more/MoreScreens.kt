@@ -60,6 +60,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -67,6 +68,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -295,15 +297,21 @@ private fun SettingsLink(icon: ImageVector, title: Int, onClick: () -> Unit) {
     }
 }
 
+private const val PRIVACY_POLICY_URL = "https://nikhil914.github.io/sayyara/privacy/"
+private const val PRICE_SOURCE_URL = "https://www.wam.ae/en"
+
 @Composable
 fun AboutScreen(onBack: () -> Unit) {
+    val uriHandler = LocalUriHandler.current
     Scaffold(topBar = { BackTopBar(stringResource(R.string.about_title), onBack) }) { pad ->
         Column(Modifier.padding(pad).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineSmall)
             Text(stringResource(R.string.about_body))
             Text(stringResource(R.string.privacy_title), style = MaterialTheme.typography.titleMedium)
             Text(stringResource(R.string.privacy_body))
+            TextButton(onClick = { uriHandler.openUri(PRIVACY_POLICY_URL) }) { Text(stringResource(R.string.privacy_policy_link)) }
             Text(stringResource(R.string.about_price_disclaimer), style = MaterialTheme.typography.bodySmall)
+            TextButton(onClick = { uriHandler.openUri(PRICE_SOURCE_URL) }) { Text(stringResource(R.string.about_price_source_link)) }
         }
     }
 }
