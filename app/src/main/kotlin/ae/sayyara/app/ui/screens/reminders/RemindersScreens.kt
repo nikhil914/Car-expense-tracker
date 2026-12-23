@@ -149,7 +149,7 @@ fun RemindersContent(
         floatingActionButton = {
             ExtendedFloatingActionButton(
                 onClick = { onEdit(null) },
-                icon = { Icon(Icons.Filled.Add, contentDescription = null) },
+                icon = { Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.reminder_add)) },
                 text = { Text(stringResource(R.string.reminder_add)) },
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary,

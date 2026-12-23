@@ -92,7 +92,9 @@ fun AppNavHost(onboardingDone: Boolean, pendingLink: DeepLinkAction?, onLinkHand
         onLinkHandled()
     }
 
-    Scaffold(snackbarHost = { SnackbarHost(snackbar) }, bottomBar = {
+    // Home's floating button sits in the same corner; keep the message above it.
+    val snackbarLift = if (dest?.hasRoute(DashboardRoute::class) == true) 80.dp else 0.dp
+    Scaffold(snackbarHost = { SnackbarHost(snackbar, Modifier.padding(bottom = snackbarLift)) }, bottomBar = {
         if (showBar) NavigationBar {
             tabs.forEach { t ->
                 NavigationBarItem(

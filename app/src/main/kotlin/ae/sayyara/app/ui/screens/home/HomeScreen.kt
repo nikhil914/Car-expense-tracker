@@ -148,7 +148,7 @@ fun HomeContent(
             if (state.vehicle != null) {
                 ExtendedFloatingActionButton(
                     onClick = onAddFill,
-                    icon = { Icon(Icons.Filled.Add, contentDescription = null) },
+                    icon = { Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.dashboard_add_fill)) },
                     text = { Text(stringResource(R.string.dashboard_add_fill)) },
                     containerColor = MaterialTheme.colorScheme.primary,
                     contentColor = MaterialTheme.colorScheme.onPrimary,
