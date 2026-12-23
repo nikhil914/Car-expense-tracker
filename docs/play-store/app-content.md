@@ -1,6 +1,6 @@
 # App content answers
 
-Play Console > Monitor and improve > Policy and programs > App content. Each answer is based on the code of version 0.2.2 (9). Rules checked on 23 December 2026.
+Play Console > Monitor and improve > Policy and programs > App content. Each answer is based on the code of version 0.2.3 (10). Rules checked on 23 December 2026.
 
 ## Short answers
 
@@ -62,14 +62,14 @@ Leave every other type unticked.
 
 ## Permissions
 
-None of these needs a declaration form.
+None of these needs a declaration form. Precise location (`ACCESS_FINE_LOCATION`) does, so version 0.2.3 no longer requests it. The only use was sorting stations in Android Auto, where approximate location is enough.
 
 | Permission | Used for |
 |---|---|
 | Internet, network state, Wi-Fi state | Trip map, routing, price check |
 | Notifications | Reminders and price news |
 | Run at startup, wake lock, foreground service | Added for scheduled reminder checks (WorkManager) |
-| Coarse and fine location | Nearby stations in Android Auto, only while in use |
+| Approximate location | Nearby stations in Android Auto, only while in use |
 | Car fuel, mileage, speed | Refuel detection in Android Auto |
 
 Version 0.2.2 drops camera, Bluetooth and exact alarm, because no screen used them. Receipt scan uses the system photo picker, which needs no permission.

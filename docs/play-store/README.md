@@ -1,7 +1,7 @@
 # First Google Play release
 
 - Package name: `ae.sayyara.app`. It is permanent once the first bundle is uploaded.
-- Version: 0.2.2, version code 9.
+- Version: 0.2.3, version code 10. Do not use the 0.2.2 bundle: it asks for precise location, which Play wants justified and the app does not need.
 - Texts: [listing.md](listing.md). Declarations: [app-content.md](app-content.md). Images: [graphics/](graphics/).
 - Privacy policy: https://nikhil914.github.io/sayyara/privacy/
 
@@ -13,7 +13,7 @@
 | Format | Android App Bundle, signed with an upload key | Built by the Release workflow |
 | 16 KB memory pages | 64-bit native libraries must be aligned | All arm64 and x86_64 libraries are 16 KB aligned |
 | Launcher icon | Adaptive icon | Added in 0.2.2, with a themed version. Earlier builds showed Android's default icon |
-| Version code | Each upload needs a higher number | 9 |
+| Version code | Each upload needs a higher number | 10 |
 | Privacy policy | Public page, linked in Play Console and in the app | Done |
 
 Sources: [target API](https://support.google.com/googleplay/android-developer/answer/11926878), [graphics](https://support.google.com/googleplay/android-developer/answer/9866151), [user data](https://support.google.com/googleplay/android-developer/answer/10144311), [government information](https://support.google.com/googleplay/android-developer/answer/9514050), [testing for new personal accounts](https://support.google.com/googleplay/android-developer/answer/14151465), [cars](https://developer.android.com/training/cars/distribute).
@@ -27,8 +27,8 @@ Sources: [target API](https://support.google.com/googleplay/android-developer/an
 ## Build the bundle
 
 1. Merge the pull request.
-2. GitHub > Actions > Release > Run workflow. Tag `v0.2.2`, publish on.
-3. Download `sayyara-phone-v0.2.2.aab` from the GitHub release.
+2. GitHub > Actions > Release > Run workflow. Tag `v0.2.3`, publish on.
+3. Download `sayyara-phone-v0.2.3.aab` from the GitHub release.
 
 Upload only the phone bundle. The automotive bundle has the same package name and version code, so Play would reject it next to the phone one.
 
