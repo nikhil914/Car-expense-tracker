@@ -32,11 +32,14 @@ class StoreScreenshots {
         sh(if (link == null) "am start -W -n ae.sayyara.app/.MainActivity" else "am start -W -n ae.sayyara.app/.MainActivity -a android.intent.action.VIEW -d $link")
         Thread.sleep(2500)
     }
+    private fun clearDialog() { device.findObject(By.text("Close app"))?.let { it.click(); Thread.sleep(2000) } }
     private fun tap(text: String) {
+        clearDialog()
         val o = device.wait(Until.findObject(By.text(text)), 4000) ?: device.findObject(By.desc(text)) ?: error("not found: $text")
         o.click(); Thread.sleep(1200)
     }
     private fun attempt(name: String, block: () -> Unit) {
+        clearDialog()
         try { block() } catch (t: Throwable) {
             android.util.Log.e("SHOTS", name, t)
             sh("screencap -p /data/local/tmp/shots/fail-$name.png")
@@ -82,7 +85,7 @@ class StoreScreenshots {
         rem("r4", ReminderKind.TYRES, "Rotate tyres", 90)
     }
 
-    private fun type(index: Int, text: String) { device.findObjects(By.clazz("android.widget.EditText"))[index].text = text; Thread.sleep(500) }
+    private fun type(index: Int, text: String) { clearDialog(); device.findObjects(By.clazz("android.widget.EditText"))[index].text = text; Thread.sleep(500) }
     private fun scrollTo(text: String) { for (k in 0 until 8) { if (device.hasObject(By.textStartsWith(text))) return; device.swipe(540, 1500, 540, 800, 40); Thread.sleep(500) } }
     private fun tapStart(text: String) { scrollTo(text); (device.findObject(By.textStartsWith(text)) ?: error("not found: $text")).click() }
 
