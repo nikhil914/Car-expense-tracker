@@ -94,4 +94,7 @@ dependencies {
     implementation("org.maplibre.gl:android-sdk:13.8.0") // trip map, OpenFreeMap tiles (no API key)
 
     testImplementation(kotlin("test"))
+    androidTestImplementation("androidx.test.ext:junit:1.3.0")
+    androidTestImplementation("androidx.test:runner:1.7.0")
+    androidTestImplementation("androidx.test.uiautomator:uiautomator:2.3.0")
 }
