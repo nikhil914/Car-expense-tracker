@@ -65,5 +65,5 @@ If the account is an organisation account, or a personal account created on or b
 ## Next releases
 
 1. Raise `versionCode` and `versionName` in `app/build.gradle.kts` and `automotive/build.gradle.kts`.
-2. Run the Release workflow with a new tag and upload the new phone bundle.
+2. Merge to `main`. The Release workflow publishes the GitHub release and uploads the phone bundle to internal testing. Setup and manual runs: [automatic-upload.md](automatic-upload.md).
 3. If permissions, SDKs or network addresses changed, update `app-content.md` and the hosted privacy policy.
