@@ -79,4 +79,5 @@
     <string name="update_action">Update</string>
     <string name="update_restart">Restart</string>
     <string name="update_later">Later</string>
+    <string name="widget_price_label_old">Special 95, %1$s price</string>
 </resources>

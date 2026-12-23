@@ -30,6 +30,7 @@ import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -37,6 +38,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -304,6 +306,7 @@ fun DateField(
     fmt: UiFormatter,
     modifier: Modifier = Modifier,
     allowClear: Boolean = false,
+    allowFuture: Boolean = true,
 ) {
     var open by rememberSaveable { mutableStateOf(false) }
     OutlinedTextField(
@@ -322,6 +325,7 @@ fun DateField(
     if (open) {
         val state = rememberDatePickerState(
             initialSelectedDateMillis = date?.let { it.toEpochDays().toLong() * MILLIS_PER_DAY },
+            selectableDates = if (allowFuture) DatePickerDefaults.AllDates else UntilTodayInUae,
         )
         DatePickerDialog(
             onDismissRequest = { open = false },
@@ -348,3 +352,9 @@ fun DateField(
 }
 
 private const val MILLIS_PER_DAY = 86_400_000L
+
+private object UntilTodayInUae : SelectableDates {
+    private val today get() = java.time.LocalDate.now(java.time.ZoneId.of("Asia/Dubai"))
+    override fun isSelectableDate(utcTimeMillis: Long): Boolean = utcTimeMillis / MILLIS_PER_DAY <= today.toEpochDay()
+    override fun isSelectableYear(year: Int): Boolean = year <= today.year
+}

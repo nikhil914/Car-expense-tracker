@@ -93,7 +93,7 @@
     <string name="fill_mode_by_amount">By %1$s</string>
     <string name="fill_no_vehicle">Add a vehicle first</string>
     <string name="fill_odometer">Odometer (km)</string>
-    <string name="fill_odometer_estimated">Estimated from your driving</string>
+    <string name="fill_odometer_estimated">Estimate, check your dashboard</string>
     <string name="fill_odometer_last">Last: %1$s km</string>
     <string name="fill_price_official">Official UAE price for %1$s</string>
     <string name="fill_price_per_kwh">Price per kWh</string>
@@ -168,7 +168,7 @@
     <string name="price_forecast">Forecast</string>
     <string name="price_per_litre_value">%1$s / L</string>
     <string name="price_provisional">Provisional</string>
-    <string name="price_provisional_explain">Next month\'s price is not announced yet. Using the latest price.</string>
+    <string name="price_provisional_explain">This month\'s official price is not in the app yet. Using the latest known price.</string>
     <string name="privacy_body">Your records stay on this phone, in backups you make, and in your Android backup if it is on. The trip map and route lookup send map requests and the points you pick to map services. There is no account and there are no ads.</string>
     <string name="privacy_policy_link">Read the privacy policy</string>
     <string name="privacy_title">Privacy</string>
@@ -284,7 +284,7 @@
     <string name="warning_implausible_price">Price looks unusual</string>
     <string name="warning_level_out_of_range">Tank level is out of range</string>
     <string name="warning_odo_date_mismatch">Odometer does not match the date order</string>
-    <string name="warning_odo_not_increasing">Odometer must be higher than the previous fill</string>
+    <string name="warning_odo_not_increasing">Odometer does not fit with the fill-ups before and after this date</string>
     <string name="warning_possible_missed_fill">Did you miss a fill-up?</string>
     <string name="warning_total_mismatch">Total does not match amount × price</string>
     <string name="dashboard_running_cost">Running cost</string>
@@ -393,4 +393,22 @@
     <string name="report_done">Report saved</string>
     <string name="report_failed">Could not save the report</string>
     <string name="route_map_hint">Tap the map to set the start, then tap again for the destination.</string>
+    <string name="dashboard_add_cost">Add a cost</string>
+    <string name="fill_odometer_estimated_last">Estimate, check your dashboard. Last: %1$s km</string>
+    <string name="fill_provisional_pill">Provisional · %1$s price · %2$s / %3$s</string>
+    <string name="fill_from_car_hint_provisional">Check the amount, then save. This month\'s official price is not in the app yet, so the latest known price is used.</string>
+    <string name="saved_plain">Saved</string>
+    <string name="saved_fill">Fill-up saved</string>
+    <string name="saved_economy_better">%1$s this time, better than your usual %2$s</string>
+    <string name="saved_economy_same">%1$s this time, about your usual</string>
+    <string name="saved_economy_worse">%1$s this time. Your usual is %2$s</string>
+    <string name="saved_economy_first">Your first result: %1$s</string>
+    <string name="saved_first_full">Fill-up saved. One more full tank shows your economy</string>
+    <string name="saved_partial">Fill-up saved. It counts towards your next full tank</string>
+    <string name="saved_cost">%1$s saved. %2$s spent in %3$s</string>
+    <string name="notifications_off_title">Notifications are off</string>
+    <string name="notifications_off_body">Your reminders cannot reach you until you turn them on.</string>
+    <string name="notifications_turn_on">Turn on notifications</string>
+    <string name="vehicle_more_optional">More details (optional)</string>
+    <string name="vehicle_tank_hint">Leave empty if you are not sure. Refuel detection in the car needs it.</string>
 </resources>

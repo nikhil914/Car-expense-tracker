@@ -138,8 +138,8 @@ class RefuelDetectedScreen(
             levelBefore = (r.levelBeforePercent / 100.0).coerceIn(0.0, 1.0),
             levelAfter = (r.levelAfterPercent / 100.0).coerceIn(0.0, 1.0),
             grade = detection.grade,
-            // OFFICIAL_MONTH only when the official price was actually applied; otherwise the user must add it.
-            priceSource = if (p != null) PriceSource.OFFICIAL_MONTH else PriceSource.USER,
+            // OFFICIAL_MONTH only for that month's own price; an older month's price is a stand-in.
+            priceSource = if (p != null && p.month == CarFormat.monthOf(r.at)) PriceSource.OFFICIAL_MONTH else PriceSource.USER,
             note = NOTE,
             updatedAt = now,
         )

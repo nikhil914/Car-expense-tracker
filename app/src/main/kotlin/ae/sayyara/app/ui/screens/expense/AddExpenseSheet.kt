@@ -103,7 +103,7 @@ interface ExpenseActions {
 private val SmsParkingEmirates = listOf(Emirate.ABU_DHABI to "3009", Emirate.DUBAI to "7275", Emirate.SHARJAH to "5566")
 
 @Composable
-fun AddExpenseSheet(request: ExpenseSheetRequest, onDismiss: () -> Unit) {
+fun AddExpenseSheet(request: ExpenseSheetRequest, onDismiss: () -> Unit, onSaved: (String) -> Unit) {
     val owner = remember(request) { object : ViewModelStoreOwner { override val viewModelStore = ViewModelStore() } }
     DisposableEffect(owner) { onDispose { owner.viewModelStore.clear() } }
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -114,7 +114,20 @@ fun AddExpenseSheet(request: ExpenseSheetRequest, onDismiss: () -> Unit) {
         CompositionLocalProvider(LocalViewModelStoreOwner provides owner) {
             val vm = appViewModel { ExpenseViewModel(it.container, request.expenseId, request.category) }
             val state by vm.state.collectAsStateWithLifecycle()
-            LaunchedEffect(state.done) { if (state.done) close() }
+            val fmt = rememberUiFormatter()
+            val message = state.feedback?.let { f ->
+                if (f.monthTotalAed == null) {
+                    stringResource(R.string.saved_plain)
+                } else {
+                    stringResource(R.string.saved_cost, stringResource(f.category.labelRes()), fmt.aed(f.monthTotalAed), fmt.monthLong(f.month))
+                }
+            }
+            LaunchedEffect(state.done) {
+                if (state.done) {
+                    message?.let(onSaved)
+                    close()
+                }
+            }
             ExpenseSheetContent(state, vm, onCancel = close)
         }
     }

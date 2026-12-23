@@ -35,15 +35,22 @@ import androidx.compose.ui.draw.clip
 import ae.sayyara.app.R
 import ae.sayyara.app.ui.LocalAppDeps
 import ae.sayyara.app.ui.appViewModel
+import ae.sayyara.app.ui.common.economyText
+import ae.sayyara.app.ui.common.forStore
 import ae.sayyara.app.ui.common.labelRes
 import ae.sayyara.app.ui.components.ChoiceChips
+import ae.sayyara.app.ui.components.DateField
 import ae.sayyara.app.ui.components.NumberField
 import ae.sayyara.app.ui.components.SwitchRow
 import ae.sayyara.app.ui.components.WarningList
+import ae.sayyara.app.ui.format.UiFormatter
 import ae.sayyara.app.ui.format.rememberUiFormatter
 import ae.sayyara.app.ui.navigation.FillDraft
+import ae.sayyara.core.consumption.EconomyUnit
+import ae.sayyara.core.consumption.FillFeedback
 import ae.sayyara.core.consumption.ValidationWarning
 import ae.sayyara.core.consumption.WarningCodes
+import ae.sayyara.core.model.EnergyStoreKind
 import ae.sayyara.core.model.Id
 import ae.sayyara.core.model.PriceSource
 import androidx.compose.foundation.layout.Arrangement
@@ -102,6 +109,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
+import kotlinx.datetime.LocalDate
 
 /** What the fill-up sheet should open with. [nonce] makes each request a fresh sheet. */
 data class FillSheetRequest(val eventId: Id? = null, val draft: FillDraft? = null, val nonce: Long = System.nanoTime())
@@ -111,7 +119,7 @@ data class FillSheetRequest(val eventId: Id? = null, val draft: FillDraft? = nul
  * (odometer, grade and the official monthly price are prefilled; full tank defaults to on).
  */
 @Composable
-fun AddFillUpSheet(request: FillSheetRequest, onDismiss: () -> Unit) {
+fun AddFillUpSheet(request: FillSheetRequest, onDismiss: () -> Unit, onSaved: (String) -> Unit) {
     // A ViewModelStore scoped to this sheet instance, cleared when the sheet leaves composition.
     val owner = remember(request) {
         object : ViewModelStoreOwner {
@@ -130,10 +138,36 @@ fun AddFillUpSheet(request: FillSheetRequest, onDismiss: () -> Unit) {
         CompositionLocalProvider(LocalViewModelStoreOwner provides owner) {
             val vm = appViewModel { FillViewModel(it.container, request.eventId, request.draft) }
             val state by vm.state.collectAsStateWithLifecycle()
-            LaunchedEffect(state.done) { if (state.done) close() }
+            val settings by LocalAppDeps.current.settings.state.collectAsStateWithLifecycle()
+            val unit = settings.economyUnit.forStore(if (state.isElectric) EnergyStoreKind.BATTERY else EnergyStoreKind.TANK)
+            val message = state.feedback?.let { feedbackText(it, unit, state.isElectric, rememberUiFormatter()) }
+            LaunchedEffect(state.done) {
+                if (state.done) {
+                    message?.let(onSaved)
+                    close()
+                }
+            }
             FillSheetContent(state, vm, LocalAppDeps.current.receiptScanner, onCancel = close)
         }
     }
+}
+
+/** One line about the saved fill for the message bar. */
+@Composable
+private fun feedbackText(feedback: FillFeedback, unit: EconomyUnit, electric: Boolean, fmt: UiFormatter): String = when (feedback) {
+    is FillFeedback.Economy -> {
+        val now = economyText(feedback.per100km, unit, fmt)
+        val usual = economyText(feedback.usualPer100km, unit, fmt)
+        when (feedback.trend) {
+            FillFeedback.Trend.BETTER -> stringResource(R.string.saved_economy_better, now, usual)
+            FillFeedback.Trend.SAME -> stringResource(R.string.saved_economy_same, now)
+            FillFeedback.Trend.WORSE -> stringResource(R.string.saved_economy_worse, now, usual)
+            null -> stringResource(R.string.saved_economy_first, now)
+        }
+    }
+    FillFeedback.NeedsNextFullTank -> stringResource(if (electric) R.string.saved_fill else R.string.saved_first_full)
+    FillFeedback.Partial -> stringResource(if (electric) R.string.saved_fill else R.string.saved_partial)
+    FillFeedback.Saved -> stringResource(R.string.saved_fill)
 }
 
 @Composable
@@ -253,10 +287,12 @@ private fun ColumnScope.FillForm(state: FillUiState, vm: FillActions, scanner: R
         label = stringResource(R.string.fill_odometer),
         suffix = stringResource(R.string.unit_km),
         supportingText = when {
+            state.odometerEstimated && state.lastOdometerKm != null ->
+                stringResource(R.string.fill_odometer_estimated_last, fmt.integer(state.lastOdometerKm))
+            state.odometerEstimated -> stringResource(R.string.fill_odometer_estimated)
             state.lastOdometerKm != null && odo != null ->
                 stringResource(R.string.fill_odometer_last_delta, fmt.integer(state.lastOdometerKm), fmt.integer(odo - state.lastOdometerKm))
             state.lastOdometerKm != null -> stringResource(R.string.fill_odometer_last, fmt.integer(state.lastOdometerKm))
-            state.odometerEstimated -> stringResource(R.string.fill_odometer_estimated)
             else -> null
         },
     )
@@ -272,6 +308,8 @@ private fun ColumnScope.FillForm(state: FillUiState, vm: FillActions, scanner: R
             }
         }
     }
+
+    DateField(stringResource(R.string.expense_date), state.date, vm::onDate, fmt, allowFuture = false)
 
     // Prefilled defaults: grade and station chips, pump-coded.
     if (state.grades.size > 1) {
@@ -375,6 +413,7 @@ private fun ColumnScope.FillForm(state: FillUiState, vm: FillActions, scanner: R
 
 /** Everything the fill-up form can ask of its owner; FillViewModel implements it, previews fake it. */
 interface FillActions {
+    fun onDate(date: LocalDate?)
     fun onOdometer(text: String)
     fun onAmountMode(mode: AmountMode)
     fun onLitres(text: String)
@@ -408,7 +447,7 @@ private fun FillHeader(state: FillUiState) {
             TintedIcon(Icons.Filled.DirectionsCar, MaterialTheme.colorScheme.secondary, size = 40.dp)
             Column(Modifier.weight(1f)) {
                 Text("✨ " + stringResource(R.string.fill_from_car), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSecondaryContainer)
-                Text(stringResource(R.string.fill_from_car_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSecondaryContainer)
+                Text(stringResource(if (state.usesProvisionalPrice) R.string.fill_from_car_hint_provisional else R.string.fill_from_car_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSecondaryContainer)
             }
         }
     } else {
@@ -438,6 +477,10 @@ private fun OfficialPricePill(state: FillUiState, unitShort: String, fmt: ae.say
                 maxLines = 1,
             )
         }
+        state.usesProvisionalPrice && price != null && state.provisionalMonth != null -> PillBadge(
+            stringResource(R.string.fill_provisional_pill, fmt.monthShort(state.provisionalMonth), fmt.aed(price), unitShort),
+            MaterialTheme.colorScheme.secondary,
+        )
         state.officialPrice != null -> AssistChip(
             onClick = onUseOfficial,
             label = { Text(stringResource(R.string.fill_use_official_price, fmt.aed(state.officialPrice))) },
@@ -476,10 +519,10 @@ private fun priceSupport(state: FillUiState, fmt: ae.sayyara.app.ui.format.UiFor
         PriceSource.OFFICIAL_MONTH -> month?.let { stringResource(R.string.fill_price_official, fmt.monthLong(it)) }
         PriceSource.RECEIPT_OCR -> stringResource(R.string.fill_price_receipt)
         PriceSource.IMPORT -> null
-        PriceSource.USER -> if (state.officialPrice == null && !state.isElectric) {
-            stringResource(R.string.fill_price_unknown)
-        } else {
-            null
+        PriceSource.USER -> when {
+            state.usesProvisionalPrice -> stringResource(R.string.price_provisional_explain)
+            state.officialPrice == null && !state.isElectric -> stringResource(R.string.fill_price_unknown)
+            else -> null
         }
     }
 }
@@ -515,6 +558,7 @@ private fun warningText(w: ValidationWarning): String = when (w.code) {
 // ---------------------------------------------------------------- previews
 
 private object NoFillActions : FillActions {
+    override fun onDate(date: LocalDate?) = Unit
     override fun onOdometer(text: String) = Unit
     override fun onAmountMode(mode: AmountMode) = Unit
     override fun onLitres(text: String) = Unit
@@ -539,6 +583,8 @@ private val previewFill = FillUiState(
     vehicleName = "Nissan Altima · AUH 5",
     odometerText = "45622",
     lastOdometerKm = 45210.0,
+    odometerEstimated = true,
+    date = LocalDate(2026, 11, 9),
     amountMode = AmountMode.AED,
     totalText = "100",
     unitPriceText = "4.04",
@@ -565,3 +611,11 @@ private fun FillPreview(state: FillUiState, dark: Boolean) {
 @Preview(name = "Light - AR (RTL)", locale = "ar", heightDp = 1300) @Composable private fun FillArabic() = FillPreview(previewFill, false)
 @Preview(name = "Detected by car - EN", heightDp = 1300) @Composable private fun FillFromCar() =
     FillPreview(previewFill.copy(fromCar = true, amountMode = AmountMode.LITRES, totalText = "", litresText = "32.5", suggestPartial = false), false)
+@Preview(name = "Price not announced - EN", heightDp = 1300) @Composable private fun FillProvisional() =
+    FillPreview(
+        previewFill.copy(
+            priceSource = PriceSource.USER, officialPrice = null, provisionalPrice = 4.04,
+            provisionalMonth = ae.sayyara.core.model.YearMonth(2026, 11), priceMonth = ae.sayyara.core.model.YearMonth(2026, 12),
+        ),
+        false,
+    )

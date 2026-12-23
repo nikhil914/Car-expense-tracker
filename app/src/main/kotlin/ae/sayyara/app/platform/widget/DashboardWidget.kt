@@ -38,6 +38,8 @@ import androidx.glance.layout.padding
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
+import java.time.Month
+import java.time.format.TextStyle as TextStyleName
 import java.util.Locale
 import kotlinx.coroutines.flow.first
 
@@ -140,7 +142,12 @@ class DashboardWidget : GlanceAppWidget() {
 
             val price = c.fuelPrices.priceFor(month, FuelGrade.SPECIAL_95) ?: c.fuelPrices.latest(FuelGrade.SPECIAL_95)
             val priceValue = price?.let { String.format(locale, "%.2f", it.aedPerLitre) } ?: DASH
-            val priceLabel = context.getString(R.string.widget_price_label)
+            val priceLabel = if (price == null || price.month == month) {
+                context.getString(R.string.widget_price_label)
+            } else {
+                val name = Month.of(price.month.month).getDisplayName(TextStyleName.SHORT_STANDALONE, locale)
+                context.getString(R.string.widget_price_label_old, name)
+            }
 
             val vehicleId = c.vehicles.observeSelectedVehicleId().first()
             if (vehicleId == null) {

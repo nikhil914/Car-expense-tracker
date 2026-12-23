@@ -82,4 +82,5 @@
     <string name="update_action">تحديث</string>
     <string name="update_restart">إعادة التشغيل</string>
     <string name="update_later">لاحقًا</string>
+    <string name="widget_price_label_old">خصوصي 95، سعر %1$s</string>
 </resources>

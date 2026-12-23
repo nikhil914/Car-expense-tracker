@@ -2,30 +2,92 @@ name: Release
 
 on:
   push:
+    branches: [main]
+    paths: ["app/build.gradle.kts", "automotive/build.gradle.kts"]
     tags: ["v*"]
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag, e.g. v0.1.0"
-        required: true
+        description: "Release tag, must match versionName (empty: use versionName)"
+        required: false
       publish:
         description: "Publish a GitHub release (off: only build the signed files)"
         type: boolean
         default: true
+      play_upload:
+        description: "Upload to Play internal testing, even if the GitHub release already exists"
+        type: boolean
+        default: false
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  # Decides what to do before anything is built, so a push without a new version ends in seconds.
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      tag: ${{ steps.plan.outputs.tag }}
+      version: ${{ steps.plan.outputs.version }}
+      build: ${{ steps.plan.outputs.build }}
+      publish: ${{ steps.plan.outputs.publish }}
+      play: ${{ steps.plan.outputs.play }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Plan the release
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WANT_TAG: ${{ inputs.tag || (github.ref_type == 'tag' && github.ref_name) || '' }}
+          WANT_PUBLISH: ${{ github.event_name == 'push' || inputs.publish }}
+          WANT_PLAY: ${{ github.event_name == 'workflow_dispatch' && inputs.play_upload }}
+        run: |
+          read_value() { sed -nE "s/^[[:space:]]*$2 = \"?([^\"[:space:]]+)\"?.*/\1/p" "$1/build.gradle.kts" | head -1; }
+          version=$(read_value app versionName)
+          code=$(read_value app versionCode)
+          if [ -z "$version" ] || [ -z "$code" ]; then echo "::error::No version found in app/build.gradle.kts"; exit 1; fi
+          if [ "$version $code" != "$(read_value automotive versionName) $(read_value automotive versionCode)" ]; then
+            echo "::error::app and automotive have different versions"; exit 1
+          fi
+          tag="v$version"
+          if [ -n "$WANT_TAG" ] && [ "$WANT_TAG" != "$tag" ]; then
+            echo "::error::Tag $WANT_TAG does not match versionName $version"; exit 1
+          fi
+
+          publish=false
+          if [ "$WANT_PUBLISH" = true ]; then
+            if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+              publish=true
+            elif [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] && [ "$WANT_PLAY" != true ]; then
+              echo "::error::Release $tag already exists. Raise versionName and versionCode."; exit 1
+            else
+              echo "::notice::Release $tag already exists, not publishing it again"
+            fi
+          fi
+
+          build=false
+          if [ "$publish" = true ] || [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then build=true; fi
+          play=false
+          if [ "$publish" = true ] || [ "$WANT_PLAY" = true ]; then play=true; fi
+          printf '%s\n' "tag=$tag" "version=$version" "build=$build" "publish=$publish" "play=$play" | tee -a "$GITHUB_OUTPUT"
+
   release:
+    needs: check
+    if: needs.check.outputs.build == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    permissions:
+      contents: write
+      id-token: write
     env:
-      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+      TAG: ${{ needs.check.outputs.tag }}
+      PLAY_READY: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER != '' && vars.PLAY_SERVICE_ACCOUNT != '' }}
     steps:
       - uses: actions/checkout@v6
 
@@ -97,13 +159,22 @@ jobs:
           cp automotive/build/outputs/bundle/release/*.aab "dist/sayyara-automotive-$TAG.aab"
           ls -l dist
 
+      # Play asks for a justification of precise location, which the phone app does not need.
+      - name: Check phone app permissions
+        run: |
+          aapt2=$(ls -d "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
+          "$aapt2" dump permissions "dist/sayyara-phone-$TAG.apk" | tee "$RUNNER_TEMP/permissions.txt"
+          if grep -q ACCESS_FINE_LOCATION "$RUNNER_TEMP/permissions.txt"; then
+            echo "::error::The phone app requests precise location"; exit 1
+          fi
+
       # Bundles go to Play and must carry the upload key. Published APKs must carry the key of the
       # earlier GitHub releases, or phones refuse the update; otherwise they are left out of the release.
       - name: Verify signatures
         env:
           UPLOAD_SHA256: f5bb32814ac9ad827140d2676ebc3b4102f1a3c3cce4adccfa369d96798abf82
           SIDELOAD_SHA256: b13ea40b6b25b1443a92f669da915ee0fc40b23f84a3c63e46e15b18ff71bf55
-          PUBLISH: ${{ github.event_name == 'push' || inputs.publish }}
+          PUBLISH: ${{ needs.check.outputs.publish }}
         run: |
           apksigner=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
           signed_with() { echo "$out" | tr -d ':' | tr '[:upper:]' '[:lower:]' | grep -q "$1"; }
@@ -132,10 +203,35 @@ jobs:
           retention-days: 14
 
       - name: Publish GitHub release
-        if: github.event_name == 'push' || inputs.publish
+        if: needs.check.outputs.publish == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "Sayyara $TAG" --prerelease \
             --notes "Signed app bundles for Play Console: sayyara-phone for phones (Android 8.0+, includes Android Auto), sayyara-automotive for Android Automotive OS. Built from $GITHUB_SHA."
+
+      # The signature check above has already rejected any bundle without the Play upload key.
+      - name: Play upload not set up
+        if: needs.check.outputs.play == 'true' && env.PLAY_READY != 'true'
+        run: echo "::warning::Play upload skipped, set GCP_WORKLOAD_IDENTITY_PROVIDER and PLAY_SERVICE_ACCOUNT (docs/play-store/automatic-upload.md)"
+
+      - name: Sign in to Google Cloud
+        id: gcp
+        if: needs.check.outputs.play == 'true' && env.PLAY_READY == 'true'
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.PLAY_SERVICE_ACCOUNT }}
+
+      # Phone bundle only: the automotive bundle has the same package name and version code.
+      - name: Upload to Play internal testing
+        if: needs.check.outputs.play == 'true' && env.PLAY_READY == 'true'
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJson: ${{ steps.gcp.outputs.credentials_file_path }}
+          packageName: ae.sayyara.app
+          releaseFiles: dist/sayyara-phone-${{ env.TAG }}.aab
+          releaseName: ${{ needs.check.outputs.version }}
+          track: internal
+          status: ${{ vars.PLAY_RELEASE_STATUS || 'completed' }}

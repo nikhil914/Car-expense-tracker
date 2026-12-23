@@ -6,10 +6,12 @@ import ae.sayyara.app.ui.common.newId
 import ae.sayyara.app.ui.common.selectedVehicleData
 import ae.sayyara.app.ui.format.parseDecimal
 import ae.sayyara.app.ui.format.toInputText
+import ae.sayyara.core.consumption.Stats
 import ae.sayyara.core.model.Emirate
 import ae.sayyara.core.model.Expense
 import ae.sayyara.core.model.ExpenseCategoryKey
 import ae.sayyara.core.model.Id
+import ae.sayyara.core.model.YearMonth
 import ae.sayyara.core.uae.Parking
 import ae.sayyara.core.uae.SmsDraft
 import androidx.lifecycle.ViewModel
@@ -26,6 +28,9 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.atTime
 import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
+
+/** What the message bar says after a save. [monthTotalAed] is null for income and edits. */
+data class ExpenseFeedback(val category: ExpenseCategoryKey, val month: YearMonth, val monthTotalAed: Double?)
 
 data class ExpenseUiState(
     val loading: Boolean = true,
@@ -45,6 +50,7 @@ data class ExpenseUiState(
     val hours: Int = 1,
     val parkingRate: Double? = null,
     val saving: Boolean = false,
+    val feedback: ExpenseFeedback? = null,
     val done: Boolean = false,
 ) {
     val amount: Double? get() = parseDecimal(amountText)?.takeIf { it >= 0 }
@@ -186,7 +192,13 @@ class ExpenseViewModel(
         )
         viewModelScope.launch {
             container.expenses.upsert(expense)
-            _state.update { it.copy(saving = false, done = true) }
+            val month = YearMonth.of(date)
+            val total = if (s.isIncome || s.isEdit) {
+                null
+            } else {
+                runCatching { Stats.monthly(d.events, d.expenses + expense, zoneTz).firstOrNull { it.month == month }?.totalAed }.getOrNull()
+            }
+            _state.update { it.copy(saving = false, feedback = ExpenseFeedback(s.category, month, total), done = true) }
         }
     }
 

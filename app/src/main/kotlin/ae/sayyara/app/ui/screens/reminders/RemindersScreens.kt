@@ -5,6 +5,9 @@ import ae.sayyara.app.data.AppContainer
 import ae.sayyara.app.ui.appViewModel
 import ae.sayyara.app.ui.common.labelRes
 import ae.sayyara.app.ui.common.newId
+import ae.sayyara.app.ui.common.rememberNotificationRequest
+import ae.sayyara.app.ui.common.rememberNotificationsOn
+import ae.sayyara.app.ui.common.rememberTurnOnNotifications
 import ae.sayyara.app.ui.common.selectedVehicleData
 import ae.sayyara.app.ui.components.BackTopBar
 import ae.sayyara.app.ui.components.ChoiceChips
@@ -33,6 +36,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material.icons.filled.Badge
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.NotificationsOff
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.IconButton
 import androidx.compose.ui.Alignment
@@ -118,7 +122,11 @@ fun RemindersScreen(onBack: () -> Unit, onEdit: (String?) -> Unit, onMulkiya: ()
     val vm = appViewModel { RemindersViewModel(it.container) }
     val items by vm.items.collectAsStateWithLifecycle()
     val hasMulkiya by vm.hasMulkiya.collectAsStateWithLifecycle()
-    RemindersContent(items, hasMulkiya, vm, onBack, onEdit, onMulkiya)
+    RemindersContent(
+        items, hasMulkiya, vm, onBack, onEdit, onMulkiya,
+        notificationsOff = !rememberNotificationsOn(),
+        onTurnOnNotifications = rememberTurnOnNotifications(),
+    )
 }
 
 /** Stateless reminders list: overdue first, then upcoming; previewable. */
@@ -130,6 +138,8 @@ fun RemindersContent(
     onBack: () -> Unit,
     onEdit: (String?) -> Unit,
     onMulkiya: () -> Unit,
+    notificationsOff: Boolean = false,
+    onTurnOnNotifications: () -> Unit = {},
 ) {
     val fmt = rememberUiFormatter()
     val (overdue, upcoming) = items.partition { it.due.overdue }
@@ -152,6 +162,7 @@ fun RemindersContent(
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 104.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
+            if (notificationsOff && items.isNotEmpty()) item { NotificationsOffBanner(onTurnOnNotifications) }
             if (!hasMulkiya) item { MulkiyaSetupBanner(onMulkiya) }
             if (items.isEmpty()) {
                 item { EmptyState(stringResource(R.string.reminders_empty_title), stringResource(R.string.reminders_empty_body)) }
@@ -180,6 +191,23 @@ fun RemindersContent(
     }
 }
 
+/** Shown while Android blocks the app's notifications, so reminders would stay silent. */
+@Composable
+private fun NotificationsOffBanner(onTurnOn: () -> Unit) {
+    SayyaraCard(container = SayyaraTheme.colors.alertContainer) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            TintedIcon(Icons.Filled.NotificationsOff, SayyaraTheme.colors.alert, size = 40.dp)
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.notifications_off_title), style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.notifications_off_body), style = MaterialTheme.typography.bodySmall)
+            }
+        }
+        Button(onClick = onTurnOn, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            Text(stringResource(R.string.notifications_turn_on))
+        }
+    }
+}
+
 data class ReminderForm(
     val kind: ReminderKind = ReminderKind.SERVICE,
     val title: String = "",
@@ -189,6 +217,7 @@ data class ReminderForm(
     val repeatKmText: String = "",
     val leadDaysText: String = "14",
     val saved: Boolean = false,
+    val deleted: Boolean = false,
 ) {
     val valid get() = title.isNotBlank() && (dueDate != null || parseDecimal(dueOdoText) != null)
 }
@@ -226,7 +255,7 @@ class ReminderEditViewModel(private val c: AppContainer, private val id: String?
     override fun delete() {
         viewModelScope.launch {
             existing?.let { c.reminders.delete(it.id) }
-            _s.update { it.copy(saved = true) }
+            _s.update { it.copy(deleted = true) }
         }
     }
 }
@@ -242,7 +271,9 @@ interface ReminderEditActions {
 fun ReminderEditScreen(reminderId: String?, onDone: () -> Unit) {
     val vm = appViewModel(key = "reminder-$reminderId") { ReminderEditViewModel(it.container, reminderId) }
     val f by vm.state.collectAsStateWithLifecycle()
-    LaunchedEffect(f.saved) { if (f.saved) onDone() }
+    val askThenLeave = rememberNotificationRequest(onDone)
+    LaunchedEffect(f.saved) { if (f.saved) askThenLeave() }
+    LaunchedEffect(f.deleted) { if (f.deleted) onDone() }
     ReminderEditContent(f, isNew = reminderId == null, actions = vm, onBack = onDone)
 }
 
@@ -316,7 +347,8 @@ fun MulkiyaWizardScreen(onDone: () -> Unit) {
     val expiry by vm.expiry.collectAsStateWithLifecycle()
     val preview by vm.preview.collectAsStateWithLifecycle()
     val done by vm.done.collectAsStateWithLifecycle()
-    LaunchedEffect(done) { if (done) onDone() }
+    val askThenLeave = rememberNotificationRequest(onDone)
+    LaunchedEffect(done) { if (done) askThenLeave() }
     MulkiyaWizardContent(expiry, preview, vm, onDone)
 }
 
@@ -407,7 +439,10 @@ private object NoReminderActions : RemindersActions, ReminderEditActions, Mulkiy
 @Composable
 private fun ReminderPreviews(dark: Boolean) {
     SayyaraTheme(themeMode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT) {
-        RemindersContent(RemindersPreviewData.items, hasMulkiya = false, actions = NoReminderActions, onBack = {}, onEdit = {}, onMulkiya = {})
+        RemindersContent(
+            RemindersPreviewData.items, hasMulkiya = false, actions = NoReminderActions,
+            onBack = {}, onEdit = {}, onMulkiya = {}, notificationsOff = true,
+        )
     }
 }
 
