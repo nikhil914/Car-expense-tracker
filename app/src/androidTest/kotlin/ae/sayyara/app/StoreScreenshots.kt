@@ -33,7 +33,7 @@ class StoreScreenshots {
         Thread.sleep(2500)
     }
     private fun tap(text: String) {
-        val o = device.wait(Until.findObject(By.text(text)), 8000) ?: error("not found: $text")
+        val o = device.wait(Until.findObject(By.text(text)), 4000) ?: device.findObject(By.desc(text)) ?: error("not found: $text")
         o.click(); Thread.sleep(1200)
     }
     private fun attempt(name: String, block: () -> Unit) {
