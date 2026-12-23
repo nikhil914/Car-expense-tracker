@@ -6,6 +6,7 @@ adb shell setprop persist.sys.timezone Asia/Dubai || true
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 adb shell am instrument -w ae.sayyara.app.test/androidx.test.runner.AndroidJUnitRunner > out/instrument.txt 2>&1
+adb reconnect offline; sleep 3; adb wait-for-device
 adb logcat -d | grep -E 'SHOTS|FATAL|AndroidRuntime|sayyara' | tail -300 > out/log.txt
-adb pull /data/local/tmp/shots out/
+for i in 1 2 3 4 5; do adb pull /data/local/tmp/shots out/ && break; sleep 5; adb wait-for-device; done
 exit 0
