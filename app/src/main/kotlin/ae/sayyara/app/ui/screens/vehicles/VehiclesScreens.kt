@@ -127,7 +127,7 @@ fun VehiclesContent(
             if (list.isNotEmpty()) {
                 ExtendedFloatingActionButton(
                     onClick = { onEdit(null) },
-                    icon = { Icon(Icons.Filled.Add, contentDescription = null) },
+                    icon = { Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.vehicle_add)) },
                     text = { Text(stringResource(R.string.vehicle_add)) },
                     containerColor = MaterialTheme.colorScheme.primary,
                     contentColor = MaterialTheme.colorScheme.onPrimary,
