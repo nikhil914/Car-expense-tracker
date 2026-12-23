@@ -38,7 +38,7 @@ SEE WHERE THE MONEY GOES
 PLAN
 • Set up inspection, insurance and Mulkiya renewal dates in one step, and see how many days are left.
 • Service, oil and tyre reminders by date or by odometer.
-• Estimate the fuel cost of a trip in the UAE: tap the start and destination on the map, or type the distance. Toll and parking amounts are estimates.
+• Estimate the fuel cost of a trip in the UAE: tap the start and destination on the map, or type the distance.
 
 YOUR DATA
 • No account and no ads.
@@ -102,5 +102,5 @@ These are in the code but are not claimed, because they do not work for a new us
 | Automatic monthly price updates | `PRICE_FEED_URL` is a placeholder. Prices are bundled up to December 2026. |
 | Notifications for reminders and prices | The app never asks for the notification permission, so on Android 13 and later they stay off until the user turns them on in Android settings. The listing only says the due dates are shown. |
 | Android Auto and refuel detection | The phone app never asks for the location or car data permissions, station positions are approximate, and it has not been tried in a car. |
-| Exact Salik and Darb totals | Gate positions in `Tolls.kt` are approximate, so gates can be missed. |
+| Salik and Darb in trip cost | Gate positions in `Tolls.kt` are approximate and gates are missed. A test trip from Downtown Dubai to Abu Dhabi along the coast showed 0 gates. The trip screen is also left out of the screenshots for this reason. |
 | OBD-II | The Bluetooth client is not connected to any screen. |

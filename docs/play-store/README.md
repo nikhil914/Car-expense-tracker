@@ -56,6 +56,7 @@ If the account is an organisation account, or a personal account created on or b
 ## Known risks
 
 - **Android Auto review.** The phone app declares Android Auto support, so Play reviews it against the car quality rules. In closed testing a problem is only a notice. In production it blocks the whole release. If the closed test brings a notice you do not want to fix now, remove `com.google.android.gms.car.application` from the manifest and upload a new version.
+- **Tolls in trip cost.** A test trip from Downtown Dubai to Abu Dhabi showed 0 toll gates, because gate positions in `Tolls.kt` are approximate. Correct them before promoting trip cost.
 - **Notifications.** The app never asks for the notification permission, so on Android 13 and later reminders do not notify until the user turns notifications on in Android settings.
 - **Routing server.** Trip cost uses the public OSRM demo server, limited to one request per second with no heavy use. Move to your own server or a paid service before the app has many users.
 - **Older phones.** The map library requires Vulkan, so Play hides the app from phones without it.
