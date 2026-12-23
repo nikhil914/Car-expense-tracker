@@ -1,0 +1,300 @@
+12-23 17:28:35.122  2646  3022 E SHOTS   : 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-23 17:28:35.122  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 17:28:35.122  2646  3022 E SHOTS   : 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-23 17:28:35.122  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-23 17:28:35.122  2646  3022 E SHOTS   : 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-23 17:28:35.122  2646  3022 E SHOTS   : 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-23 17:28:35.122  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 17:28:35.122  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 17:28:35.122  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 17:28:35.122  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 17:28:35.122  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 17:28:35.122  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 17:28:35.122  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 17:28:35.122  2646  3022 E SHOTS   : 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-23 17:28:35.122  2646  3022 E SHOTS   : 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-23 17:28:35.122  2646  3022 E SHOTS   : 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-23 17:28:35.122  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 17:28:35.122  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 17:28:35.122  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 17:28:35.122  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 17:28:35.122  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 17:28:35.122  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 17:28:35.122  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 17:28:35.122  2646  3022 E SHOTS   : 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-23 17:28:35.122  2646  3022 E SHOTS   : 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-23 17:28:35.122  2646  3022 E SHOTS   : 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-23 17:28:35.122  2646  3022 E SHOTS   : 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-23 17:28:35.122  2646  3022 E SHOTS   : 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:467)
+12-23 17:28:35.122  2646  3022 E SHOTS   : 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2594)
+12-23 17:28:35.722  2646  3022 D UiDevice: Dumping window hierarchy to /data/user/0/ae.sayyara.app/cache/d.xml.
+12-23 17:28:48.633  2646  3022 E SHOTS   : cost
+12-23 17:28:48.633  2646  3022 E SHOTS   : java.lang.IllegalStateException: not found: Salik
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at ae.sayyara.app.StoreScreenshots.tap(StoreScreenshots.kt:36)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at ae.sayyara.app.StoreScreenshots.capture$lambda$4(StoreScreenshots.kt:105)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at ae.sayyara.app.StoreScreenshots$$ExternalSyntheticLambda4.invoke(D8$$SyntheticClass:0)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at ae.sayyara.app.StoreScreenshots.attempt(StoreScreenshots.kt:40)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at ae.sayyara.app.StoreScreenshots.capture(StoreScreenshots.kt:104)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:467)
+12-23 17:28:48.633  2646  3022 E SHOTS   : 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2594)
+12-23 17:28:48.936  2646  3022 D UiDevice: Dumping window hierarchy to /data/user/0/ae.sayyara.app/cache/d.xml.
+12-23 17:28:56.963  2646  3022 E SHOTS   : fill
+12-23 17:28:56.963  2646  3022 E SHOTS   : java.lang.IllegalStateException: not found: Add fill-up
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at ae.sayyara.app.StoreScreenshots.tap(StoreScreenshots.kt:36)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at ae.sayyara.app.StoreScreenshots.capture$lambda$5(StoreScreenshots.kt:109)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at ae.sayyara.app.StoreScreenshots$$ExternalSyntheticLambda5.invoke(D8$$SyntheticClass:0)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at ae.sayyara.app.StoreScreenshots.attempt(StoreScreenshots.kt:40)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at ae.sayyara.app.StoreScreenshots.capture(StoreScreenshots.kt:108)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:467)
+12-23 17:28:56.963  2646  3022 E SHOTS   : 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2594)
+12-23 17:28:57.221  2646  3022 D UiDevice: Dumping window hierarchy to /data/user/0/ae.sayyara.app/cache/d.xml.
+12-23 17:29:05.241  2646  3022 E SHOTS   : backdate
+12-23 17:29:05.241  2646  3022 E SHOTS   : java.lang.IllegalStateException: not found: Add fill-up
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at ae.sayyara.app.StoreScreenshots.tap(StoreScreenshots.kt:36)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at ae.sayyara.app.StoreScreenshots.capture$lambda$6(StoreScreenshots.kt:113)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at ae.sayyara.app.StoreScreenshots$$ExternalSyntheticLambda6.invoke(D8$$SyntheticClass:0)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at ae.sayyara.app.StoreScreenshots.attempt(StoreScreenshots.kt:40)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at ae.sayyara.app.StoreScreenshots.capture(StoreScreenshots.kt:112)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:467)
+12-23 17:29:05.241  2646  3022 E SHOTS   : 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2594)
+12-23 17:29:05.501  2646  3022 D UiDevice: Dumping window hierarchy to /data/user/0/ae.sayyara.app/cache/d.xml.
+12-23 17:29:13.543  2646  3022 E SHOTS   : reminders
+12-23 17:29:13.543  2646  3022 E SHOTS   : java.lang.IllegalStateException: not found: More
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at ae.sayyara.app.StoreScreenshots.tap(StoreScreenshots.kt:36)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at ae.sayyara.app.StoreScreenshots.capture$lambda$7(StoreScreenshots.kt:121)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at ae.sayyara.app.StoreScreenshots$$ExternalSyntheticLambda7.invoke(D8$$SyntheticClass:0)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at ae.sayyara.app.StoreScreenshots.attempt(StoreScreenshots.kt:40)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at ae.sayyara.app.StoreScreenshots.capture(StoreScreenshots.kt:120)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:467)
+12-23 17:29:13.543  2646  3022 E SHOTS   : 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2594)
+12-23 17:29:13.809  2646  3022 D UiDevice: Dumping window hierarchy to /data/user/0/ae.sayyara.app/cache/d.xml.
+01-05 10:00:00.641   554  1203 I AppsFilter: interaction: PackageSetting{cf244f8 ae.sayyara.app.test/10210} -> PackageSetting{5d74293 com.google.android.deskclock/10148} BLOCKED
+01-05 10:00:00.641   554  1203 I AppsFilter: interaction: PackageSetting{5d36298 ae.sayyara.app/10209} -> PackageSetting{5d74293 com.google.android.deskclock/10148} BLOCKED
+01-05 10:00:01.513  2646  3022 I SHOTS   : date Tue Jan  5 10:00:01 UTC 2027
+01-05 10:00:01.513  2646  3022 D UiDevice: Executing shell command: am start -W -n ae.sayyara.app/.MainActivity -a android.intent.action.VIEW -d sayyara://add-fill
+01-05 10:00:01.539   554   611 I AppsFilter: interaction: PackageSetting{cf244f8 ae.sayyara.app.test/10210} -> PackageSetting{e54ab71 com.android.chrome/10145} BLOCKED
+01-05 10:00:01.539   554   611 I AppsFilter: interaction: PackageSetting{5d36298 ae.sayyara.app/10209} -> PackageSetting{e54ab71 com.android.chrome/10145} BLOCKED
+01-05 10:00:01.866   902   952 V WindowManagerShell: Transition requested (#24): android.os.BinderProxy@1a1b07a TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=sayyara://add-fill/... flg=0x10000000 cmp=ae.sayyara.app/.MainActivity } baseActivity=ComponentInfo{ae.sayyara.app/ae.sayyara.app.MainActivity} topActivity=ComponentInfo{ae.sayyara.app/ae.sayyara.app.MainActivity} origActivity=null realActivity=ComponentInfo{ae.sayyara.app/ae.sayyara.app.MainActivity} numActivities=1 lastActiveTime=165340 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@df9802b} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{48adc88 ae.sayyara.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=1920 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 24 }
+01-05 10:00:01.876   554   572 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=sayyara://add-fill/... flg=0x10000000 cmp=ae.sayyara.app/.MainActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-05 10:00:02.085  1151  1151 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=9, baseIntent=Intent { act=android.intent.action.VIEW dat=sayyara://add-fill/... flg=0x10000000 cmp=ae.sayyara.app/.MainActivity }
+01-05 10:00:02.094   554  1426 D CoreBackPreview: Window{258d6ae u0 Splash Screen ae.sayyara.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8ce4c82, mPriority=0, mIsAnimationCallback=false}
+01-05 10:00:02.147  2646  2646 D LifecycleMonitor: Lifecycle status change: ae.sayyara.app.MainActivity@34cdd07 in: PRE_ON_CREATE
+01-05 10:00:02.259   554   575 V WindowManager: Sent Transition (#24) createdAt=01-05 10:00:01.798 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=sayyara://add-fill/... flg=0x10000000 cmp=ae.sayyara.app/.MainActivity } baseActivity=ComponentInfo{ae.sayyara.app/ae.sayyara.app.MainActivity} topActivity=ComponentInfo{ae.sayyara.app/ae.sayyara.app.MainActivity} origActivity=null realActivity=ComponentInfo{ae.sayyara.app/ae.sayyara.app.MainActivity} numActivities=1 lastActiveTime=165340 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{fe2cd51 Task{af4ce98 #9 type=standard A=10209:ae.sayyara.app}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{bc649b6 ae.sayyara.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=1920 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 24 }
+01-05 10:00:02.262  2646  2646 D LifecycleMonitor: Lifecycle status change: ae.sayyara.app.MainActivity@34cdd07 in: CREATED
+01-05 10:00:02.284  2646  2646 D LifecycleMonitor: Lifecycle status change: ae.sayyara.app.MainActivity@34cdd07 in: STARTED
+01-05 10:00:02.289   554   575 V WindowManager:         {WCT{RemoteToken{fe2cd51 Task{af4ce98 #9 type=standard A=10209:ae.sayyara.app}}} m=OPEN f=NONE leash=Surface(name=Task=9)/@0xf088ea sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1080, 1920) d=0 taskParent=-1},
+01-05 10:00:02.326  2646  2646 D LifecycleMonitor: Lifecycle status change: ae.sayyara.app.MainActivity@34cdd07 in: RESUMED
+01-05 10:00:02.457   554  1765 D CoreBackPreview: Window{371a890 u0 ae.sayyara.app/ae.sayyara.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c7a15af, mPriority=0, mIsAnimationCallback=false}
+01-05 10:00:03.070   554   575 W ziparchive: Unable to open '/data/app/~~nxX8i4WBzxpGnUPfMnX3-w==/ae.sayyara.app-Zr5qUW0xHYCXhSosT5pxAA==/base.dm': No such file or directory
+01-05 10:00:03.076   554  1006 D CoreBackPreview: Window{258d6ae u0 Splash Screen ae.sayyara.app EXITING}: Setting back callback null
+01-05 10:00:03.083   554  1006 W InputManager-JNI: Input channel object '258d6ae Splash Screen ae.sayyara.app (client)' was disposed without first being removed with the input manager!
+01-05 10:00:03.199   554   575 I ActivityTaskManager: Displayed ae.sayyara.app/.MainActivity for user 0: +1s526ms
+01-05 10:00:03.210  2646  2652 I ae.sayyara.app: Background concurrent mark compact GC freed 6142KB AllocSpace bytes, 7(236KB) LOS objects, 49% free, 7718KB/15MB, paused 325us,5.631ms total 114.377ms
+01-05 10:00:03.257   554   572 D CoreBackPreview: Window{2592e84 u0 ae.sayyara.app/ae.sayyara.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c849dab, mPriority=0, mIsAnimationCallback=false}
+01-05 10:00:03.385   554   679 I ImeTracker: ae.sayyara.app:5c468c84: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+01-05 10:00:03.385   554   679 I ImeTracker: ae.sayyara.app:5c468c84: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-05 10:00:03.400  1316  1316 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=ae.sayyara.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+01-05 10:00:04.301  2646  2651 I ae.sayyara.app: Compiler allocated 8383KB to compile void ae.sayyara.app.ui.screens.fill.AddFillUpSheetKt.FillForm(androidx.compose.foundation.layout.ColumnScope, ae.sayyara.app.ui.screens.fill.FillUiState, ae.sayyara.app.ui.screens.fill.FillActions, ae.sayyara.app.ui.ReceiptScanAction, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int)
+01-05 10:00:04.308   554  1425 I AppsFilter: interaction: PackageSetting{5d36298 ae.sayyara.app/10209} -> PackageSetting{e51ce65 com.google.android.inputmethod.latin/10152} BLOCKED
+01-05 10:00:04.764  2646  2646 I ImeTracker: ae.sayyara.app:d5c0475f: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT_BY_INSETS_API fromUser false
+01-05 10:00:04.777   554  1006 D ContentCapturePerUserService: Notified activity assist data for activity: Token{2be76f1 ActivityRecord{edf9d5f u0 ae.sayyara.app/.MainActivity t9}} without a session Id
+01-05 10:00:04.799  2646  2646 I ImeTracker: ae.sayyara.app:f147dfaa: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-05 10:00:04.898  1316  1316 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=ae.sayyara.app, inputType=2002, inputTypeString=Number, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=2000006, privateImeOptions=null, actionName=DONE, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=-1, fieldName=null, extras=Bundle[mParcelledData.dataSize=168], hintText=null, hintLocales=[]}}, false)
+01-05 10:00:04.911  1316  1316 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=ae.sayyara.app, inputType=2002, inputTypeString=Number, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=2000006, privateImeOptions=null, actionName=DONE, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=-1, fieldName=null, extras=Bundle[mParcelledData.dataSize=168], hintText=null, hintLocales=[]}}, true)
+01-05 10:00:04.913  1316  1316 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():2098 onStartInputView(EditorInfo{EditorInfo{packageName=ae.sayyara.app, inputType=2002, inputTypeString=Number, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=2000006, privateImeOptions=null, actionName=DONE, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=-1, fieldName=null, extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}], hintText=null, hintLocales=[]}}, false)
+01-05 10:00:04.977   554  1006 D ImeInsetsSourceProvider: showImePostLayout cancelled, isScheduledAndReadyToShowIme: false, mImeRequester: Window{2592e84 u0 ae.sayyara.app/ae.sayyara.app.MainActivity}, serverVisible: false, frozen: false, mWindowContainer is: non-null, windowState: Window{e590de2 u0 InputMethod}, isDrawn: false, mGivenInsetsPending: false, dcTarget: Window{2592e84 u0 ae.sayyara.app/ae.sayyara.app.MainActivity}, controlTarget: Window{2592e84 u0 ae.sayyara.app/ae.sayyara.app.MainActivity}
+01-05 10:00:04.978   554  1006 I ImeTracker: ae.sayyara.app:d5c0475f: onCancelled at PHASE_WM_SHOW_IME_RUNNER
+01-05 10:00:05.973  2646  2646 W InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=ae.sayyara.app
+01-05 10:00:05.987  2646  2646 I ImeTracker: ae.sayyara.app:f147dfaa: onShown
+01-05 10:00:07.540  2646  2646 I ImeTracker: ae.sayyara.app:96d3b19f: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_ON_ANIMATION_STATE_CHANGED fromUser false
+01-05 10:00:07.542   554   679 I ImeTracker: ae.sayyara.app:96d3b19f: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-05 10:00:07.619  2646  2646 W FrameTracker: Missed App frame:UNKNOWN: 88, 15523, 0, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@ae.sayyara.app>
+01-05 10:00:07.619  2646  2646 W FrameTracker: Missed SF frame:UNKNOWN: 88, 15523, 0, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@ae.sayyara.app>
+01-05 10:00:10.374   554  1425 D CoreBackPreview: Window{2592e84 u0 ae.sayyara.app/ae.sayyara.app.MainActivity}: Setting back callback null
+01-05 10:00:10.400   554   572 W InputManager-JNI: Input channel object '2592e84 ae.sayyara.app/ae.sayyara.app.MainActivity (client)' was disposed without first being removed with the input manager!
+01-05 10:00:10.444   554   679 I ImeTracker: ae.sayyara.app:d7bed9f0: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+01-05 10:00:10.444   554   679 I ImeTracker: ae.sayyara.app:d7bed9f0: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-05 10:00:10.447  1316  1316 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=ae.sayyara.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+01-05 10:00:13.475  2646  3022 D UiDevice: Executing shell command: cmd locale set-app-locales ae.sayyara.app --user 0 --locales ar
+01-05 10:00:13.496  2646  2646 D LifecycleMonitor: Lifecycle status change: ae.sayyara.app.MainActivity@34cdd07 in: PAUSED
+01-05 10:00:13.500  2646  2646 D LifecycleMonitor: Lifecycle status change: ae.sayyara.app.MainActivity@34cdd07 in: STOPPED
+01-05 10:00:13.509  2646  2646 D LifecycleMonitor: Lifecycle status change: ae.sayyara.app.MainActivity@34cdd07 in: DESTROYED
+01-05 10:00:13.509   554  1203 D CoreBackPreview: Window{371a890 u0 ae.sayyara.app/ae.sayyara.app.MainActivity}: Setting back callback null
+01-05 10:00:13.513   554  1203 W InputManager-JNI: Input channel object '371a890 ae.sayyara.app/ae.sayyara.app.MainActivity (client)' was disposed without first being removed with the input manager!
+01-05 10:00:13.522  2646  2646 D LifecycleMonitor: Lifecycle status change: ae.sayyara.app.MainActivity@c157a96 in: PRE_ON_CREATE
+01-05 10:00:13.533  2646  2646 D LifecycleMonitor: Lifecycle status change: ae.sayyara.app.MainActivity@c157a96 in: CREATED
+01-05 10:00:13.534  2646  2646 D LifecycleMonitor: Lifecycle status change: ae.sayyara.app.MainActivity@c157a96 in: STARTED
+01-05 10:00:13.534  2646  2646 D LifecycleMonitor: Lifecycle status change: ae.sayyara.app.MainActivity@c157a96 in: RESUMED
+01-05 10:00:13.560   554  1203 D CoreBackPreview: Window{36b03c2 u0 ae.sayyara.app/ae.sayyara.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e2a4809, mPriority=0, mIsAnimationCallback=false}
+01-05 10:00:13.621   554  1203 I WindowManager: finishDrawing of relaunch: Window{36b03c2 u0 ae.sayyara.app/ae.sayyara.app.MainActivity} 131ms
+01-05 10:00:13.662   554   679 I ImeTracker: ae.sayyara.app:771dc11a: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+01-05 10:00:13.665   554   679 I ImeTracker: ae.sayyara.app:771dc11a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-05 10:00:13.673  1316  1316 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=ae.sayyara.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+01-05 10:00:16.493  2646  3022 D UiDevice: Executing shell command: am start -W -n ae.sayyara.app/.MainActivity -a android.intent.action.VIEW -d sayyara://dashboard
+01-05 10:00:16.510   554  2047 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=sayyara://dashboard/... flg=0x10000000 cmp=ae.sayyara.app/.MainActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-05 10:00:16.511  2646  2646 D LifecycleMonitor: Lifecycle status change: ae.sayyara.app.MainActivity@c157a96 in: PAUSED
+01-05 10:00:16.512   902   952 V WindowManagerShell: Transition requested (#28): android.os.BinderProxy@e5a12ea TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=sayyara://add-fill/... flg=0x10000000 cmp=ae.sayyara.app/.MainActivity } baseActivity=ComponentInfo{ae.sayyara.app/ae.sayyara.app.MainActivity} topActivity=ComponentInfo{ae.sayyara.app/ae.sayyara.app.MainActivity} origActivity=null realActivity=ComponentInfo{ae.sayyara.app/ae.sayyara.app.MainActivity} numActivities=2 lastActiveTime=179989 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@91989db} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{2429c78 ae.sayyara.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=1920 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 28 }
+01-05 10:00:16.524  2646  2646 D LifecycleMonitor: Lifecycle status change: ae.sayyara.app.MainActivity@47598c2 in: PRE_ON_CREATE
+01-05 10:00:16.536  2646  2646 D LifecycleMonitor: Lifecycle status change: ae.sayyara.app.MainActivity@47598c2 in: CREATED
+01-05 10:00:16.537  2646  2646 D LifecycleMonitor: Lifecycle status change: ae.sayyara.app.MainActivity@47598c2 in: STARTED
+01-05 10:00:16.537  2646  2646 D LifecycleMonitor: Lifecycle status change: ae.sayyara.app.MainActivity@47598c2 in: RESUMED
+01-05 10:00:16.556   554  1006 D CoreBackPreview: Window{1541d0f u0 ae.sayyara.app/ae.sayyara.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d26b77a, mPriority=0, mIsAnimationCallback=false}
+01-05 10:00:16.654   902   952 V WindowManagerShell: onTransitionReady (#28) android.os.BinderProxy@e5a12ea: {id=28 t=OPEN f=0x0 trk=0 opt={t=FROM_STYLE} r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{af1a8b3 u0 ae.sayyara.app/.MainActivity)/@0xed95f51 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 1920) d=-1->0 r=-1->0:-1 bc=fffafafa component=ae.sayyara.app/.MainActivity},{null m=TO_BACK f=FILLS_TASK leash=Surface(name=ActivityRecord{edf9d5f u0 ae.sayyara.app/.MainActivity)/@0x73e73b6 sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1080, 1920) d=0 bc=fffafafa component=ae.sayyara.app/.MainActivity}]}
+01-05 10:00:16.656   554   575 I ActivityTaskManager: Displayed ae.sayyara.app/.MainActivity for user 0: +142ms
+01-05 10:00:16.656   554   575 V WindowManager: Sent Transition (#28) createdAt=01-05 10:00:16.506 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=sayyara://add-fill/... flg=0x10000000 cmp=ae.sayyara.app/.MainActivity } baseActivity=ComponentInfo{ae.sayyara.app/ae.sayyara.app.MainActivity} topActivity=ComponentInfo{ae.sayyara.app/ae.sayyara.app.MainActivity} origActivity=null realActivity=ComponentInfo{ae.sayyara.app/ae.sayyara.app.MainActivity} numActivities=2 lastActiveTime=179989 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{fe2cd51 Task{af4ce98 #9 type=standard A=10209:ae.sayyara.app}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{82d865d ae.sayyara.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=1920 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 28 }
+01-05 10:00:16.657   554   575 V WindowManager:         {null m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{af1a8b3 u0 ae.sayyara.app/.MainActivity)/@0x5389f07 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 1920) d=-1->0 r=-1->0:-1 bc=fffafafa component=ae.sayyara.app/.MainActivity},
+01-05 10:00:16.657   554   575 V WindowManager:         {null m=TO_BACK f=FILLS_TASK leash=Surface(name=ActivityRecord{edf9d5f u0 ae.sayyara.app/.MainActivity)/@0x2b36b4f sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1080, 1920) d=0 bc=fffafafa component=ae.sayyara.app/.MainActivity}
+01-05 10:00:16.657   902   952 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=28 t=OPEN f=0x0 trk=0 opt={t=FROM_STYLE} r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{af1a8b3 u0 ae.sayyara.app/.MainActivity)/@0xed95f51 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 1920) d=-1->0 r=-1->0:-1 bc=fffafafa component=ae.sayyara.app/.MainActivity},{null m=TO_BACK f=FILLS_TASK leash=Surface(name=ActivityRecord{edf9d5f u0 ae.sayyara.app/.MainActivity)/@0x73e73b6 sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1080, 1920) d=0 bc=fffafafa component=ae.sayyara.app/.MainActivity}]}
+01-05 10:00:16.657   902   952 V WindowManagerShell: start default transition animation, info = {id=28 t=OPEN f=0x0 trk=0 opt={t=FROM_STYLE} r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{af1a8b3 u0 ae.sayyara.app/.MainActivity)/@0xed95f51 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 1920) d=-1->0 r=-1->0:-1 bc=fffafafa component=ae.sayyara.app/.MainActivity},{null m=TO_BACK f=FILLS_TASK leash=Surface(name=ActivityRecord{edf9d5f u0 ae.sayyara.app/.MainActivity)/@0x73e73b6 sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1080, 1920) d=0 bc=fffafafa component=ae.sayyara.app/.MainActivity}]}
+01-05 10:00:16.675  2646  2652 W ae.sayyara.app: Suspending all threads took: 8.987ms
+01-05 10:00:16.743  2646  2652 I ae.sayyara.app: Background concurrent mark compact GC freed 5367KB AllocSpace bytes, 17(556KB) LOS objects, 49% free, 10MB/20MB, paused 9.588ms,6.291ms total 165.198ms
+01-05 10:00:17.097  2646  2646 D LifecycleMonitor: Lifecycle status change: ae.sayyara.app.MainActivity@c157a96 in: STOPPED
+01-05 10:00:17.102   554   679 I ImeTracker: ae.sayyara.app:769a7645: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+01-05 10:00:17.102   554   679 I ImeTracker: ae.sayyara.app:769a7645: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-05 10:00:17.145  1316  1316 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=ae.sayyara.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+01-05 10:00:17.803  2646  2646 E FrameTracker: force finish cuj, time out: J<IME_INSETS_HIDE_ANIMATION::1@1@ae.sayyara.app>
+01-05 10:00:23.902  2646  3022 D UiDevice: Executing shell command: am start -W -n ae.sayyara.app/.MainActivity -a android.intent.action.VIEW -d sayyara://add-fill
+01-05 10:00:23.928   554  1424 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=sayyara://add-fill/... flg=0x10000000 cmp=ae.sayyara.app/.MainActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+01-05 10:00:23.931   902   952 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{ae.sayyara.app/ae.sayyara.app.MainActivity}
+01-05 10:00:28.170  2646  3022 I TestRunner: finished: capture(ae.sayyara.app.StoreScreenshots)
+01-05 10:00:28.175  2646  2646 I MonitoringInstr: Finishing activity: ae.sayyara.app.MainActivity@47598c2
+01-05 10:00:28.187  2646  2646 I MonitoringInstr: Finishing activity: ae.sayyara.app.MainActivity@c157a96
+01-05 10:00:28.195  2646  2646 D LifecycleMonitor: Lifecycle status change: ae.sayyara.app.MainActivity@47598c2 in: PAUSED
+01-05 10:00:28.264  2646  2646 D LifecycleMonitor: Lifecycle status change: ae.sayyara.app.MainActivity@c157a96 in: DESTROYED
+01-05 10:00:28.264   554  2047 D CoreBackPreview: Window{36b03c2 u0 ae.sayyara.app/ae.sayyara.app.MainActivity}: Setting back callback null
+01-05 10:00:28.274   554   996 W InputManager-JNI: Input channel object '36b03c2 ae.sayyara.app/ae.sayyara.app.MainActivity (client)' was disposed without first being removed with the input manager!
+01-05 10:00:28.281   554   651 W UsageStatsService: Unexpected activity event reported! (ae.sayyara.app/ae.sayyara.app.MainActivity event : 23 instanceId : 46036721)
+01-05 10:00:28.395   554   575 V WindowManager:         {WCT{RemoteToken{fe2cd51 Task{af4ce98 #9 type=standard A=10209:ae.sayyara.app}}} m=TO_BACK f=NONE leash=Surface(name=Task=9)/@0xf088ea sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1080, 1920) d=0 taskParent=-1},
+01-05 10:00:29.018  2646  2646 D LifecycleMonitor: Lifecycle status change: ae.sayyara.app.MainActivity@47598c2 in: STOPPED
+01-05 10:00:29.090  2646  2646 D LifecycleMonitor: Lifecycle status change: ae.sayyara.app.MainActivity@47598c2 in: DESTROYED
+01-05 10:00:29.091   554  2047 D CoreBackPreview: Window{1541d0f u0 ae.sayyara.app/ae.sayyara.app.MainActivity}: Setting back callback null
+01-05 10:00:29.155  1355  1363 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~nxX8i4WBzxpGnUPfMnX3-w==/ae.sayyara.app-Zr5qUW0xHYCXhSosT5pxAA==/base.apk' with 1 weak references
+01-05 10:00:29.186   554  1006 W InputManager-JNI: Input channel object '1541d0f ae.sayyara.app/ae.sayyara.app.MainActivity (client)' was disposed without first being removed with the input manager!
+01-05 10:00:29.218   554   996 I ActivityManager: Force stopping ae.sayyara.app appid=10209 user=0: finished inst
+01-05 10:00:29.236   554   996 I ActivityManager: Killing 2646:ae.sayyara.app/u0a209 (adj 0): stop ae.sayyara.app due to finished inst
+01-05 10:00:29.289  2558  2558 I AndroidRuntime: VM exiting with result code 0.
+01-05 10:00:29.530   554  2005 V ActivityManager: Got obituary of 2646:ae.sayyara.app
