@@ -1,5 +1,6 @@
 package ae.sayyara.app.platform
 
+import ae.sayyara.app.data.PriceFeedConfig
 import ae.sayyara.core.model.YearMonth
 import android.content.Context
 import androidx.work.Constraints
@@ -44,18 +45,27 @@ object WorkScheduler {
     fun scheduleAll(context: Context) {
         val wm = WorkManager.getInstance(context)
 
-        val price = PeriodicWorkRequestBuilder<PriceRefreshWorker>(1, TimeUnit.DAYS)
-            .setConstraints(networkConstraints)
-            .setInitialDelay(delayUntilUaeTime(hour = 6, minute = 17).toMinutes(), TimeUnit.MINUTES)
-            .addTag(PRICE_PERIODIC)
-            .build()
-        wm.enqueueUniquePeriodicWork(PRICE_PERIODIC, ExistingPeriodicWorkPolicy.KEEP, price)
-
         val reminders = PeriodicWorkRequestBuilder<ReminderWorker>(1, TimeUnit.DAYS)
             .setInitialDelay(delayUntilUaeTime(hour = 9, minute = 3).toMinutes(), TimeUnit.MINUTES)
             .addTag(REMINDER_DAILY)
             .build()
         wm.enqueueUniquePeriodicWork(REMINDER_DAILY, ExistingPeriodicWorkPolicy.KEEP, reminders)
+
+        if (PriceFeedConfig.enabled) {
+            schedulePrices(context)
+        } else {
+            wm.cancelUniqueWork(PRICE_PERIODIC)
+            wm.cancelUniqueWork(PRICE_BURST)
+        }
+    }
+
+    private fun schedulePrices(context: Context) {
+        val price = PeriodicWorkRequestBuilder<PriceRefreshWorker>(1, TimeUnit.DAYS)
+            .setConstraints(networkConstraints)
+            .setInitialDelay(delayUntilUaeTime(hour = 6, minute = 17).toMinutes(), TimeUnit.MINUTES)
+            .addTag(PRICE_PERIODIC)
+            .build()
+        WorkManager.getInstance(context).enqueueUniquePeriodicWork(PRICE_PERIODIC, ExistingPeriodicWorkPolicy.KEEP, price)
 
         // If the app starts inside the month-end window, start the burst chain now.
         if (inPriceWindow(todayInUae())) enqueuePriceBurst(context, fromBurst = false, immediate = true)

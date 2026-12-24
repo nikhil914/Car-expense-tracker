@@ -208,7 +208,7 @@
     <string name="route_err_coords">Enter valid coordinates</string>
     <string name="route_err_distance">Enter a valid distance</string>
     <string name="route_err_failed">Could not estimate the trip</string>
-    <string name="route_err_no_route">No route found</string>
+    <string name="route_err_no_route">No route found. Check your internet connection, or type the distance instead.</string>
     <string name="route_estimate">Estimate cost</string>
     <string name="route_from_lat">From latitude</string>
     <string name="route_from_lon">From longitude</string>
@@ -410,5 +410,6 @@
     <string name="notifications_off_body">Your reminders cannot reach you until you turn them on.</string>
     <string name="notifications_turn_on">Turn on notifications</string>
     <string name="vehicle_more_optional">More details (optional)</string>
-    <string name="vehicle_tank_hint">Leave empty if you are not sure. Refuel detection in the car needs it.</string>
+    <string name="vehicle_tank_hint">Leave empty if you are not sure.</string>
+    <string name="route_tolls_note">Toll gates are an estimate and some can be missing. Add Salik or Darb yourself if your route uses them.</string>
 </resources>

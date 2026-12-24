@@ -1,23 +1,25 @@
 # App content answers
 
-Play Console > Monitor and improve > Policy and programs > App content. Each answer is based on the code of version 0.2.3 (10). Rules checked on 23 December 2026.
+Play Console > Monitor and improve > Policy and programs > App content. Based on the code of version 0.2.4 (11). Rules checked on 24 December 2026.
 
 ## Short answers
 
-| Section | Answer | Basis |
+| Section | Answer | Proof |
 |---|---|---|
-| Privacy policy | https://nikhil914.github.io/sayyara/privacy/ | Also linked in the app: More > About |
+| Privacy policy | https://nikhil914.github.io/sayyara/privacy/ | Also linked in the app, More > About (`MoreScreens.kt`) |
 | Ads | No, my app does not contain ads | No ad SDK in `app/build.gradle.kts` |
-| App access | All functionality is available without special access | No sign-in, no paid parts |
+| App access / Sign-in details | All functionality is available without special access | No sign-in code, no billing library |
 | Content rating | See below. Expected result: lowest rating | No user content, chat, violence, gambling or purchases |
 | Target audience | 18 and over only | The app is for drivers |
 | Appeals to children | No | Nothing in the app is aimed at children |
 | Data safety | See below | |
-| Advertising ID | No | No `AD_ID` permission in the merged manifest |
+| Advertising ID | No | No `AD_ID` permission in the merged manifest. The Release workflow prints the full list |
 | Government apps | No | Independent app. It shows public price announcements and says so |
-| Financial features | My app doesn't provide any financial features | It records costs you type in. No payments, loans, accounts, insurance sales or advice |
+| Financial features | My app doesn't provide any financial features | It records costs the user types in (`ExpenseCategoryKey`). No payments, loans, accounts, insurance sales or advice |
 | Health | My app doesn't provide any health features | None in the app |
 | News | No | It is not a news app |
+| Account deletion | Not applicable | The app has no accounts |
+| Permissions declaration | Should not appear | No location, SMS, call log, all-files or exact alarm permission. "Pay by SMS" only opens the messages app |
 
 ### Government information
 
@@ -46,30 +48,31 @@ The app shows fuel prices set by the UAE Fuel Price Committee. Play asks unaffil
 | Data type | Collected | Shared | Ephemeral | Required or optional | Purpose |
 |---|---|---|---|---|---|
 | Location > Precise location | Yes | No | No | Optional | App functionality |
-| App info and performance > Diagnostics | Yes | No | No | Required | Analytics |
+| App info and performance > Diagnostics | Yes | No | No | Required | Analytics, App functionality |
 | Device or other IDs | Yes | No | No | Required | Analytics |
 
 Leave every other type unticked.
 
-### Basis
+### Proof
 
-- **Precise location.** The trip screen sends the start and destination the user picked to `router.project-osrm.org` (`OsrmRouteProvider.kt`), which logs requests. The phone app does not read GPS for this. The points are chosen by the user and may not be their location, so this answer is the cautious one. "Shared" is No because the user starts the request and expects it, which Play exempts.
-- **Diagnostics and IDs.** ML Kit text recognition, used for receipt scan, sends Google device and app information, performance figures, error codes and a per-installation identifier. Source: https://developers.google.com/ml-kit/android-data-disclosure
-- **Not collected: records.** Vehicles, plate, fill-ups, costs and notes stay in the app's database. Android's own backup and the encrypted backups go to the user's own storage.
-- **Not collected: photos.** The receipt photo is read on the phone and not stored or uploaded.
-- **Not collected: car data and GPS in the car.** Android Auto screens use them on the phone only.
-- **Not declared: IP address.** Map and routing servers see it, as with any web request. The app does not use it.
+| Answer | File or SDK |
+|---|---|
+| Precise location: collected, optional | `OsrmRouteProvider.kt` sends the start and destination the user picked to `router.project-osrm.org`, which logs requests. The app never reads GPS. The points may not be the user's location, so this is the cautious answer |
+| Precise location: not shared | The user starts the request and expects it, which Play exempts |
+| Diagnostics, device IDs | `com.google.mlkit:text-recognition` (receipt scan) sends Google device and app information, performance figures, error codes and an installation identifier. [Google's disclosure](https://developers.google.com/ml-kit/android-data-disclosure) |
+| Diagnostics, App functionality | `com.google.android.play:app-update` sends Google Play device details and the app version to find an update. [Google's disclosure](https://developer.android.com/guide/playcore/in-app-updates) |
+| Records not collected | Vehicles, plate, fill-ups, costs and notes stay in the Room database `sayyara.db`. Android backup and the encrypted backups go to the user's own storage |
+| Photos not collected | The receipt photo is read on the phone and not stored or uploaded |
+| IP address not declared | Map (`RouteMap.kt`, tiles.openfreemap.org) and routing servers see it, as with any web request. The app does not use it |
 
 ## Permissions
 
-None of these needs a declaration form. Precise location (`ACCESS_FINE_LOCATION`) does, so version 0.2.3 no longer requests it. The only use was sorting stations in Android Auto, where approximate location is enough.
+None of these needs a declaration form.
 
 | Permission | Used for |
 |---|---|
-| Internet, network state, Wi-Fi state | Trip map, routing, price check |
-| Notifications | Reminders and price news |
-| Run at startup, wake lock, foreground service | Added for scheduled reminder checks (WorkManager) |
-| Approximate location | Nearby stations in Android Auto, only while in use |
-| Car fuel, mileage, speed | Refuel detection in Android Auto |
+| Internet, network state, Wi-Fi state | Trip map and routing |
+| Notifications | Reminders. Asked for when the user saves a reminder |
+| Run at startup, wake lock, foreground service | Daily reminder check (WorkManager) |
 
-Version 0.2.2 drops camera, Bluetooth and exact alarm, because no screen used them. Receipt scan uses the system photo picker, which needs no permission.
+Location and car permissions are removed in `AndroidManifest.xml`, and the Release workflow stops if a library brings them back.
