@@ -411,4 +411,5 @@
     <string name="notifications_turn_on">Turn on notifications</string>
     <string name="vehicle_more_optional">More details (optional)</string>
     <string name="vehicle_tank_hint">Leave empty if you are not sure.</string>
+    <string name="route_tolls_note">Toll gates are an estimate and some can be missing. Add Salik or Darb yourself if your route uses them.</string>
 </resources>
