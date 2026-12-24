@@ -1,6 +1,7 @@
 package ae.sayyara.app.ui
 
 import ae.sayyara.app.data.AppContainer
+import ae.sayyara.app.platform.AppUpdater
 import ae.sayyara.app.ui.settings.UiSettingsStore
 import ae.sayyara.core.ocr.ReceiptFields
 import ae.sayyara.core.route.RouteProvider
@@ -25,6 +26,7 @@ class AppDeps(
     val settings: UiSettingsStore,
     val routeProvider: RouteProvider,
     val receiptScanner: ReceiptScanAction?,
+    val updater: AppUpdater,
 )
 
 val LocalAppDeps = staticCompositionLocalOf<AppDeps> { error("AppDeps not provided") }

@@ -1,10 +1,9 @@
 package ae.sayyara.app
 
-import ae.sayyara.app.platform.AppUpdater
+import ae.sayyara.app.platform.PlayAppUpdater
 import ae.sayyara.app.ui.AppDeps
 import ae.sayyara.app.ui.LocalAppDeps
 import ae.sayyara.app.ui.ReceiptScanAction
-import ae.sayyara.app.ui.common.UpdateDialog
 import ae.sayyara.app.ui.navigation.AppNavHost
 import ae.sayyara.app.ui.navigation.DeepLinkAction
 import ae.sayyara.app.ui.navigation.DeepLinks
@@ -34,7 +33,6 @@ class MainActivity : AppCompatActivity() {
 
     private var pendingLink by mutableStateOf<DeepLinkAction?>(null)
     private var scanCallback: ((ReceiptFields?) -> Unit)? = null
-    private lateinit var updater: AppUpdater
 
     private val pickImage = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         val cb = scanCallback ?: return@registerForActivityResult
@@ -51,8 +49,6 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        updater = AppUpdater(this)
-        updater.start()
         val settings = UiSettingsStore(this)
         val deps = AppDeps(
             container = appContainer,
@@ -62,12 +58,12 @@ class MainActivity : AppCompatActivity() {
                 scanCallback = onResult
                 pickImage.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
             },
+            updater = PlayAppUpdater.create(this),
         )
         if (savedInstanceState == null) pendingLink = DeepLinks.parse(intent)
 
         setContent {
             val s by settings.state.collectAsStateWithLifecycle()
-            val update by updater.prompt.collectAsStateWithLifecycle()
             SayyaraTheme(themeMode = s.theme, dynamicColor = s.dynamicColor) {
                 CompositionLocalProvider(LocalAppDeps provides deps) {
                     AppNavHost(
@@ -75,20 +71,9 @@ class MainActivity : AppCompatActivity() {
                         pendingLink = pendingLink,
                         onLinkHandled = { pendingLink = null },
                     )
-                    update?.let { UpdateDialog(it, onUpdate = updater::accept, onLater = updater::dismiss) }
                 }
             }
         }
-    }
-
-    override fun onResume() {
-        super.onResume()
-        updater.resume()
-    }
-
-    override fun onDestroy() {
-        updater.stop()
-        super.onDestroy()
     }
 
     override fun onNewIntent(intent: Intent) {
