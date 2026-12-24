@@ -409,5 +409,5 @@
     <string name="notifications_off_body">لن تصلك التذكيرات حتى تفعّل الإشعارات.</string>
     <string name="notifications_turn_on">تفعيل الإشعارات</string>
     <string name="vehicle_more_optional">تفاصيل إضافية (اختياري)</string>
-    <string name="vehicle_tank_hint">اتركه فارغًا إذا لم تكن متأكدًا. يحتاجه اكتشاف التعبئة في السيارة.</string>
+    <string name="vehicle_tank_hint">اتركه فارغًا إذا لم تكن متأكدًا.</string>
 </resources>

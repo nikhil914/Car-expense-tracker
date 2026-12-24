@@ -410,5 +410,5 @@
     <string name="notifications_off_body">Your reminders cannot reach you until you turn them on.</string>
     <string name="notifications_turn_on">Turn on notifications</string>
     <string name="vehicle_more_optional">More details (optional)</string>
-    <string name="vehicle_tank_hint">Leave empty if you are not sure. Refuel detection in the car needs it.</string>
+    <string name="vehicle_tank_hint">Leave empty if you are not sure.</string>
 </resources>

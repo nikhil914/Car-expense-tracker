@@ -24,10 +24,12 @@ import kotlinx.coroutines.withContext
 /** Remote configuration for the published UAE price feed. */
 object PriceFeedConfig {
     /**
-     * JSON feed in the format of [UaeFuelPrices.toJson]. Placeholder host: replace with the real
-     * Sayyara reference-data endpoint (UAE region) before release.
+     * JSON feed in the format of [UaeFuelPrices.toJson]. Empty while there is no server: prices
+     * then come only from the bundled table and nothing is requested or scheduled.
      */
-    const val PRICE_FEED_URL = "https://prices.sayyara.example/v1/uae/fuel-prices.json"
+    const val PRICE_FEED_URL = ""
+
+    val enabled: Boolean get() = PRICE_FEED_URL.isNotEmpty()
 
     const val CONNECT_TIMEOUT_MS = 10_000
     const val READ_TIMEOUT_MS = 15_000
@@ -93,6 +95,7 @@ class RoomFuelPriceRepository(
     /** Throws [IOException] on network failure so workers can retry. */
     suspend fun refreshDetailed(): PriceRefreshOutcome = withContext(io) {
         ensureSeeded()
+        if (feedUrl.isEmpty()) return@withContext PriceRefreshOutcome(received = 0, written = 0, newMonth = null)
         val before = dao.maxMonth()?.let(YearMonth::parse)
         val remote = UaeFuelPrices.fromJson(fetch(feedUrl))
         val now = clock.now().toEpochMilliseconds()
