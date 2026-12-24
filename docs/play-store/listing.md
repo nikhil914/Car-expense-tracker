@@ -1,6 +1,6 @@
 # Store listing
 
-Copy each block into Play Console > Grow users > Store presence > Main store listing. Default language: English (United States).
+Copy each block into Play Console > Grow users > Store presence > Main store listing. Default language: English (United States). Based on version 0.2.4 (11).
 
 ## App name (max 30)
 
@@ -21,12 +21,15 @@ Sayyara keeps every cost of your car in one place, made for drivers in the UAE.
 
 FUEL
 • Log a fill-up by AED or by litres. The UAE price for that month is filled in for you.
-• See km/L from full tank to full tank. Partial and missed fill-ups are handled, so your average stays right.
+• Forgot one? Pick the date you filled up and the right month's price is used.
+• After you save, see how this tank compares with your usual km/L.
+• Partial and missed fill-ups are handled, so your average stays right.
 • Log charging sessions in kWh for electric cars and plug-in hybrids.
 • Scan a fuel receipt from a photo to fill in the amount. The text is read on your phone.
 
 EVERY OTHER COST
 • Salik, Darb, parking, Mulkiya, inspection, insurance, service, tyres, fines and car wash.
+• Add everyday costs straight from the home screen.
 • Prepare a parking SMS for Dubai, Abu Dhabi or Sharjah. Your messages app opens with the text ready, and you press send.
 • Set a monthly budget and see what is left.
 
@@ -37,25 +40,35 @@ SEE WHERE THE MONEY GOES
 
 PLAN
 • Set up inspection, insurance and Mulkiya renewal dates in one step, and see how many days are left.
-• Service, oil and tyre reminders by date or by odometer.
+• Service, oil and tyre reminders by date or by odometer, with a notification if you allow it.
 • Estimate the fuel cost of a trip in the UAE: tap the start and destination on the map, or type the distance.
 
 YOUR DATA
 • No account and no ads.
 • Your records stay on your phone. You can save encrypted backups to a folder you choose.
-• Import your history from a Fuelio CSV or zip file.
 
 ALSO
 • Several cars, light and dark theme, English and Arabic.
 • Home screen widget and a Quick Settings tile for quick logging.
 
 ABOUT FUEL PRICES
-Sayyara is an independent app. It is not affiliated with, and does not represent, any government entity. Monthly petrol and diesel prices are copied into the app from the UAE Fuel Price Committee announcements. New months arrive with app updates. Always check the price at the pump.
-Sources:
-Emirates News Agency (WAM): https://www.wam.ae/en
-Gulf News price history: https://gulfnews.com/gold-forex/historical-fuel-rates
+Sayyara is an independent app. It is not affiliated with, and does not represent, any government entity. Monthly petrol and diesel prices are copied into the app from the UAE Fuel Price Committee announcements. New months arrive with app updates. Until then the app marks the price as provisional. Always check the price at the pump.
+Source: Emirates News Agency (WAM), https://www.wam.ae/en
 
 The trip map needs an internet connection. Map data © OpenStreetMap contributors.
+```
+
+## Release notes (max 500)
+
+```text
+<en-US>
+First release of Sayyara.
+• Log fill-ups with the UAE fuel price for that month already filled in
+• See your real km/L and cost per km
+• Track Salik, parking, service, insurance and other costs
+• Get reminders for Mulkiya, insurance and service
+• Works in English and Arabic, with no account and no ads
+</en-US>
 ```
 
 ## Category and tags
@@ -73,11 +86,9 @@ Tag names are a suggestion. Play Console shows a fixed list, so pick the closest
 
 | Field | Value |
 |---|---|
-| Email (required, shown publicly) | redbrickdev914@gmail.com |
+| Email (required, shown publicly) | [FILL IN] |
 | Website (optional) | leave empty |
 | Phone (optional) | leave empty |
-
-The email is the one already shown on the Tide Wars privacy page. Confirm it is the address you want for this app.
 
 ## Privacy policy URL
 
@@ -91,16 +102,16 @@ https://nikhil914.github.io/sayyara/privacy/
 | Feature graphic | `graphics/feature-graphic-1024x500.png` |
 | Phone screenshots, in this order | `graphics/screenshots/01-*.png` to `08-*.png` |
 
-The screenshots were captured from the app on an Android 15 emulator with made-up sample data.
+The screenshots were captured from version 0.2.4 on an Android 15 emulator with made-up sample data.
 
 ## Left out on purpose
 
-These are in the code but are not claimed, because they do not work for a new user yet or have not been tried:
+These are in the code but are not claimed:
 
 | Feature | Why it is not in the listing |
 |---|---|
-| Automatic monthly price updates | `PRICE_FEED_URL` is a placeholder. Prices are bundled up to December 2026. |
-| Notifications for reminders and prices | The app never asks for the notification permission, so on Android 13 and later they stay off until the user turns them on in Android settings. The listing only says the due dates are shown. |
-| Android Auto and refuel detection | The phone app never asks for the location or car data permissions, station positions are approximate, and it has not been tried in a car. |
-| Salik and Darb in trip cost | Gate positions in `Tolls.kt` are approximate and gates are missed. A test trip from Downtown Dubai to Abu Dhabi along the coast showed 0 gates. The trip screen is also left out of the screenshots for this reason. |
+| Automatic monthly price updates | There is no price server. Prices are bundled up to December 2026. |
+| Android Auto and refuel detection | Switched off in the phone app for the first release. Never tried in a car. |
+| Salik and Darb in trip cost | Gate positions in `Tolls.kt` are approximate and gates are missed. A test trip from Downtown Dubai to Abu Dhabi showed 0 gates. The app now says so under the estimate. |
+| Import | It reads files from one other fuel app only. Naming that brand in the listing is avoided. |
 | OBD-II | The Bluetooth client is not connected to any screen. |
