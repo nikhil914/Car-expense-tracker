@@ -85,11 +85,15 @@ fun AppNavHost(onboardingDone: Boolean, pendingLink: DeepLinkAction?, onLinkHand
     val showBar = tabs.any { t -> dest?.hasRoute(t.cls) == true }
 
     LaunchedEffect(pendingLink) {
-        when (val l = pendingLink ?: return@LaunchedEffect) {
-            is DeepLinkAction.AddFill -> fill = FillSheetRequest(draft = l.draft)
+        val link = pendingLink ?: return@LaunchedEffect
+        // One sheet at a time: a link replaces a sheet of another kind that is still open.
+        if (link !is DeepLinkAction.AddFill) fill = null
+        if (link !is DeepLinkAction.AddExpense) expense = null
+        when (link) {
+            is DeepLinkAction.AddFill -> fill = FillSheetRequest(draft = link.draft)
             DeepLinkAction.Dashboard -> nav.navigate(DashboardRoute) { launchSingleTop = true }
-            is DeepLinkAction.AddExpense -> expense = ExpenseSheetRequest(category = l.category)
-            is DeepLinkAction.Import -> nav.navigate(ImportRoute(l.uri?.toString()))
+            is DeepLinkAction.AddExpense -> expense = ExpenseSheetRequest(category = link.category)
+            is DeepLinkAction.Import -> nav.navigate(ImportRoute(link.uri?.toString()))
             DeepLinkAction.Route -> nav.navigate(RouteCostRoute)
         }
         onLinkHandled()
