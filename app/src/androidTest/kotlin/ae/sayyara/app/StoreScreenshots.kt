@@ -90,52 +90,89 @@ class StoreScreenshots {
     private fun scrollTo(text: String) { hideKeyboard(); for (k in 0 until 8) { if (device.hasObject(By.textStartsWith(text))) return; device.swipe(540, 1500, 540, 800, 40); Thread.sleep(500) } }
     private fun tapStart(text: String) { scrollTo(text); (device.findObject(By.textStartsWith(text)) ?: error("not found: $text")).click() }
 
-    @Test fun capture() {
+    private fun demo() {
+        val demo = "am broadcast -a com.android.systemui.demo -e command"
+        listOf("enter", "clock -e hhmm 0930", "battery -e level 100 -e plugged false", "network -e wifi show -e level 4 -e fully true",
+            "network -e mobile hide", "notifications -e visible false").forEach { sh("$demo $it"); Thread.sleep(400) }
+    }
+    private fun swipeUp() { val w = device.displayWidth; val h = device.displayHeight; device.swipe(w / 2, h * 3 / 4, w / 2, h * 3 / 10, 40); Thread.sleep(700) }
+    private fun back() { hideKeyboard(); device.pressBack(); Thread.sleep(1200) }
+    private fun note(s: String) { android.util.Log.i("SHOTS", s) }
+    private fun edits() = device.findObjects(By.clazz("android.widget.EditText"))
+    private fun fields() = edits().map { it.text }
+    private fun trip(shot: String, wait: Long) {
+        open("sayyara://route"); Thread.sleep(5000); swipeUp()
+        listOf("25.19720", "55.27440", "24.48700", "54.35600").forEachIndexed { i, t -> edits()[i].text = t; Thread.sleep(400) }
+        hideKeyboard()
+        for (k in 0 until 8) { if (device.hasObject(By.text("Estimate cost"))) break; swipeUp() }
+        tap("Estimate cost"); Thread.sleep(wait); shot(shot); back()
+    }
+
+    @Test fun store() {
         sh("mkdir -p /data/local/tmp/shots")
-        open(null); Thread.sleep(3000)
-        attempt("setup") {
-            tap("English"); shot("10-consent"); tapStart("I agree"); Thread.sleep(500); tap("Continue")
-            shot("11-setup"); type(0, "Family SUV"); shot("12-setup-named"); tapStart("Save"); Thread.sleep(2500); shot("13-home-empty")
-        }
-        attempt("firstfill") {
-            tap("Add fill-up"); type(0, "180"); type(1, "41000"); shot("14-first-fill")
-            tapStart("Save fill-up"); Thread.sleep(700); sh("screencap -p /data/local/tmp/shots/15-first-saved.png"); Thread.sleep(5000)
-        }
         seed()
-        inst.runOnMainSync { UiSettingsStore(ctx).update { it.copy(monthlyBudgetAed = 1200.0) } }
-        Thread.sleep(2500)
-        attempt("home") { shot("16-home") }
-        attempt("cost") {
-            tap("Salik"); Thread.sleep(800); type(0, "6.30"); shot("17-cost"); tapStart("Save expense"); Thread.sleep(700)
-            sh("screencap -p /data/local/tmp/shots/18-cost-saved.png"); Thread.sleep(5000)
-        }
-        attempt("fill") {
-            tap("Add fill-up"); type(0, "137"); shot("19-fill")
-            tapStart("Save fill-up"); Thread.sleep(700); sh("screencap -p /data/local/tmp/shots/20-fill-saved.png"); Thread.sleep(5000)
-        }
-        attempt("backdate") {
-            tap("Add fill-up"); type(0, "100"); scrollTo("Date"); 
-            device.findObject(By.desc("Pick date")).click(); Thread.sleep(1500); shot("21-picker")
-            device.findObject(By.descContains("Previous month"))?.click() ?: device.findObject(By.descContains("previous month"))?.click(); Thread.sleep(1200)
-            (device.findObject(By.textContains("November 10")) ?: device.findObject(By.descContains("November 10")) ?: device.findObject(By.text("10")))?.click()
-            Thread.sleep(700); tap("OK"); shot("22-backdated"); device.swipe(540, 700, 540, 1500, 40); shot("23-backdated-top")
-            device.pressBack(); Thread.sleep(1200)
-        }
-        attempt("reminders") {
-            tap("More"); tap("Reminders"); shot("24-reminders-off")
-            tap("Add reminder"); type(0, "Car wash plan"); type(2, "60000")
-            tapStart("Save"); Thread.sleep(2500); shot("25-permission")
-            device.findObject(By.text("Allow"))?.click(); Thread.sleep(2500); shot("26-reminders-on"); device.pressBack(); Thread.sleep(800)
-        }
-        attempt("january") {
-            sh("settings put global auto_time 0"); sh("su 0 date 010510002027.00"); Thread.sleep(1500)
-            android.util.Log.i("SHOTS", "date " + sh("date"))
-            sh("am start -W -n ae.sayyara.app/.MainActivity -a android.intent.action.VIEW -d sayyara://add-fill"); Thread.sleep(3000)
-            type(0, "100"); shot("27-january-fill"); device.pressBack(); Thread.sleep(1200); shot("28-january-home")
-        }
+        inst.runOnMainSync { UiSettingsStore(ctx).update { it.copy(onboardingDone = true, consentAccepted = true, monthlyBudgetAed = 1200.0) } }
+        open(null); Thread.sleep(3000); demo()
+        attempt("home") { device.wait(Until.hasObject(By.text("Stats")), 20000); Thread.sleep(3000); shot("s-home"); swipeUp(); shot("s-home-b") }
+        attempt("history") { tap("History"); shot("s-history") }
+        attempt("stats") { tap("Stats"); shot("s-stats"); swipeUp(); shot("s-stats-b") }
+        attempt("reminders") { sh("pm grant ae.sayyara.app android.permission.POST_NOTIFICATIONS"); tap("More"); shot("s-more"); tap("Reminders"); shot("s-reminders"); back() }
+        attempt("about") { swipeUp(); tap("About"); shot("s-about"); back() }
+        attempt("fill") { open("sayyara://add-fill"); type(0, "150"); shot("s-fill"); back() }
+        attempt("expense") { open("sayyara://expenses/add?category=PARKING"); type(0, "15"); shot("s-expense"); back() }
         attempt("arabic") {
             sh("cmd locale set-app-locales ae.sayyara.app --user 0 --locales ar"); Thread.sleep(3000)
-            open("sayyara://dashboard"); Thread.sleep(3000); shot("29-home-ar"); open("sayyara://add-fill"); shot("30-fill-ar")
+            open("sayyara://dashboard"); Thread.sleep(3000); shot("s-home-ar"); open("sayyara://add-fill"); type(0, "150"); shot("s-fill-ar"); back()
         }
+        sh("cmd locale set-app-locales ae.sayyara.app --user 0 --locales en"); Thread.sleep(3000)
+        attempt("saved") {
+            open("sayyara://dashboard"); open("sayyara://add-fill"); type(0, "137"); tapStart("Save fill-up"); Thread.sleep(700)
+            sh("screencap -p /data/local/tmp/shots/s-saved.png"); Thread.sleep(6000)
+        }
+    }
+
+    @Test fun checks() {
+        sh("mkdir -p /data/local/tmp/shots")
+        attempt("rotation") {
+            open("sayyara://dashboard"); open("sayyara://add-fill"); type(0, "123")
+            note("rotate before " + fields())
+            device.setOrientationLeft(); Thread.sleep(3000); note("rotate landscape " + fields()); shot("c-fill-landscape")
+            device.setOrientationNatural(); Thread.sleep(3000); note("rotate back " + fields()); shot("c-fill-rotated-back"); back()
+            device.setOrientationLeft(); Thread.sleep(2500); shot("c-home-landscape"); device.setOrientationNatural(); Thread.sleep(2500)
+        }
+        device.setOrientationNatural()
+        attempt("back") {
+            open("sayyara://dashboard"); tap("Stats"); device.pressBack(); Thread.sleep(1500)
+            note("back from Stats: home=" + device.hasObject(By.text("Add fill-up")) + " pkg=" + device.currentPackageName)
+            tap("More"); tap("Reminders"); device.pressBack(); Thread.sleep(1200); note("back from Reminders: more=" + device.hasObject(By.text("Backup and restore")))
+            device.pressBack(); Thread.sleep(1200); note("back from More: home=" + device.hasObject(By.text("Add fill-up")))
+            open("sayyara://add-fill"); hideKeyboard(); device.pressBack(); Thread.sleep(1500); note("back from fill sheet pkg=" + device.currentPackageName + " fields=" + fields().size)
+            device.pressBack(); Thread.sleep(1500); note("back from home pkg=" + device.currentPackageName)
+        }
+        attempt("backdate") {
+            open("sayyara://dashboard"); open("sayyara://add-fill"); type(0, "100"); scrollTo("Date"); shot("c-date-row")
+            (device.findObject(By.descContains("Pick date")) ?: device.findObject(By.descContains("ate")) ?: error("no calendar button")).click(); Thread.sleep(1500); shot("c-picker")
+            (device.findObject(By.descContains("previous month")) ?: device.findObject(By.descContains("Previous month")))?.click(); Thread.sleep(1200)
+            (device.findObject(By.textContains("November 10")) ?: device.findObject(By.descContains("November 10")) ?: device.findObject(By.text("10")))?.click()
+            Thread.sleep(700); tap("OK"); shot("c-backdated"); note("backdated " + fields()); back()
+        }
+        attempt("offline") {
+            sh("cmd connectivity airplane-mode enable"); Thread.sleep(4000); open("sayyara://dashboard"); shot("c-offline-home")
+            open("sayyara://add-fill"); type(0, "90"); tapStart("Save fill-up"); Thread.sleep(1500); sh("screencap -p /data/local/tmp/shots/c-offline-saved.png"); Thread.sleep(4000)
+            trip("c-offline-trip", 8000)
+        }
+        sh("cmd connectivity airplane-mode disable"); Thread.sleep(3000)
+    }
+
+    @Test fun layouts() {
+        val p = InstrumentationRegistry.getArguments().getString("tag") ?: "x"
+        fun two(n: String) { shot("$p-$n"); swipeUp(); shot("$p-$n-b") }
+        attempt("$p-home") { open("sayyara://dashboard"); Thread.sleep(2000); two("home") }
+        attempt("$p-stats") { tap("Stats"); two("stats") }
+        attempt("$p-history") { tap("History"); shot("$p-history") }
+        attempt("$p-more") { tap("More"); shot("$p-more"); tap("Reminders"); shot("$p-reminders"); back() }
+        attempt("$p-fill") { open("sayyara://add-fill"); type(0, "150"); two("fill"); swipeUp(); shot("$p-fill-c"); back() }
+        attempt("$p-expense") { open("sayyara://expenses/add?category=PARKING"); type(0, "15"); two("expense"); back() }
+        attempt("$p-route") { open("sayyara://route"); Thread.sleep(2000); shot("$p-route"); back() }
     }
 }
