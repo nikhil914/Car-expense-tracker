@@ -1,0 +1,79 @@
+12-24 09:19:06.963   934   934 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-24 09:19:49.986  3472  3472 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 09:19:49.996  3472  3472 I AndroidRuntime: Using default boot image
+12-24 09:19:49.997  3472  3472 I AndroidRuntime: Leaving lock profiling enabled
+12-24 09:19:50.505  3472  3472 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-24 09:21:58.047  3472  3472 I AndroidRuntime: VM exiting with result code 0.
+12-24 09:22:01.277  4823  4823 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 09:22:01.295  4823  4823 I AndroidRuntime: Using default boot image
+12-24 09:22:01.295  4823  4823 I AndroidRuntime: Leaving lock profiling enabled
+12-24 09:22:01.545  4823  4823 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-24 09:22:14.971  4837  4852 I SHOTS   : rotate before [123, 50879, Dec 24, 2026]
+12-24 09:22:18.205  4837  4852 I SHOTS   : rotate landscape [123]
+12-24 09:22:23.372  4837  4852 I SHOTS   : rotate back [123, 50879, Dec 24, 2026]
+12-24 09:22:40.183  4837  4852 I SHOTS   : back from Stats: home=false pkg=ae.sayyara.app
+12-24 09:22:44.999  4837  4852 I SHOTS   : back from Reminders: more=true
+12-24 09:22:47.250  4837  4852 I SHOTS   : back from More: home=false
+12-24 09:22:53.676  4837  4852 I SHOTS   : back from fill sheet pkg=ae.sayyara.app fields=0
+12-24 09:22:55.777  4837  4852 I SHOTS   : back from home pkg=ae.sayyara.app
+12-24 09:23:06.442  4837  4852 E SHOTS   : backdate
+12-24 09:23:06.442  4837  4852 E SHOTS   : java.lang.IllegalStateException: no calendar button
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at ae.sayyara.app.StoreScreenshots.checks$lambda$2(StoreScreenshots.kt:154)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at ae.sayyara.app.StoreScreenshots$$ExternalSyntheticLambda2.invoke(D8$$SyntheticClass:0)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at ae.sayyara.app.StoreScreenshots.attempt(StoreScreenshots.kt:43)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at ae.sayyara.app.StoreScreenshots.checks(StoreScreenshots.kt:152)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:467)
+12-24 09:23:06.442  4837  4852 E SHOTS   : 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2594)
+12-24 09:23:11.569  1063  1063 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-24 09:24:13.696  4823  4823 I AndroidRuntime: VM exiting with result code 0.
+12-24 09:24:20.925  5462  5462 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 09:24:20.931  5462  5462 I AndroidRuntime: Using default boot image
+12-24 09:24:20.931  5462  5462 I AndroidRuntime: Leaving lock profiling enabled
+12-24 09:24:21.088  5462  5462 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-24 09:25:33.396  5462  5462 I AndroidRuntime: VM exiting with result code 0.
+12-24 09:25:39.036  5860  5860 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 09:25:39.055  5860  5860 I AndroidRuntime: Using default boot image
+12-24 09:25:39.055  5860  5860 I AndroidRuntime: Leaving lock profiling enabled
+12-24 09:25:39.279  5860  5860 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-24 09:26:49.646  5860  5860 I AndroidRuntime: VM exiting with result code 0.
+12-24 09:26:55.070  6234  6234 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 09:26:55.075  6234  6234 I AndroidRuntime: Using default boot image
+12-24 09:26:55.075  6234  6234 I AndroidRuntime: Leaving lock profiling enabled
+12-24 09:26:55.343  6234  6234 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-24 09:28:10.859  6234  6234 I AndroidRuntime: VM exiting with result code 0.
+12-24 09:28:16.229  6573  6573 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 09:28:16.232  6573  6573 I AndroidRuntime: Using default boot image
+12-24 09:28:16.232  6573  6573 I AndroidRuntime: Leaving lock profiling enabled
+12-24 09:28:16.347  6573  6573 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-24 09:29:30.949  6573  6573 I AndroidRuntime: VM exiting with result code 0.
