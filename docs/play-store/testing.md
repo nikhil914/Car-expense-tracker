@@ -98,7 +98,7 @@ It keeps fuel, charging, tolls, parking, service, insurance and other car costs 
 **How did you decide that the app is ready for production?**
 
 ```text
-Automated tests cover the consumption, price, import and reminder calculations, and run on every change. Every screen was checked on an Android emulator, including small screens, large text, rotation and use without internet. In the closed test, [FILL IN: number] testers used it for [FILL IN] days. Open crash reports in Play Console: [FILL IN]. Known problems still open: [FILL IN].
+Automated tests cover the consumption, price, import and reminder calculations, and run on every change. The main screens were checked on an Android 15 emulator, including small screens, large text, rotation, the back button and use without internet. In the closed test, [FILL IN: number] testers used it for [FILL IN] days. Open crash reports in Play Console: [FILL IN]. Known problems still open: [FILL IN].
 ```
 
 ## Rollout

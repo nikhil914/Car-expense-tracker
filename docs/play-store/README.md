@@ -50,7 +50,8 @@ An organisation account, or a personal account created on or before 13 November 
 
 ## Known risks
 
-- **Not tried on a real phone.** All checks ran on an emulator with a debug build. Receipt scan, map speed and the Play update prompt need a real phone and a Play install.
+- **Not tried on a real phone.** Checks of the main screens, small screens (320 and 360 dp), text at 130% and 200%, rotation, back button, past dates and offline use ran on an emulator with a debug build. Receipt scan, map speed and the Play update prompt need a real phone and a Play install.
+- **Estimated odometer.** If a fill-up is saved without correcting the estimated odometer, Home can show a wrong km/L for that tank until the entry is edited.
 - **Tolls in trip cost.** Gate positions are approximate and gates are missed. The app says so under the estimate. Correct `Tolls.kt` before promoting this feature.
 - **Routing server.** Trip cost uses the public OSRM demo server, limited to one request per second with no heavy use and no uptime promise. Move to your own server or a paid service before the app has many users.
 - **Fuel prices.** Bundled up to December 2026. Each new month needs an app update until there is a price server.
