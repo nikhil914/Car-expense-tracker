@@ -1,0 +1,24 @@
+
+ae.sayyara.app.StoreScreenshots:.
+
+Time: 120.563
+
+OK (1 test)
+
+
+
+ae.sayyara.app.StoreScreenshots:.
+
+Time: 139.569
+
+OK (1 test)
+
+
+
+ae.sayyara.app.StoreScreenshots:.
+
+Time: 70.962
+
+OK (1 test)
+
+

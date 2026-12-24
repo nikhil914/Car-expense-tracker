@@ -1,0 +1,30 @@
+12-24 09:36:26.346   361   361 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-24 09:36:26.357   361   361 I AndroidRuntime: Using default boot image
+12-24 09:36:26.357   361   361 I AndroidRuntime: Leaving lock profiling enabled
+12-24 09:36:49.787   949   949 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-24 09:37:34.861  3540  3540 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 09:37:34.870  3540  3540 I AndroidRuntime: Using default boot image
+12-24 09:37:34.872  3540  3540 I AndroidRuntime: Leaving lock profiling enabled
+12-24 09:37:35.477  3540  3540 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-24 09:39:41.268  3540  3540 I AndroidRuntime: VM exiting with result code 0.
+12-24 09:39:44.752  4643  4643 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 09:39:44.776  4643  4643 I AndroidRuntime: Using default boot image
+12-24 09:39:44.776  4643  4643 I AndroidRuntime: Leaving lock profiling enabled
+12-24 09:39:44.990  4643  4643 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-24 09:39:58.109  4655  4673 I SHOTS   : rotate before [123, 51440, Dec 24, 2026]
+12-24 09:40:01.347  4655  4673 I SHOTS   : rotate landscape [123]
+12-24 09:40:06.413  4655  4673 I SHOTS   : rotate back [123, 51440, Dec 24, 2026]
+12-24 09:40:25.451  4655  4673 I SHOTS   : back from Stats: home=true pkg=ae.sayyara.app
+12-24 09:40:30.277  4655  4673 I SHOTS   : back from Reminders: more=true
+12-24 09:40:32.537  4655  4673 I SHOTS   : back from More: home=true
+12-24 09:40:38.715  4655  4673 I SHOTS   : back from fill sheet pkg=ae.sayyara.app fields=0
+12-24 09:40:41.504  4655  4673 I SHOTS   : back from home pkg=com.google.android.apps.nexuslauncher
+12-24 09:40:47.188  4655  4673 I SHOTS   : instances 1
+12-24 09:41:07.665  4655  4673 I SHOTS   : backdated [A 12345, , Nov 10, 2026, , , ]
+12-24 09:41:10.533  1072  1072 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-24 09:42:06.787  4643  4643 I AndroidRuntime: VM exiting with result code 0.
+12-24 09:42:13.272  5368  5368 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 09:42:13.278  5368  5368 I AndroidRuntime: Using default boot image
+12-24 09:42:13.278  5368  5368 I AndroidRuntime: Leaving lock profiling enabled
+12-24 09:42:13.382  5368  5368 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-24 09:43:26.642  5368  5368 I AndroidRuntime: VM exiting with result code 0.
