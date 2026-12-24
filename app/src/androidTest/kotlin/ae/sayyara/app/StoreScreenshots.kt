@@ -148,7 +148,7 @@ class StoreScreenshots {
             tap("More"); tap("Reminders"); device.pressBack(); Thread.sleep(1200); note("back from Reminders: more=" + device.hasObject(By.text("Backup and restore")))
             device.pressBack(); Thread.sleep(1200); note("back from More: home=" + (device.hasObject(By.text("Add fill-up")) || device.hasObject(By.desc("Add fill-up")) || device.hasObject(By.text("ADD A COST"))))
             open("sayyara://add-fill"); hideKeyboard(); device.pressBack(); Thread.sleep(1500); note("back from fill sheet pkg=" + device.currentPackageName + " fields=" + fields().size)
-            device.pressBack(); Thread.sleep(1500); note("back from home pkg=" + device.currentPackageName); open("sayyara://add-fill"); open("sayyara://expenses/add?category=PARKING"); note("instances " + sh("dumpsys activity activities").lines().count { it.contains("Hist ") && it.contains("ae.sayyara.app/.MainActivity") })
+            device.pressBack(); Thread.sleep(1500); note("back from home pkg=" + device.currentPackageName); open("sayyara://add-fill"); open("sayyara://expenses/add?category=PARKING"); note("two links " + fields()); back(); note("after back " + fields()); note("instances " + sh("dumpsys activity activities").lines().count { it.contains("Hist ") && it.contains("ae.sayyara.app/.MainActivity") })
         }
         attempt("backdate") {
             open("sayyara://dashboard"); open("sayyara://add-fill"); type(0, "100"); hideKeyboard(); swipeUp(); shot("c-date-row")
