@@ -118,7 +118,7 @@ class StoreScreenshots {
         attempt("stats") { tap("Stats"); shot("s-stats"); swipeUp(); shot("s-stats-b") }
         attempt("reminders") { sh("pm grant ae.sayyara.app android.permission.POST_NOTIFICATIONS"); tap("More"); shot("s-more"); tap("Reminders"); shot("s-reminders"); back() }
         attempt("about") { swipeUp(); tap("About"); shot("s-about"); back() }
-        attempt("fill") { open("sayyara://add-fill"); type(0, "150"); shot("s-fill"); back() }
+        attempt("fill") { open("sayyara://add-fill"); type(0, "180"); type(1, "51420"); shot("s-fill"); back() }
         attempt("expense") { open("sayyara://expenses/add?category=PARKING"); type(0, "15"); shot("s-expense"); back() }
         attempt("arabic") {
             sh("cmd locale set-app-locales ae.sayyara.app --user 0 --locales ar"); Thread.sleep(3000)
@@ -126,7 +126,8 @@ class StoreScreenshots {
         }
         sh("cmd locale set-app-locales ae.sayyara.app --user 0 --locales en"); Thread.sleep(3000)
         attempt("saved") {
-            open("sayyara://dashboard"); open("sayyara://add-fill"); type(0, "137"); tapStart("Save fill-up"); Thread.sleep(700)
+            device.executeShellCommand("cmd uimode night no")
+            open("sayyara://dashboard"); open("sayyara://add-fill"); type(0, "180"); type(1, "51440"); tapStart("Save fill-up"); Thread.sleep(700)
             sh("screencap -p /data/local/tmp/shots/s-saved.png"); Thread.sleep(6000)
         }
     }
@@ -142,15 +143,15 @@ class StoreScreenshots {
         }
         device.setOrientationNatural()
         attempt("back") {
-            open("sayyara://dashboard"); tap("Stats"); device.pressBack(); Thread.sleep(1500)
-            note("back from Stats: home=" + device.hasObject(By.text("Add fill-up")) + " pkg=" + device.currentPackageName)
+            sh("am start -W --activity-clear-task -n ae.sayyara.app/.MainActivity"); Thread.sleep(3000); tap("Stats"); device.pressBack(); Thread.sleep(1500)
+            note("back from Stats: home=" + (device.hasObject(By.text("Add fill-up")) || device.hasObject(By.desc("Add fill-up")) || device.hasObject(By.text("ADD A COST"))) + " pkg=" + device.currentPackageName)
             tap("More"); tap("Reminders"); device.pressBack(); Thread.sleep(1200); note("back from Reminders: more=" + device.hasObject(By.text("Backup and restore")))
-            device.pressBack(); Thread.sleep(1200); note("back from More: home=" + device.hasObject(By.text("Add fill-up")))
+            device.pressBack(); Thread.sleep(1200); note("back from More: home=" + (device.hasObject(By.text("Add fill-up")) || device.hasObject(By.desc("Add fill-up")) || device.hasObject(By.text("ADD A COST"))))
             open("sayyara://add-fill"); hideKeyboard(); device.pressBack(); Thread.sleep(1500); note("back from fill sheet pkg=" + device.currentPackageName + " fields=" + fields().size)
-            device.pressBack(); Thread.sleep(1500); note("back from home pkg=" + device.currentPackageName)
+            device.pressBack(); Thread.sleep(1500); note("back from home pkg=" + device.currentPackageName); open("sayyara://add-fill"); open("sayyara://expenses/add?category=PARKING"); note("instances " + sh("dumpsys activity activities").lines().count { it.contains("Hist ") && it.contains("ae.sayyara.app/.MainActivity") })
         }
         attempt("backdate") {
-            open("sayyara://dashboard"); open("sayyara://add-fill"); type(0, "100"); scrollTo("Date"); shot("c-date-row")
+            open("sayyara://dashboard"); open("sayyara://add-fill"); type(0, "100"); hideKeyboard(); swipeUp(); shot("c-date-row")
             (device.findObject(By.descContains("Pick date")) ?: device.findObject(By.descContains("ate")) ?: error("no calendar button")).click(); Thread.sleep(1500); shot("c-picker")
             (device.findObject(By.descContains("previous month")) ?: device.findObject(By.descContains("Previous month")))?.click(); Thread.sleep(1200)
             (device.findObject(By.textContains("November 10")) ?: device.findObject(By.descContains("November 10")) ?: device.findObject(By.text("10")))?.click()

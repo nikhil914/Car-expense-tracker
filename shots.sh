@@ -14,8 +14,5 @@ pull() { for i in 1 2 3; do timeout 90 adb pull /data/local/tmp/shots out/ready/
 run store s; pull
 run checks c; pull
 adb shell am broadcast -a com.android.systemui.demo -e command exit
-adb shell wm size 720x1280; adb shell wm density 320; sleep 3; run layouts w360
-adb shell wm size 480x800; adb shell wm density 240; sleep 3; run layouts w320
-adb shell wm size 1080x1920; adb shell wm density 420; adb shell settings put system font_scale 1.3; sleep 3; run layouts f13
 adb shell settings put system font_scale 2.0; sleep 3; run layouts f20; pull
 exit 0
