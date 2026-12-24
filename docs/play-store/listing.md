@@ -23,7 +23,7 @@ FUEL
 • Log a fill-up by AED or by litres. The UAE price for that month is filled in for you.
 • Forgot one? Pick the date you filled up and the right month's price is used.
 • After you save, see how this tank compares with your usual km/L.
-• Partial and missed fill-ups are handled, so your average stays right.
+• Partial and missed fill-ups are handled in your average.
 • Log charging sessions in kWh for electric cars and plug-in hybrids.
 • Scan a fuel receipt from a photo to fill in the amount. The text is read on your phone.
 

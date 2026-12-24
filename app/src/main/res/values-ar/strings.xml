@@ -208,7 +208,7 @@
     <string name="route_err_coords">أدخل إحداثيات صحيحة</string>
     <string name="route_err_distance">أدخل مسافة صحيحة</string>
     <string name="route_err_failed">تعذّر تقدير الرحلة</string>
-    <string name="route_err_no_route">لم يتم العثور على مسار</string>
+    <string name="route_err_no_route">لم يتم العثور على مسار. تحقق من اتصال الإنترنت أو أدخل المسافة بنفسك.</string>
     <string name="route_estimate">تقدير التكلفة</string>
     <string name="route_from_lat">من خط العرض</string>
     <string name="route_from_lon">من خط الطول</string>

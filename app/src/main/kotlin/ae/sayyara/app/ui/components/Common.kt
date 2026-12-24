@@ -120,7 +120,7 @@ fun Overline(text: String, modifier: Modifier = Modifier, color: Color = Materia
 
 /** Full pill badge, e.g. fuel grade or "Provisional". */
 @Composable
-fun PillBadge(text: String, color: Color, modifier: Modifier = Modifier, filled: Boolean = false) {
+fun PillBadge(text: String, color: Color, modifier: Modifier = Modifier, filled: Boolean = false, maxLines: Int = 1) {
     Surface(
         modifier = modifier,
         shape = CircleShape,
@@ -130,7 +130,7 @@ fun PillBadge(text: String, color: Color, modifier: Modifier = Modifier, filled:
         Text(
             text,
             style = MaterialTheme.typography.labelMedium,
-            maxLines = 1,
+            maxLines = maxLines,
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
         )
     }

@@ -208,7 +208,7 @@
     <string name="route_err_coords">Enter valid coordinates</string>
     <string name="route_err_distance">Enter a valid distance</string>
     <string name="route_err_failed">Could not estimate the trip</string>
-    <string name="route_err_no_route">No route found</string>
+    <string name="route_err_no_route">No route found. Check your internet connection, or type the distance instead.</string>
     <string name="route_estimate">Estimate cost</string>
     <string name="route_from_lat">From latitude</string>
     <string name="route_from_lon">From longitude</string>

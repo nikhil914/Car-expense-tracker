@@ -474,12 +474,13 @@ private fun OfficialPricePill(state: FillUiState, unitShort: String, fmt: ae.say
                 stringResource(R.string.fill_official_pill, fmt.monthShort(month), fmt.aed(price), unitShort),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onPrimaryContainer,
-                maxLines = 1,
+                maxLines = 2,
             )
         }
         state.usesProvisionalPrice && price != null && state.provisionalMonth != null -> PillBadge(
             stringResource(R.string.fill_provisional_pill, fmt.monthShort(state.provisionalMonth), fmt.aed(price), unitShort),
             MaterialTheme.colorScheme.secondary,
+            maxLines = 2,
         )
         state.officialPrice != null -> AssistChip(
             onClick = onUseOfficial,
