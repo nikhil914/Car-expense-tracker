@@ -1,6 +1,6 @@
 # First Google Play release
 
-- Package name: `ae.sayyara.app`. **It can never change after the first upload.** A different name would be a new app with a new listing, new installs and no reviews. Be sure before step 6.
+- Package name: `ae.sayyara.app`. **It can never change after the first upload.** A different name would be a new app with a new listing, new installs and no reviews. Be sure before the first upload.
 - Version: 0.2.4, version code 11. Every upload needs a higher code.
 - Texts: [listing.md](listing.md). Declarations: [app-content.md](app-content.md). Tester texts and production answers: [testing.md](testing.md). Images: [graphics/](graphics/).
 - Privacy policy: https://nikhil914.github.io/sayyara/privacy/
@@ -31,22 +31,7 @@ To upload by hand, take `sayyara-phone-v0.2.4.aab` from the GitHub release. Neve
 
 ## Play Console steps
 
-1. **Create app.** Skip if it exists. Name `Sayyara: UAE Car & Fuel Costs`, English (United States), App, Free. Accept the declarations.
-2. **App content.** Answer every section from [app-content.md](app-content.md). Privacy policy: `https://nikhil914.github.io/sayyara/privacy/`
-3. **Store settings.** Category `Auto & Vehicles`, tags and contact email from [listing.md](listing.md).
-4. **Main store listing.** Paste the name, short and full description. Upload `graphics/icon-512.png`, `graphics/feature-graphic-1024x500.png` and screenshots 01 to 08 in order.
-5. **App signing.** Keep the default, where Google creates the app signing key and yours is the upload key. This choice is fixed after open testing or production.
-6. **Internal testing.** Create a release with the 0.2.4 bundle and paste the release notes from [listing.md](listing.md). Add your own email as tester and install from the link on a real phone. Check that the app opens, the map loads, a receipt scan works and a reminder notifies you.
-7. **Closed testing** (needed for a personal account created after 13 November 2023):
-   - Choose the United Arab Emirates and any other country your testers' accounts belong to.
-   - Add an email list with 15 to 20 people.
-   - Promote the tested release and send it for review. When it is approved, send the invite from [testing.md](testing.md) with the opt-in link.
-   - Wait until at least 12 testers have been opted in for 14 days in a row. Internal testing does not count.
-   - Write down feedback and what you changed. You need both in step 8.
-8. **Apply for production.** On the Dashboard, use the answers in [testing.md](testing.md) and fill in every [FILL IN]. Review usually takes 7 days or less.
-9. **Production.** Create the release with the tested bundle, choose the United Arab Emirates and send it for review. Play has no staged rollout for a first release. Use 10 to 20% for each update after that.
-
-An organisation account, or a personal account created on or before 13 November 2023, can skip steps 7 and 8.
+Follow [checklist.md](checklist.md). It has the exact text to paste at each step.
 
 ## Known risks
 
