@@ -452,7 +452,8 @@ class FillViewModel(
                 )
             }
             container.events.upsert(event)
-            val feedback = if (s.isEdit) {
+            // An untouched estimate is a guess, so an economy result based on it would mislead.
+            val feedback = if (s.isEdit || s.odometerEstimated) {
                 FillFeedback.Saved
             } else {
                 runCatching { FillFeedback.of(event.id, d.eventsFor(store) + event, store) }.getOrDefault(FillFeedback.Saved)

@@ -159,13 +159,13 @@ jobs:
           cp automotive/build/outputs/bundle/release/*.aab "dist/sayyara-automotive-$TAG.aab"
           ls -l dist
 
-      # Play asks for a justification of precise location, which the phone app does not need.
+      # The phone app does not use location, and Android Auto is left out of the Play release for now.
       - name: Check phone app permissions
         run: |
           aapt2=$(ls -d "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
           "$aapt2" dump permissions "dist/sayyara-phone-$TAG.apk" | tee "$RUNNER_TEMP/permissions.txt"
-          if grep -q ACCESS_FINE_LOCATION "$RUNNER_TEMP/permissions.txt"; then
-            echo "::error::The phone app requests precise location"; exit 1
+          if grep -qE 'ACCESS_(FINE|COARSE)_LOCATION|permission\.CAR_' "$RUNNER_TEMP/permissions.txt"; then
+            echo "::error::The phone app requests a location or car permission"; exit 1
           fi
 
       # Bundles go to Play and must carry the upload key. Published APKs must carry the key of the
@@ -209,7 +209,7 @@ jobs:
         run: |
           gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "Sayyara $TAG" --prerelease \
-            --notes "Signed app bundles for Play Console: sayyara-phone for phones (Android 8.0+, includes Android Auto), sayyara-automotive for Android Automotive OS. Built from $GITHUB_SHA."
+            --notes "Signed app bundles for Play Console: sayyara-phone for phones (Android 8.0+), sayyara-automotive for Android Automotive OS. Built from $GITHUB_SHA."
 
       # The signature check above has already rejected any bundle without the Play upload key.
       - name: Play upload not set up

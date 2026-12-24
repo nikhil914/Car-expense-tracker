@@ -1,6 +1,8 @@
 package ae.sayyara.app.ui.navigation
 
 import ae.sayyara.app.R
+import ae.sayyara.app.ui.LocalAppDeps
+import ae.sayyara.app.ui.common.UpdatePrompt
 import ae.sayyara.app.ui.screens.home.HomeScreen
 import ae.sayyara.app.ui.screens.backup.BackupScreen
 import ae.sayyara.app.ui.screens.fill.AddFillUpSheet
@@ -169,4 +171,7 @@ fun AppNavHost(onboardingDone: Boolean, pendingLink: DeepLinkAction?, onLinkHand
 
     fill?.let { req -> AddFillUpSheet(req, onDismiss = { fill = null }, onSaved = showSaved) }
     expense?.let { req -> AddExpenseSheet(req, onDismiss = { expense = null }, onSaved = showSaved) }
+
+    val homeIdle = dest?.hasRoute(DashboardRoute::class) == true && fill == null && expense == null && pendingLink == null
+    if (homeIdle) UpdatePrompt(LocalAppDeps.current.updater)
 }
