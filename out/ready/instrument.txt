@@ -22,3 +22,19 @@ Time: 70.962
 OK (1 test)
 
 
+
+ae.sayyara.app.StoreScreenshots:.
+
+Time: 116.608
+
+OK (1 test)
+
+
+
+ae.sayyara.app.StoreScreenshots:.
+
+Time: 145.305
+
+OK (1 test)
+
+
