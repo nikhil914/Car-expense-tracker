@@ -331,7 +331,7 @@ private object NoSettingsActions : SettingsActions {
 @Composable
 private fun MorePreview(dark: Boolean) {
     SayyaraTheme(themeMode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT) {
-        MoreScreen({}, {}, {}, {}, {}, {}, {})
+        MoreScreen({}, {}, {}, {}, {}, {}, {}, {})
     }
 }
 
