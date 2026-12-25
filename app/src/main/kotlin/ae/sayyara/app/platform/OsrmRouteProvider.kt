@@ -79,7 +79,7 @@ class OsrmRouteProvider(
 
     companion object {
         const val DEMO_BASE_URL = "https://router.project-osrm.org"
-        private const val USER_AGENT = "Sayyara/0.1 (Android; UAE fuel tracker)"
+        private const val USER_AGENT = "DirhamDrive/0.2 (Android; UAE fuel tracker)"
         private val json = Json { ignoreUnknownKeys = true }
     }
 }
