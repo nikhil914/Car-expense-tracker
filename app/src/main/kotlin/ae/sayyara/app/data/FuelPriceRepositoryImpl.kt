@@ -9,7 +9,6 @@ import ae.sayyara.core.model.FuelPrice
 import ae.sayyara.core.model.YearMonth
 import ae.sayyara.core.uae.PriceTableParser
 import ae.sayyara.core.uae.UaeFuelPrices
-import ae.sayyara.core.uae.isManual
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
@@ -135,7 +134,7 @@ class RoomFuelPriceRepository(
 
         val feed = read { UaeFuelPrices.fromJson(fetch(feedUrl)) }
         val inFeed = feed.map { it.month }.toSet()
-        val missing = wantedMonths().filter { m -> m !in inFeed && dao.get(m.toString(), FuelGrade.SUPER_98.name)?.toModel()?.takeIf { !it.isManual } == null }
+        val missing = wantedMonths().filter { m -> m !in inFeed && TABLE_GRADES.any { dao.get(m.toString(), it.name) == null } }
         val table = if (missing.isEmpty()) emptyList()
         else read { PriceTableParser.parse(fetch(tableUrl), tableUrl).filter { it.month in missing } }
         val remote = feed + table
@@ -151,6 +150,7 @@ class RoomFuelPriceRepository(
         )
     }
 
+    /** This month, plus next month while its announcement is due. */
     private fun wantedMonths(): List<YearMonth> {
         val today = WorkScheduler.todayInUae()
         val current = YearMonth.of(today)
@@ -177,6 +177,8 @@ class RoomFuelPriceRepository(
         }
     }
 }
+
+private val TABLE_GRADES = listOf(FuelGrade.SUPER_98, FuelGrade.SPECIAL_95, FuelGrade.E_PLUS_91, FuelGrade.DIESEL)
 
 /** Reads at most [limit] bytes; throws if the stream is larger (InputStream.readNBytes is API 33+). */
 internal fun java.io.InputStream.readNBytesCompat(limit: Int): ByteArray {
