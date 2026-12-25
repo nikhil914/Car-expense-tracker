@@ -75,7 +75,7 @@ sealed class BackupException(message: String, cause: Throwable? = null) : Except
  * Encrypted snapshot backups to a user-chosen Storage Access Framework folder. Google Drive, local
  * storage and other document providers are all reachable through SAF.
  *
- * File format (`sayyara-backup-YYYYMMDD-HHmmss.sayyara`):
+ * File format (`dirhamdrive-backup-YYYYMMDD-HHmmss.sayyara`):
  *   MAGIC "SAYYBAK1" | int formatVersion | int pbkdf2Iterations | 16-byte salt | 12-byte IV |
  *   AES-256-GCM( gzip( JSON BackupSnapshot ) ), header bytes authenticated as AAD.
  * The key comes from the user's passphrase (PBKDF2-HMAC-SHA256), so the file restores on a new phone.
@@ -195,7 +195,7 @@ class BackupManager(
 
     private fun snapshotFiles(folder: DocumentFile): List<DocumentFile> =
         folder.listFiles()
-            .filter { it.isFile && it.name?.startsWith(FILE_PREFIX) == true && it.name?.endsWith(FILE_SUFFIX) == true }
+            .filter { it.isFile && PREFIXES.any { p -> it.name?.startsWith(p) == true } && it.name?.endsWith(FILE_SUFFIX) == true }
             .sortedByDescending { it.name } // timestamped names sort chronologically
 
     private fun prune(folder: DocumentFile, keep: Int) {
@@ -271,7 +271,8 @@ class BackupManager(
     companion object {
         const val DEFAULT_KEEP = 7
         private const val FORMAT_VERSION = 1
-        private const val FILE_PREFIX = "sayyara-backup-"
+        private const val FILE_PREFIX = "dirhamdrive-backup-"
+        private val PREFIXES = listOf(FILE_PREFIX, "sayyara-backup-") // the second one is from versions before 0.2.5
         private const val FILE_SUFFIX = ".sayyara"
         private const val MIME = "application/octet-stream"
         private val MAGIC = "SAYYBAK1".toByteArray(Charsets.US_ASCII)

@@ -38,6 +38,15 @@ jobs:
       - name: Assemble and test phone app
         run: ./gradlew :app:assembleDebug :app:testDebugUnitTest --console=plain --continue
 
+      - name: Check Room schemas are committed
+        run: |
+          if [ -n "$(git status --porcelain app/schemas)" ]; then
+            git add -N app/schemas
+            git --no-pager diff app/schemas
+            echo "::error title=Room schema::The database schema changed. Commit app/schemas (see the diff above)."
+            exit 1
+          fi
+
       - name: Assemble automotive app
         if: always()
         run: ./gradlew :automotive:assembleDebug --console=plain --continue

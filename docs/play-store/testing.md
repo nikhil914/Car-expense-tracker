@@ -10,7 +10,7 @@ Rules checked on 24 December 2026: [testing requirements](https://support.google
 ## Tester invite
 
 ```text
-Hi! I made an Android app called Sayyara. It tracks fuel and car costs for drivers in the UAE. Can you help me test it before it goes on Google Play?
+Hi! I made an Android app called DirhamDrive. It tracks fuel and car costs for drivers in the UAE. Can you help me test it before it goes on Google Play?
 
 1. Send me the Gmail address you use on your phone.
 2. When I confirm, open this link on your phone and tap "Become a tester": [OPT-IN LINK]
@@ -98,7 +98,7 @@ It keeps fuel, charging, tolls, parking, service, insurance and other car costs 
 **How did you decide that the app is ready for production?**
 
 ```text
-Automated tests cover the consumption, price, import and reminder calculations, and run on every change. Every screen was checked on an Android emulator, including small screens, large text, rotation and use without internet. In the closed test, [FILL IN: number] testers used it for [FILL IN] days. Open crash reports in Play Console: [FILL IN]. Known problems still open: [FILL IN].
+Automated tests cover the consumption, price, import and reminder calculations, and run on every change. The main screens were checked on an Android 15 emulator, including small screens, large text, rotation, the back button and use without internet. In the closed test, [FILL IN: number] testers used it for [FILL IN] days. Open crash reports in Play Console: [FILL IN]. Known problems still open: [FILL IN].
 ```
 
 ## Rollout
