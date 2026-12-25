@@ -6,7 +6,7 @@ Play Console > Monitor and improve > Policy and programs > App content. Based on
 
 | Section | Answer | Proof |
 |---|---|---|
-| Privacy policy | https://nikhil914.github.io/dirhamdrive/privacy/ | Also linked in the app, More > About (`MoreScreens.kt`) |
+| Privacy policy | https://nikhil914.github.io/sayyarafuel/privacy/ | Also linked in the app, More > About (`MoreScreens.kt`) |
 | Ads | No, my app does not contain ads | No ad SDK in `app/build.gradle.kts` |
 | App access / Sign-in details | All functionality is available without special access | No sign-in code, no billing library |
 | Content rating | See below. Expected result: lowest rating | No user content, chat, violence, gambling or purchases |

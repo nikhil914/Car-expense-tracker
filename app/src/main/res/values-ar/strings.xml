@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- UI strings. Platform and car strings live in strings_platform.xml / strings_car.xml. -->
 <resources>
-    <string name="app_name">درهم درايف</string>
+    <string name="app_name">سيّارة فيول</string>
     <string name="about_title">حول التطبيق</string>
-    <string name="about_body">يتتبع درهم درايف الوقود والشحن وكل تكاليف السيارة في الإمارات، بأسعار الوقود الشهرية الرسمية.</string>
-    <string name="about_price_disclaimer">أسعار الوقود منقولة من الإعلان الشهري للجنة أسعار الوقود في الإمارات. يرجى التحقق قبل الاعتماد عليها. درهم درايف تطبيق مستقل ولا يمثّل أي جهة حكومية.</string>
+    <string name="about_body">يتتبع سيّارة فيول الوقود والشحن وكل تكاليف السيارة في الإمارات، بأسعار الوقود الشهرية الرسمية.</string>
+    <string name="about_price_disclaimer">أسعار الوقود منقولة من الإعلان الشهري للجنة أسعار الوقود في الإمارات. يرجى التحقق قبل الاعتماد عليها. سيّارة فيول تطبيق مستقل ولا يمثّل أي جهة حكومية.</string>
     <string name="about_price_source_link">إعلانات الأسعار: wam.ae</string>
     <string name="action_add_vehicle">إضافة مركبة</string>
     <string name="action_back">رجوع</string>
@@ -150,7 +150,7 @@
     <string name="onboarding_body">تتبّع الوقود وسالك والمواقف وكل تكاليف السيارة، بأسعار الوقود الإماراتية الدقيقة كل شهر.</string>
     <string name="onboarding_consent">أوافق على تخزين بيانات مركبتي على هذا الجهاز</string>
     <string name="onboarding_import">الاستيراد من Fuelio بدلًا من ذلك</string>
-    <string name="onboarding_title">مرحبًا بك في درهم درايف</string>
+    <string name="onboarding_title">مرحبًا بك في سيّارة فيول</string>
     <string name="onboarding_vehicle">سيارتك</string>
     <string name="parking_helper_title">دفع المواقف عبر الرسائل</string>
     <string name="parking_hours">الساعات</string>
@@ -355,7 +355,7 @@
     <string name="backup_msg_done">تم حفظ النسخة والتحقق منها</string>
     <string name="backup_msg_restored">تمت استعادة البيانات</string>
     <string name="backup_msg_wrong_passphrase">عبارة مرور خاطئة أو ملف تالف</string>
-    <string name="backup_msg_not_backup">هذا ليس ملف نسخ احتياطي من درهم درايف</string>
+    <string name="backup_msg_not_backup">هذا ليس ملف نسخ احتياطي من سيّارة فيول</string>
     <string name="backup_msg_newer">هذه النسخة تحتاج إصدارًا أحدث من التطبيق</string>
     <string name="backup_msg_folder">تعذّر الوصول إلى المجلد، اختره مرة أخرى</string>
     <string name="backup_msg_failed">حدث خطأ، حاول مرة أخرى</string>
@@ -379,7 +379,7 @@
     <string name="settings_budget_help">كل تكاليف التشغيل للسيارة المختارة. اتركه فارغًا لإيقافه.</string>
     <string name="settings_budget_invalid">أدخل مبلغًا صحيحًا أكبر من صفر</string>
     <string name="report_title">تقرير تكاليف تشغيل السيارة</string>
-    <string name="report_generated">أُنشئ في %1$s بواسطة درهم درايف</string>
+    <string name="report_generated">أُنشئ في %1$s بواسطة سيّارة فيول</string>
     <string name="report_col_share">النسبة</string>
     <string name="report_col_amount">المبلغ</string>
     <string name="report_by_month">حسب الشهر</string>

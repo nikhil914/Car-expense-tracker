@@ -2,7 +2,7 @@
 <resources>
     <!-- Quick Settings tile -->
     <string name="tile_label">تسجيل تعبئة</string>
-    <string name="tile_subtitle">درهم درايف</string>
+    <string name="tile_subtitle">سيّارة فيول</string>
 
     <!-- App shortcuts -->
     <string name="shortcut_add_fill_short">إضافة تعبئة</string>
@@ -15,7 +15,7 @@
 
     <!-- Home-screen widget -->
     <string name="widget_description">آخر معدل استهلاك، ومصروف هذا الشهر، وسعر الوقود في الإمارات</string>
-    <string name="widget_title">درهم درايف</string>
+    <string name="widget_title">سيّارة فيول</string>
     <string name="widget_add_fill">إضافة تعبئة</string>
     <string name="widget_consumption_label_kmpl">كم/لتر آخر تعبئة</string>
     <string name="widget_consumption_label_kmkwh">كم/كيلوواط ساعة آخر شحن</string>
@@ -69,16 +69,16 @@
     <string name="import_error_unreadable">تعذّرت قراءة هذا الملف: %1$s</string>
     <string name="import_error_empty">لا يحتوي الملف على تعبئات أو مصروفات أو تذكيرات لاستيرادها</string>
     <string name="import_warning_merged_vehicle">ستُضاف البيانات إلى مركبتك الحالية \"%1$s\"</string>
-    <string name="import_warning_duplicates">سيتم تخطي إدخالات موجودة مسبقًا في درهم درايف: %1$d تعبئة، %2$d مصروف، %3$d تذكير</string>
+    <string name="import_warning_duplicates">سيتم تخطي إدخالات موجودة مسبقًا في سيّارة فيول: %1$d تعبئة، %2$d مصروف، %3$d تذكير</string>
 
     <!-- Parking SMS -->
     <string name="parking_sms_no_app">لا يوجد تطبيق رسائل لإرسال رسالة المواقف</string>
 
     <!-- App updates -->
     <string name="update_available_title">يتوفر تحديث</string>
-    <string name="update_available_body">يتوفر إصدار جديد من درهم درايف. يتم تنزيله في الخلفية أثناء استخدامك للتطبيق.</string>
+    <string name="update_available_body">يتوفر إصدار جديد من سيّارة فيول. يتم تنزيله في الخلفية أثناء استخدامك للتطبيق.</string>
     <string name="update_ready_title">تم تنزيل التحديث</string>
-    <string name="update_ready_body">أعد تشغيل درهم درايف لإكمال تثبيت التحديث.</string>
+    <string name="update_ready_body">أعد تشغيل سيّارة فيول لإكمال تثبيت التحديث.</string>
     <string name="update_failed_title">لم يكتمل التحديث</string>
     <string name="update_failed_body">تحقّق من اتصالك بالإنترنت ثم حاول مرة أخرى.</string>
     <string name="update_retry">حاول مرة أخرى</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="aaos_app_name">DirhamDrive</string>
+    <string name="aaos_app_name">SayyaraFuel</string>
     <string name="aaos_action_allow">Allow</string>
     <string name="aaos_action_confirm">Save</string>
     <string name="aaos_action_detected">Detected</string>
@@ -28,10 +28,10 @@
     <string name="aaos_notif_charge_kwh">Charging detected: ~%1$s kWh. Tap to review.</string>
     <string name="aaos_notif_charge_soc">Charging detected: %1$s%% → %2$s%%. Tap to review.</string>
     <string name="aaos_notif_fuel">Refuel detected: ~%1$s L. Tap to review.</string>
-    <string name="aaos_notif_title">DirhamDrive</string>
+    <string name="aaos_notif_title">SayyaraFuel</string>
     <string name="aaos_pending_empty">No detected refuels</string>
     <string name="aaos_pending_title">Detected refuels</string>
-    <string name="aaos_permission_message">Allow access to fuel level so DirhamDrive can log fill-ups automatically.</string>
+    <string name="aaos_permission_message">Allow access to fuel level so SayyaraFuel can log fill-ups automatically.</string>
     <string name="aaos_permission_title">Auto-detect refuels</string>
     <string name="aaos_price_per_litre">AED %1$s / L</string>
     <string name="aaos_price_provisional">Provisional</string>

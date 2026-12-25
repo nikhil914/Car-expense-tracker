@@ -5,7 +5,7 @@ Copy each block into Play Console > Grow users > Store presence > Main store lis
 ## App name (max 30)
 
 ```text
-DirhamDrive: UAE Car Costs
+SayyaraFuel: Car Fuel Tracker
 ```
 
 ## Short description (max 80)
@@ -17,7 +17,7 @@ Log fuel, Salik, parking and service costs. See your real km/L and cost per km.
 ## Full description (max 4000)
 
 ```text
-DirhamDrive keeps every cost of your car in one place, made for drivers in the UAE.
+SayyaraFuel keeps every cost of your car in one place, made for drivers in the UAE.
 
 FUEL
 • Log a fill-up by AED or by litres. The UAE price for that month is filled in for you.
@@ -52,7 +52,7 @@ ALSO
 • Home screen widget and a Quick Settings tile for quick logging.
 
 ABOUT FUEL PRICES
-DirhamDrive is an independent app. It is not affiliated with, and does not represent, any government entity. Monthly petrol and diesel prices are copied into the app from the UAE Fuel Price Committee announcements. New months arrive with app updates. Until then the app marks the price as provisional. Always check the price at the pump.
+SayyaraFuel is an independent app. It is not affiliated with, and does not represent, any government entity. Monthly petrol and diesel prices are copied into the app from the UAE Fuel Price Committee announcements. New months arrive with app updates. Until then the app marks the price as provisional. Always check the price at the pump.
 Source: Emirates News Agency (WAM), https://www.wam.ae/en
 
 The trip map needs an internet connection. Map data © OpenStreetMap contributors.
@@ -62,7 +62,7 @@ The trip map needs an internet connection. Map data © OpenStreetMap contributor
 
 ```text
 <en-US>
-First release of DirhamDrive.
+First release of SayyaraFuel.
 • Log fill-ups with the UAE fuel price for that month already filled in
 • See your real km/L and cost per km
 • Track Salik, parking, service, insurance and other costs
@@ -92,7 +92,7 @@ Tag names are a suggestion. Play Console shows a fixed list, so pick the closest
 
 ## Privacy policy URL
 
-https://nikhil914.github.io/dirhamdrive/privacy/
+https://nikhil914.github.io/sayyarafuel/privacy/
 
 ## Graphics
 

@@ -75,7 +75,7 @@ sealed class BackupException(message: String, cause: Throwable? = null) : Except
  * Encrypted snapshot backups to a user-chosen Storage Access Framework folder. Google Drive, local
  * storage and other document providers are all reachable through SAF.
  *
- * File format (`dirhamdrive-backup-YYYYMMDD-HHmmss.sayyara`):
+ * File format (`sayyarafuel-backup-YYYYMMDD-HHmmss.sayyara`):
  *   MAGIC "SAYYBAK1" | int formatVersion | int pbkdf2Iterations | 16-byte salt | 12-byte IV |
  *   AES-256-GCM( gzip( JSON BackupSnapshot ) ), header bytes authenticated as AAD.
  * The key comes from the user's passphrase (PBKDF2-HMAC-SHA256), so the file restores on a new phone.
@@ -271,7 +271,7 @@ class BackupManager(
     companion object {
         const val DEFAULT_KEEP = 7
         private const val FORMAT_VERSION = 1
-        private const val FILE_PREFIX = "dirhamdrive-backup-"
+        private const val FILE_PREFIX = "sayyarafuel-backup-"
         private val PREFIXES = listOf(FILE_PREFIX, "sayyara-backup-") // the second one is from versions before 0.2.5
         private const val FILE_SUFFIX = ".sayyara"
         private const val MIME = "application/octet-stream"

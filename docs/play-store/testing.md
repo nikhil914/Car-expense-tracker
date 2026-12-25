@@ -10,7 +10,7 @@ Rules checked on 24 December 2026: [testing requirements](https://support.google
 ## Tester invite
 
 ```text
-Hi! I made an Android app called DirhamDrive. It tracks fuel and car costs for drivers in the UAE. Can you help me test it before it goes on Google Play?
+Hi! I made an Android app called SayyaraFuel. It tracks fuel and car costs for drivers in the UAE. Can you help me test it before it goes on Google Play?
 
 1. Send me the Gmail address you use on your phone.
 2. When I confirm, open this link on your phone and tap "Become a tester": [OPT-IN LINK]

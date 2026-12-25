@@ -15,7 +15,7 @@ Do the steps in order. Paste the grey blocks as they are. Images are in `graphic
 4. **Create app** (skip if it exists). Language: English (United States). Type: App. Price: Free. Accept the declarations. App name:
 
 ```text
-DirhamDrive: UAE Car Costs
+SayyaraFuel: Car Fuel Tracker
 ```
 
 5. **Store settings.** Category: Auto & Vehicles. Tags: Vehicle maintenance, Fuel tracking, Expense tracker, Car, or the closest ones in the list. Contact email: [FILL IN], it is shown publicly. Leave website and phone empty.
@@ -29,7 +29,7 @@ Log fuel, Salik, parking and service costs. See your real km/L and cost per km.
 7. **Main store listing, full description:**
 
 ```text
-DirhamDrive keeps every cost of your car in one place, made for drivers in the UAE.
+SayyaraFuel keeps every cost of your car in one place, made for drivers in the UAE.
 
 FUEL
 • Log a fill-up by AED or by litres. The UAE price for that month is filled in for you.
@@ -64,7 +64,7 @@ ALSO
 • Home screen widget and a Quick Settings tile for quick logging.
 
 ABOUT FUEL PRICES
-DirhamDrive is an independent app. It is not affiliated with, and does not represent, any government entity. Monthly petrol and diesel prices are copied into the app from the UAE Fuel Price Committee announcements. New months arrive with app updates. Until then the app marks the price as provisional. Always check the price at the pump.
+SayyaraFuel is an independent app. It is not affiliated with, and does not represent, any government entity. Monthly petrol and diesel prices are copied into the app from the UAE Fuel Price Committee announcements. New months arrive with app updates. Until then the app marks the price as provisional. Always check the price at the pump.
 Source: Emirates News Agency (WAM), https://www.wam.ae/en
 
 The trip map needs an internet connection. Map data © OpenStreetMap contributors.
@@ -77,7 +77,7 @@ The trip map needs an internet connection. Map data © OpenStreetMap contributor
 9. **Privacy policy:**
 
 ```text
-https://nikhil914.github.io/dirhamdrive/privacy/
+https://nikhil914.github.io/sayyarafuel/privacy/
 ```
 
 10. **Data safety.**
@@ -116,7 +116,7 @@ If Play asks for a location permission declaration, an old bundle (0.2.2) is sti
 
 ```text
 <en-US>
-First release of DirhamDrive.
+First release of SayyaraFuel.
 • Log fill-ups with the UAE fuel price for that month already filled in
 • See your real km/L and cost per km
 • Track Salik, parking, service, insurance and other costs
@@ -149,7 +149,7 @@ Make it in Google Forms. Do not ask for names or plate numbers.
 17. When the review is approved, send this with both links filled in:
 
 ```text
-Hi! I made an Android app called DirhamDrive. It tracks fuel and car costs for drivers in the UAE. Can you help me test it before it goes on Google Play?
+Hi! I made an Android app called SayyaraFuel. It tracks fuel and car costs for drivers in the UAE. Can you help me test it before it goes on Google Play?
 
 1. Send me the Gmail address you use on your phone.
 2. When I confirm, open this link on your phone and tap "Become a tester": [OPT-IN LINK]

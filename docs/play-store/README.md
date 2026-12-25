@@ -3,7 +3,7 @@
 - Package name: `ae.redbrickdev.sayyara`. **It can never change after the first upload.** `ae.sayyara.app` was already taken on Google Play. A different name would be a new app with a new listing, new installs and no reviews. Be sure before the first upload.
 - Version: 0.2.5, version code 12. Every upload needs a higher code.
 - Texts: [listing.md](listing.md). Declarations: [app-content.md](app-content.md). Tester texts and production answers: [testing.md](testing.md). Images: [graphics/](graphics/).
-- Privacy policy: https://nikhil914.github.io/dirhamdrive/privacy/
+- Privacy policy: https://nikhil914.github.io/sayyarafuel/privacy/
 
 ## Checked against Play rules on 24 December 2026
 

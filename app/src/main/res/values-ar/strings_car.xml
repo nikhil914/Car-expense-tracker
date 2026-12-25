@@ -50,17 +50,17 @@
     <string name="car_autodetect_on_level">مفعّل. مستوى الوقود %1$s%%</string>
     <string name="car_autodetect_off">غير متاح. اضغط للتفاصيل</string>
     <string name="car_autodetect_no_fuel_level">الاكتشاف التلقائي غير متاح لهذه السيارة لأنها لا تشارك مستوى الوقود مع Android Auto. يمكنك تسجيل التعبئة من هاتفك.</string>
-    <string name="car_autodetect_no_vehicle">أضف مركبة في تطبيق درهم درايف على الهاتف لتفعيل الاكتشاف التلقائي.</string>
-    <string name="car_autodetect_no_capacity">حدد سعة خزان مركبتك في تطبيق درهم درايف على الهاتف لتفعيل الاكتشاف التلقائي.</string>
+    <string name="car_autodetect_no_vehicle">أضف مركبة في تطبيق سيّارة فيول على الهاتف لتفعيل الاكتشاف التلقائي.</string>
+    <string name="car_autodetect_no_capacity">حدد سعة خزان مركبتك في تطبيق سيّارة فيول على الهاتف لتفعيل الاكتشاف التلقائي.</string>
     <string name="car_autodetect_electric">اكتشاف الشحن غير متاح على Android Auto حاليًا. سجّل جلسات الشحن من هاتفك.</string>
-    <string name="car_autodetect_no_permission">لا يملك تطبيق درهم درايف إذن قراءة بيانات الوقود. اسمح بذلك من إعدادات التطبيق على الهاتف.</string>
+    <string name="car_autodetect_no_permission">لا يملك تطبيق سيّارة فيول إذن قراءة بيانات الوقود. اسمح بذلك من إعدادات التطبيق على الهاتف.</string>
     <string name="car_autodetect_not_supported">شاشة السيارة هذه لا تدعم بيانات السيارة. الاكتشاف التلقائي متوقف.</string>
 
     <!-- رسائل قصيرة -->
     <string name="car_toast_saved">تم حفظ التعبئة</string>
     <string name="car_toast_save_failed">تعذر الحفظ. حاول مرة أخرى من الهاتف.</string>
     <string name="car_toast_sent_to_phone">تم الإرسال إلى هاتفك</string>
-    <string name="car_toast_notifications_off">فعّل إشعارات تطبيق درهم درايف على هاتفك</string>
+    <string name="car_toast_notifications_off">فعّل إشعارات تطبيق سيّارة فيول على هاتفك</string>
     <string name="car_toast_no_navigation">لا يوجد تطبيق ملاحة</string>
 
     <!-- إشعارات الهاتف -->
