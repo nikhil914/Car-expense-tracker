@@ -8,7 +8,7 @@ adb shell setprop persist.sys.timezone Asia/Dubai || true
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 adb logcat -G 8M
-C=ae.sayyara.app.StoreScreenshots; R=ae.sayyara.app.test/androidx.test.runner.AndroidJUnitRunner
+C=ae.sayyara.app.StoreScreenshots; R=ae.redbrickdev.sayyara.test/androidx.test.runner.AndroidJUnitRunner
 run() { timeout 420 adb shell am instrument -w -e tag "$2" -e class "$C#$1" $R >> out/ready/instrument.txt 2>&1; adb reconnect offline; sleep 2; timeout 60 adb wait-for-device; }
 pull() { for i in 1 2 3; do timeout 90 adb pull /data/local/tmp/shots out/ready/ && break; sleep 5; timeout 60 adb wait-for-device; done; adb logcat -d | grep -E 'SHOTS|FATAL|AndroidRuntime' | tail -400 > out/ready/log.txt; }
 run store s; pull

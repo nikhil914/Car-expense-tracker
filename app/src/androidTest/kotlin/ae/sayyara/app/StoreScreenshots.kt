@@ -29,7 +29,7 @@ class StoreScreenshots {
     private fun sh(cmd: String) = device.executeShellCommand(cmd)
     private fun shot(name: String) { device.waitForIdle(); Thread.sleep(1500); sh("screencap -p /data/local/tmp/shots/$name.png") }
     private fun open(link: String?) {
-        sh(if (link == null) "am start -W -n ae.sayyara.app/.MainActivity" else "am start -W -n ae.sayyara.app/.MainActivity -a android.intent.action.VIEW -d $link")
+        sh(if (link == null) "am start -W -n ae.redbrickdev.sayyara/ae.sayyara.app.MainActivity" else "am start -W -n ae.redbrickdev.sayyara/ae.sayyara.app.MainActivity -a android.intent.action.VIEW -d $link")
         Thread.sleep(2500)
     }
     private fun clearDialog() { device.findObject(By.text("Close app"))?.let { it.click(); Thread.sleep(2000) } }
@@ -43,7 +43,7 @@ class StoreScreenshots {
         try { block() } catch (t: Throwable) {
             android.util.Log.e("SHOTS", name, t)
             sh("screencap -p /data/local/tmp/shots/fail-$name.png")
-            sh("am start -W --activity-clear-task -n ae.sayyara.app/.MainActivity"); Thread.sleep(3000)
+            sh("am start -W --activity-clear-task -n ae.redbrickdev.sayyara/ae.sayyara.app.MainActivity"); Thread.sleep(3000)
         }
     }
 
@@ -116,15 +116,15 @@ class StoreScreenshots {
         attempt("home") { device.wait(Until.hasObject(By.text("Stats")), 20000); Thread.sleep(3000); shot("s-home"); swipeUp(); shot("s-home-b") }
         attempt("history") { tap("History"); shot("s-history") }
         attempt("stats") { tap("Stats"); shot("s-stats"); swipeUp(); shot("s-stats-b") }
-        attempt("reminders") { sh("pm grant ae.sayyara.app android.permission.POST_NOTIFICATIONS"); tap("More"); shot("s-more"); tap("Reminders"); shot("s-reminders"); back() }
+        attempt("reminders") { sh("pm grant ae.redbrickdev.sayyara android.permission.POST_NOTIFICATIONS"); tap("More"); shot("s-more"); tap("Reminders"); shot("s-reminders"); back() }
         attempt("about") { swipeUp(); tap("About"); shot("s-about"); back() }
         attempt("fill") { open("sayyara://add-fill"); type(0, "180"); type(1, "51420"); shot("s-fill"); back() }
         attempt("expense") { open("sayyara://expenses/add?category=PARKING"); type(0, "15"); shot("s-expense"); back() }
         attempt("arabic") {
-            sh("cmd locale set-app-locales ae.sayyara.app --user 0 --locales ar"); Thread.sleep(3000)
+            sh("cmd locale set-app-locales ae.redbrickdev.sayyara --user 0 --locales ar"); Thread.sleep(3000)
             open("sayyara://dashboard"); Thread.sleep(3000); shot("s-home-ar"); open("sayyara://add-fill"); type(0, "150"); shot("s-fill-ar"); back()
         }
-        sh("cmd locale set-app-locales ae.sayyara.app --user 0 --locales en"); Thread.sleep(3000)
+        sh("cmd locale set-app-locales ae.redbrickdev.sayyara --user 0 --locales en"); Thread.sleep(3000)
         attempt("saved") {
             device.executeShellCommand("cmd uimode night no")
             open("sayyara://dashboard"); open("sayyara://add-fill"); type(0, "180"); type(1, "51440"); tapStart("Save fill-up"); Thread.sleep(700)
@@ -143,12 +143,17 @@ class StoreScreenshots {
         }
         device.setOrientationNatural()
         attempt("back") {
-            sh("am start -W --activity-clear-task -n ae.sayyara.app/.MainActivity"); Thread.sleep(3000); tap("Stats"); device.pressBack(); Thread.sleep(1500)
+            sh("am start -W --activity-clear-task -n ae.redbrickdev.sayyara/ae.sayyara.app.MainActivity"); Thread.sleep(3000); tap("Stats"); device.pressBack(); Thread.sleep(1500)
             note("back from Stats: home=" + (device.hasObject(By.text("Add fill-up")) || device.hasObject(By.desc("Add fill-up")) || device.hasObject(By.text("ADD A COST"))) + " pkg=" + device.currentPackageName)
             tap("More"); tap("Reminders"); device.pressBack(); Thread.sleep(1200); note("back from Reminders: more=" + device.hasObject(By.text("Backup and restore")))
             device.pressBack(); Thread.sleep(1200); note("back from More: home=" + (device.hasObject(By.text("Add fill-up")) || device.hasObject(By.desc("Add fill-up")) || device.hasObject(By.text("ADD A COST"))))
             open("sayyara://add-fill"); hideKeyboard(); device.pressBack(); Thread.sleep(1500); note("back from fill sheet pkg=" + device.currentPackageName + " fields=" + fields().size)
-            device.pressBack(); Thread.sleep(1500); note("back from home pkg=" + device.currentPackageName); open("sayyara://add-fill"); open("sayyara://expenses/add?category=PARKING"); note("two links " + fields()); back(); note("after back " + fields()); note("instances " + sh("dumpsys activity activities").lines().count { it.contains("Hist ") && it.contains("ae.sayyara.app/.MainActivity") })
+            device.pressBack(); Thread.sleep(1500); note("back from home pkg=" + device.currentPackageName); open("sayyara://add-fill"); open("sayyara://expenses/add?category=PARKING"); note("two links " + fields()); back(); note("after back " + fields()); note("instances " + sh("dumpsys activity activities").lines().count { it.contains("Hist ") && it.contains("ae.redbrickdev.sayyara/") })
+        }
+        attempt("shortcut") {
+            sh("am start -W -n com.google.android.apps.nexuslauncher/.NexusLauncherActivity"); Thread.sleep(1500)
+            note("shortcuts " + sh("dumpsys shortcut").lines().filter { it.contains("ae.redbrickdev.sayyara/") }.take(3))
+            sh("am start -a android.settings.APPLICATION_DETAILS_SETTINGS -d package:ae.redbrickdev.sayyara"); Thread.sleep(3000); shot("c-appinfo"); device.pressBack()
         }
         attempt("backdate") {
             open("sayyara://dashboard"); open("sayyara://add-fill"); type(0, "100"); hideKeyboard(); swipeUp(); shot("c-date-row")
