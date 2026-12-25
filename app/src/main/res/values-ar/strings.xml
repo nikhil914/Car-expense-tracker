@@ -411,4 +411,13 @@
     <string name="vehicle_more_optional">تفاصيل إضافية (اختياري)</string>
     <string name="vehicle_tank_hint">اتركه فارغًا إذا لم تكن متأكدًا.</string>
     <string name="route_tolls_note">بوابات التعرفة تقديرية وقد ينقص بعضها. أضف سالك أو درب بنفسك إذا كان مسارك يمر بها.</string>
+    <string name="draft_save">حفظ كمسودة</string>
+    <string name="draft_saved">تم حفظ المسودة. أكملها من الرئيسية.</string>
+    <string name="draft_delete">حذف المسودة</string>
+    <string name="draft_finish">إكمال</string>
+    <string name="draft_fill">تعبئة</string>
+    <string name="draft_no_amount">لا يوجد مبلغ بعد</string>
+    <string name="drafts_title">مسودات للإكمال</string>
+    <string name="fill_title_draft">إكمال التعبئة</string>
+    <string name="expense_draft_title">إكمال المصروف</string>
 </resources>

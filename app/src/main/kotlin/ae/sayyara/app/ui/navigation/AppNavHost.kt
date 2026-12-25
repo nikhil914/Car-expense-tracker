@@ -1,6 +1,7 @@
 package ae.sayyara.app.ui.navigation
 
 import ae.sayyara.app.R
+import ae.sayyara.app.data.SavedDraft
 import ae.sayyara.app.ui.LocalAppDeps
 import ae.sayyara.app.ui.common.UpdatePrompt
 import ae.sayyara.app.ui.screens.home.HomeScreen
@@ -129,6 +130,12 @@ fun AppNavHost(onboardingDone: Boolean, pendingLink: DeepLinkAction?, onLinkHand
                 HomeScreen(
                     onAddFill = { fill = FillSheetRequest() },
                     onAddCost = { expense = ExpenseSheetRequest(category = it) },
+                    onOpenDraft = {
+                        when (it) {
+                            is SavedDraft.Fill -> fill = FillSheetRequest(savedDraftId = it.id)
+                            is SavedDraft.Expense -> expense = ExpenseSheetRequest(savedDraftId = it.id)
+                        }
+                    },
                     onAddVehicle = { nav.navigate(VehicleEditRoute()) },
                     onOpenReminders = { nav.navigate(RemindersRoute) },
                     onMulkiyaWizard = { nav.navigate(MulkiyaWizardRoute) },

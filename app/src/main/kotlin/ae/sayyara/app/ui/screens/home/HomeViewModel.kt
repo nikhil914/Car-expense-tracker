@@ -1,8 +1,10 @@
 package ae.sayyara.app.ui.screens.home
 
 import ae.sayyara.app.data.AppContainer
+import ae.sayyara.app.data.SavedDraft
 import ae.sayyara.app.ui.common.VehicleData
 import ae.sayyara.app.ui.common.activeVehicles
+import ae.sayyara.app.ui.common.selectedVehicle
 import ae.sayyara.app.ui.common.selectedVehicleData
 import ae.sayyara.app.ui.settings.UiSettings
 import ae.sayyara.app.ui.settings.UiSettingsStore
@@ -28,9 +30,12 @@ import androidx.lifecycle.viewModelScope
 import kotlin.time.Clock
 import kotlin.time.Instant
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -63,8 +68,10 @@ data class HomeUiState(
     val pricePrevious: PriceQuote? = null,
     val reminders: List<ReminderDue> = emptyList(),
     val hasMulkiyaReminder: Boolean = false,
+    val drafts: List<SavedDraft> = emptyList(),
 )
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class HomeViewModel(
     private val container: AppContainer,
     settings: UiSettingsStore,
@@ -75,7 +82,10 @@ class HomeViewModel(
         container.selectedVehicleData(),
         container.fuelPrices.observeAll(),
         settings.state,
-    ) { vehicles, data, prices, ui -> build(vehicles, data, prices, ui) }
+        container.selectedVehicle().flatMapLatest { v -> v?.let { container.drafts.observeDrafts(it.id) } ?: flowOf(emptyList()) },
+    ) { vehicles, data, prices, ui, drafts ->
+        build(vehicles, data, prices, ui).let { s -> s.copy(drafts = drafts.filter { it.vehicleId == s.vehicle?.id }) }
+    }
         .flowOn(Dispatchers.Default)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState())
 

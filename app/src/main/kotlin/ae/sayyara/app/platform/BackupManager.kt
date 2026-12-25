@@ -2,6 +2,7 @@ package ae.sayyara.app.platform
 
 import ae.sayyara.app.BuildConfig
 import ae.sayyara.app.data.AppPreferences
+import ae.sayyara.app.data.SavedDraft
 import ae.sayyara.app.data.db.EnergyEventEntity
 import ae.sayyara.app.data.db.EnergyStoreEntity
 import ae.sayyara.app.data.db.ExpenseEntity
@@ -57,6 +58,7 @@ data class BackupSnapshot(
     val trips: List<TripEntity> = emptyList(),
     val fuelPrices: List<FuelPriceEntity> = emptyList(),
     val importBatches: List<ImportBatchEntity> = emptyList(),
+    val drafts: List<SavedDraft> = emptyList(),
 )
 
 data class BackupFile(val uri: Uri, val name: String, val sizeBytes: Long, val lastModifiedMs: Long)
@@ -156,6 +158,7 @@ class BackupManager(
             db.importBatchDao().upsertAll(s.importBatches)
         }
         prefs.setSelectedVehicleId(s.selectedVehicleId)
+        prefs.updateDrafts { s.drafts }
         s.summary()
     }
 
@@ -176,6 +179,7 @@ class BackupManager(
             trips = db.tripDao().dumpAll(),
             fuelPrices = db.fuelPriceDao().dumpAll(),
             importBatches = db.importBatchDao().dumpAll(),
+            drafts = prefs.drafts.first(),
         )
     }
 

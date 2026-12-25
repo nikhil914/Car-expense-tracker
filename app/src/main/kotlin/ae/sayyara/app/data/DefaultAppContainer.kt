@@ -33,6 +33,7 @@ class DefaultAppContainer(context: Context) : AppContainer {
     override val trips: RoomTripRepository by lazy { RoomTripRepository(database) }
     override val fuelPrices: RoomFuelPriceRepository by lazy { RoomFuelPriceRepository(database.fuelPriceDao()) }
     override val importer: RoomImportRepository by lazy { RoomImportRepository(appContext, database, preferences) }
+    override val drafts: DraftRepository by lazy { PreferencesDraftRepository(preferences) }
 
     /** Demo OSRM server; see the note in OsrmRouteProvider before shipping. */
     val routeProvider: RouteProvider by lazy { OsrmRouteProvider() }

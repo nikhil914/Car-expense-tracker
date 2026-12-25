@@ -54,6 +54,7 @@ import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -79,7 +80,12 @@ import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 
 /** Open the expense sheet: [expenseId] edits, [category] preselects (e.g. PARKING from a deep link). */
-data class ExpenseSheetRequest(val expenseId: Id? = null, val category: ExpenseCategoryKey? = null, val nonce: Long = System.nanoTime())
+data class ExpenseSheetRequest(
+    val expenseId: Id? = null,
+    val category: ExpenseCategoryKey? = null,
+    val savedDraftId: Id? = null,
+    val nonce: Long = System.nanoTime(),
+)
 
 /** Everything the expense form can ask of its owner; ExpenseViewModel implements it, previews fake it. */
 interface ExpenseActions {
@@ -96,6 +102,7 @@ interface ExpenseActions {
     fun onHours(h: Int)
     fun smsDraft(): SmsDraft?
     fun save()
+    fun saveDraft()
     fun delete()
 }
 
@@ -112,10 +119,10 @@ fun AddExpenseSheet(request: ExpenseSheetRequest, onDismiss: () -> Unit, onSaved
 
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         CompositionLocalProvider(LocalViewModelStoreOwner provides owner) {
-            val vm = appViewModel { ExpenseViewModel(it.container, request.expenseId, request.category) }
+            val vm = appViewModel { ExpenseViewModel(it.container, request.expenseId, request.category, request.savedDraftId) }
             val state by vm.state.collectAsStateWithLifecycle()
             val fmt = rememberUiFormatter()
-            val message = state.feedback?.let { f ->
+            val message = if (state.draftSaved) stringResource(R.string.draft_saved) else state.feedback?.let { f ->
                 if (f.monthTotalAed == null) {
                     stringResource(R.string.saved_plain)
                 } else {
@@ -142,7 +149,13 @@ fun ExpenseSheetContent(state: ExpenseUiState, actions: ExpenseActions, onCancel
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Text(
-            stringResource(if (state.isEdit) R.string.expense_edit_title else R.string.expense_add_title),
+            stringResource(
+                when {
+                    state.isEdit -> R.string.expense_edit_title
+                    state.isDraft -> R.string.expense_draft_title
+                    else -> R.string.expense_add_title
+                },
+            ),
             style = MaterialTheme.typography.headlineSmall,
         )
         when {
@@ -214,10 +227,18 @@ private fun ColumnScope.ExpenseForm(state: ExpenseUiState, actions: ExpenseActio
             maxLines = 1,
         )
     }
+    if (!state.isEdit) {
+        OutlinedButton(
+            onClick = actions::saveDraft,
+            enabled = state.canSaveDraft,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            shape = MaterialTheme.shapes.medium,
+        ) { Text(stringResource(R.string.draft_save)) }
+    }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
         TextButton(onClick = onCancel) { Text(stringResource(R.string.action_cancel)) }
-        if (state.isEdit) {
-            TextButton(onClick = actions::delete) { Text(stringResource(R.string.action_delete), color = MaterialTheme.colorScheme.error) }
+        if (state.isEdit || state.isDraft) {
+            TextButton(onClick = actions::delete) { Text(stringResource(if (state.isDraft) R.string.draft_delete else R.string.action_delete), color = MaterialTheme.colorScheme.error) }
         }
     }
 }
@@ -311,6 +332,7 @@ private class PreviewExpenseActions(private val state: ExpenseUiState) : Expense
     override fun onHours(h: Int) = Unit
     override fun smsDraft(): SmsDraft = SmsDraft(SmsParkingEmirates.first { it.first == state.emirate }.second, "${state.plate} ${state.zone} ${state.hours}")
     override fun save() = Unit
+    override fun saveDraft() = Unit
     override fun delete() = Unit
 }
 

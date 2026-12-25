@@ -1,6 +1,7 @@
 package ae.sayyara.app.ui.screens.expense
 
 import ae.sayyara.app.data.AppContainer
+import ae.sayyara.app.data.SavedDraft
 import ae.sayyara.app.ui.common.VehicleData
 import ae.sayyara.app.ui.common.newId
 import ae.sayyara.app.ui.common.selectedVehicleData
@@ -36,6 +37,8 @@ data class ExpenseUiState(
     val loading: Boolean = true,
     val noVehicle: Boolean = false,
     val isEdit: Boolean = false,
+    /** Finishing an entry saved as a draft earlier. */
+    val isDraft: Boolean = false,
     val category: ExpenseCategoryKey = ExpenseCategoryKey.SALIK,
     val amountText: String = "",
     val date: LocalDate? = null,
@@ -51,16 +54,19 @@ data class ExpenseUiState(
     val parkingRate: Double? = null,
     val saving: Boolean = false,
     val feedback: ExpenseFeedback? = null,
+    val draftSaved: Boolean = false,
     val done: Boolean = false,
 ) {
     val amount: Double? get() = parseDecimal(amountText)?.takeIf { it >= 0 }
     val canSave: Boolean get() = !saving && !noVehicle && (amount ?: 0.0) > 0
+    val canSaveDraft: Boolean get() = !loading && !saving && !noVehicle && !isEdit
 }
 
 class ExpenseViewModel(
     private val container: AppContainer,
     private val expenseId: Id?,
     initialCategory: ExpenseCategoryKey?,
+    private val savedDraftId: Id? = null,
 ) : ViewModel(), ExpenseActions {
     private val zoneTz = TimeZone.currentSystemDefault()
     private val _state = MutableStateFlow(ExpenseUiState(category = initialCategory ?: ExpenseCategoryKey.SALIK))
@@ -68,6 +74,7 @@ class ExpenseViewModel(
 
     private var data: VehicleData? = null
     private var original: Expense? = null
+    private var resumed: SavedDraft.Expense? = null
 
     init {
         viewModelScope.launch {
@@ -79,6 +86,8 @@ class ExpenseViewModel(
             data = d
             val orig = expenseId?.let { id -> d.expenses.firstOrNull { it.id == id } }
             original = orig
+            val saved = savedDraftId?.let { id -> container.drafts.observeDrafts(d.vehicle.id).first().firstOrNull { it.id == id } } as? SavedDraft.Expense
+            resumed = saved
             val today = Clock.System.now().toLocalDateTime(zoneTz).date
             _state.update { s ->
                 val base = s.copy(
@@ -87,10 +96,23 @@ class ExpenseViewModel(
                     emirate = d.vehicle.emirate ?: Emirate.DUBAI,
                     date = today,
                 )
-                if (orig == null) {
-                    base
-                } else {
-                    base.copy(
+                when {
+                    saved != null -> base.copy(
+                        isDraft = true,
+                        category = saved.category,
+                        amountText = saved.amountText,
+                        date = saved.date ?: today,
+                        odometerText = saved.odometerText,
+                        title = saved.title,
+                        note = saved.note,
+                        isIncome = saved.isIncome,
+                        plate = saved.plate,
+                        emirate = saved.emirate,
+                        zone = saved.zone,
+                        hours = saved.hours,
+                    )
+                    orig == null -> base
+                    else -> base.copy(
                         isEdit = true,
                         category = orig.category,
                         amountText = orig.amountAed.toInputText(2),
@@ -173,7 +195,7 @@ class ExpenseViewModel(
         val timestamp = original?.timestamp?.takeIf { it.toLocalDateTime(zoneTz).date == date }
             ?: if (date == now.toLocalDateTime(zoneTz).date) now else date.atTime(12, 0).toInstant(zoneTz)
         val expense = (original ?: Expense(
-            id = newId(),
+            id = resumed?.id ?: newId(),
             vehicleId = d.vehicle.id,
             timestamp = timestamp,
             category = s.category,
@@ -192,6 +214,7 @@ class ExpenseViewModel(
         )
         viewModelScope.launch {
             container.expenses.upsert(expense)
+            resumed?.let { container.drafts.delete(it.id) }
             val month = YearMonth.of(date)
             val total = if (s.isIncome || s.isEdit) {
                 null
@@ -202,10 +225,40 @@ class ExpenseViewModel(
         }
     }
 
-    override fun delete() {
-        val id = original?.id ?: return
+    override fun saveDraft() {
+        val s = _state.value
+        if (!s.canSaveDraft) return
+        val vehicleId = data?.vehicle?.id ?: return
+        val entry = SavedDraft.Expense(
+            id = resumed?.id ?: newId(),
+            vehicleId = vehicleId,
+            savedAt = Clock.System.now(),
+            category = s.category,
+            amountText = s.amountText,
+            date = s.date,
+            odometerText = s.odometerText,
+            title = s.title,
+            note = s.note,
+            isIncome = s.isIncome,
+            plate = s.plate,
+            emirate = s.emirate,
+            zone = s.zone,
+            hours = s.hours,
+        )
+        _state.update { it.copy(saving = true) }
         viewModelScope.launch {
-            container.expenses.delete(id)
+            container.drafts.upsert(entry)
+            _state.update { it.copy(saving = false, draftSaved = true, done = true) }
+        }
+    }
+
+    override fun delete() {
+        val expenseId = original?.id
+        val draftId = resumed?.id
+        if (expenseId == null && draftId == null) return
+        viewModelScope.launch {
+            expenseId?.let { container.expenses.delete(it) }
+            draftId?.let { container.drafts.delete(it) }
             _state.update { it.copy(done = true) }
         }
     }

@@ -412,4 +412,13 @@
     <string name="vehicle_more_optional">More details (optional)</string>
     <string name="vehicle_tank_hint">Leave empty if you are not sure.</string>
     <string name="route_tolls_note">Toll gates are an estimate and some can be missing. Add Salik or Darb yourself if your route uses them.</string>
+    <string name="draft_save">Save as draft</string>
+    <string name="draft_saved">Draft saved. Finish it from Home.</string>
+    <string name="draft_delete">Delete draft</string>
+    <string name="draft_finish">Finish</string>
+    <string name="draft_fill">Fill-up</string>
+    <string name="draft_no_amount">No amount yet</string>
+    <string name="drafts_title">Drafts to finish</string>
+    <string name="fill_title_draft">Finish fill-up</string>
+    <string name="expense_draft_title">Finish expense</string>
 </resources>

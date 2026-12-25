@@ -5,6 +5,7 @@ import ae.sayyara.app.ui.components.FuelGradeBadge
 import ae.sayyara.app.ui.components.TabularMetricText
 import ae.sayyara.app.ui.theme.MetricSize
 import ae.sayyara.app.R
+import ae.sayyara.app.data.SavedDraft
 import ae.sayyara.app.ui.appViewModel
 import ae.sayyara.app.ui.common.economyValue
 import ae.sayyara.app.ui.common.forStore
@@ -16,6 +17,7 @@ import ae.sayyara.app.ui.components.PillBadge
 import ae.sayyara.app.ui.components.SayyaraCard
 import ae.sayyara.app.ui.components.TintedIcon
 import ae.sayyara.app.ui.format.UiFormatter
+import ae.sayyara.app.ui.format.parseDecimal
 import ae.sayyara.app.ui.format.rememberUiFormatter
 import ae.sayyara.app.ui.settings.UiSettings
 import ae.sayyara.app.ui.theme.HeroNumberStyle
@@ -113,6 +115,7 @@ import kotlinx.datetime.LocalDate
 fun HomeScreen(
     onAddFill: () -> Unit,
     onAddCost: (ExpenseCategoryKey) -> Unit,
+    onOpenDraft: (SavedDraft) -> Unit,
     onAddVehicle: () -> Unit,
     onOpenReminders: () -> Unit,
     onMulkiyaWizard: () -> Unit,
@@ -120,7 +123,7 @@ fun HomeScreen(
 ) {
     val vm = appViewModel { HomeViewModel(it.container, it.settings) }
     val state by vm.state.collectAsStateWithLifecycle()
-    HomeContent(state, vm::selectVehicle, onAddFill, onAddCost, onAddVehicle, onOpenReminders, onMulkiyaWizard, onOpenStats)
+    HomeContent(state, vm::selectVehicle, onAddFill, onAddCost, onOpenDraft, onAddVehicle, onOpenReminders, onMulkiyaWizard, onOpenStats)
 }
 
 /** Stateless dashboard; previewable. */
@@ -130,6 +133,7 @@ fun HomeContent(
     onSelectVehicle: (String) -> Unit,
     onAddFill: () -> Unit,
     onAddCost: (ExpenseCategoryKey) -> Unit,
+    onOpenDraft: (SavedDraft) -> Unit,
     onAddVehicle: () -> Unit,
     onOpenReminders: () -> Unit,
     onMulkiyaWizard: () -> Unit,
@@ -173,6 +177,7 @@ fun HomeContent(
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 104.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
+                if (state.drafts.isNotEmpty()) item { DraftsCard(state.drafts, fmt, onOpenDraft) }
                 item { EconomyHeroCard(state, fmt, onOpenStats) }
                 item { QuickCostRow(state.vehicle.emirate, onAddCost) }
                 item { MonthSpendCard(state, fmt) }
@@ -180,6 +185,68 @@ fun HomeContent(
                 item { RemindersCard(state, fmt, onOpenReminders, onMulkiyaWizard) }
             }
         }
+    }
+}
+
+// ---------------------------------------------------------------- drafts
+
+/** Half-filled entries of this car; tapping one reopens its sheet. */
+@Composable
+private fun DraftsCard(drafts: List<SavedDraft>, fmt: UiFormatter, onOpen: (SavedDraft) -> Unit) {
+    SayyaraCard {
+        Overline(stringResource(R.string.drafts_title))
+        drafts.forEach { DraftRow(it, fmt, onClick = { onOpen(it) }) }
+    }
+}
+
+@Composable
+private fun DraftRow(draft: SavedDraft, fmt: UiFormatter, onClick: () -> Unit) {
+    val category = when (draft) {
+        is SavedDraft.Fill -> ExpenseCategoryKey.FUEL
+        is SavedDraft.Expense -> draft.category
+    }
+    val title = when (draft) {
+        is SavedDraft.Fill -> stringResource(R.string.draft_fill)
+        is SavedDraft.Expense -> draft.title.ifBlank { stringResource(category.labelRes()) }
+    }
+    val date = when (draft) {
+        is SavedDraft.Fill -> fmt.date(draft.timestamp)
+        is SavedDraft.Expense -> draft.date?.let { fmt.date(it) }
+    }
+    val aed = when (draft) {
+        is SavedDraft.Fill -> draft.totalText.takeIf { !draft.byLitres }
+        is SavedDraft.Expense -> draft.amountText
+    }?.let(::parseDecimal)
+    val fill = draft as? SavedDraft.Fill
+    val energy = fill?.takeIf { it.byLitres }?.let { parseDecimal(it.litresText) }
+    val energyUnit = stringResource(if (fill?.grade == FuelGrade.ELECTRIC) R.string.unit_kwh else R.string.unit_litre)
+    val amount = when {
+        aed != null -> fmt.aed(aed)
+        energy != null -> fmt.number(energy, 2) + " " + energyUnit
+        else -> stringResource(R.string.draft_no_amount)
+    }
+    Row(
+        Modifier.fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .clip(RoundedCornerShape(14.dp))
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .clickable(onClick = onClick)
+            .padding(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        CategoryIcon(category)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                listOfNotNull(date, amount).joinToString(" · "),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        Text(stringResource(R.string.draft_finish), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
     }
 }
 
@@ -584,7 +651,7 @@ fun dueText(item: ReminderDue, fmt: UiFormatter): String {
 @Composable
 private fun HomePreview(dark: Boolean) {
     SayyaraTheme(themeMode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT) {
-        HomeContent(HomePreviewData.state(), {}, {}, {}, {}, {}, {}, {})
+        HomeContent(HomePreviewData.state(), {}, {}, {}, {}, {}, {}, {}, {})
     }
 }
 

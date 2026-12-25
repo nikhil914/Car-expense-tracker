@@ -52,6 +52,14 @@ interface TripRepository {
     suspend fun upsert(trip: Trip)
 }
 
+/** Half-filled fill-ups and expenses. */
+interface DraftRepository {
+    /** Newest first. */
+    fun observeDrafts(vehicleId: Id): Flow<List<SavedDraft>>
+    suspend fun upsert(draft: SavedDraft)
+    suspend fun delete(id: Id)
+}
+
 /** UAE monthly fuel prices: bundled seed + remote refresh. */
 interface FuelPriceRepository {
     fun observeAll(): Flow<List<FuelPrice>>
@@ -84,4 +92,5 @@ interface AppContainer {
     val trips: TripRepository
     val fuelPrices: FuelPriceRepository
     val importer: ImportRepository
+    val drafts: DraftRepository
 }

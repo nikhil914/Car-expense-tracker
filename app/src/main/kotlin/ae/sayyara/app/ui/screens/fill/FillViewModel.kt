@@ -1,6 +1,7 @@
 package ae.sayyara.app.ui.screens.fill
 
 import ae.sayyara.app.data.AppContainer
+import ae.sayyara.app.data.SavedDraft
 import ae.sayyara.app.ui.common.VehicleData
 import ae.sayyara.app.ui.common.newId
 import ae.sayyara.app.ui.common.selectedVehicleData
@@ -50,6 +51,8 @@ data class FillUiState(
     val noVehicle: Boolean = false,
     val vehicleName: String = "",
     val isEdit: Boolean = false,
+    /** Finishing an entry saved as a draft earlier. */
+    val isDraft: Boolean = false,
     val isElectric: Boolean = false,
     val fromCar: Boolean = false,
     val timestamp: Instant = Clock.System.now(),
@@ -81,6 +84,7 @@ data class FillUiState(
     val scanFailed: Boolean = false,
     val saving: Boolean = false,
     val feedback: FillFeedback? = null,
+    val draftSaved: Boolean = false,
     val done: Boolean = false,
 ) {
     val odometer: Double? get() = parseDecimal(odometerText)
@@ -113,6 +117,7 @@ data class FillUiState(
         }?.takeIf { it > 0 }
 
     val canSave: Boolean get() = !saving && !noVehicle && odometer != null && amount != null
+    val canSaveDraft: Boolean get() = !loading && !saving && !noVehicle && !isEdit
 }
 
 private val UaeZone = TimeZone.of("Asia/Dubai")
@@ -121,6 +126,7 @@ class FillViewModel(
     private val container: AppContainer,
     private val editEventId: Id?,
     private val draft: FillDraft?,
+    private val savedDraftId: Id? = null,
 ) : ViewModel(), FillActions {
 
     private val _state = MutableStateFlow(FillUiState())
@@ -129,6 +135,7 @@ class FillViewModel(
     private var data: VehicleData? = null
     private var store: EnergyStore? = null
     private var original: EnergyEvent? = null
+    private var resumed: SavedDraft.Fill? = null
 
     init {
         viewModelScope.launch { load() }
@@ -143,13 +150,15 @@ class FillViewModel(
         data = d
         original = editEventId?.let { id -> d.events.firstOrNull { it.id == id } }
         val orig = original
+        val saved = savedDraftId?.let { id -> container.drafts.observeDrafts(d.vehicle.id).first().firstOrNull { it.id == id } } as? SavedDraft.Fill
+        resumed = saved
         store = orig?.let { o -> d.stores.firstOrNull { it.id == o.storeId } } ?: d.primaryStore
         val electric = store?.kind == EnergyStoreKind.BATTERY
-        val grade = orig?.grade ?: store?.defaultGrade ?: d.vehicle.defaultGrade
         val grades = if (electric) listOf(FuelGrade.ELECTRIC) else ae.sayyara.app.ui.common.LiquidGrades
+        val grade = orig?.grade ?: saved?.grade?.takeIf { it in grades } ?: store?.defaultGrade ?: d.vehicle.defaultGrade
 
         val now = Clock.System.now()
-        val timestamp = orig?.timestamp ?: now
+        val timestamp = orig?.timestamp ?: saved?.timestamp ?: now
         val month = monthOf(timestamp)
         val price = if (electric) MonthPrice() else priceFor(month, grade)
 
@@ -179,6 +188,41 @@ class FillViewModel(
                 levelBefore = (orig.levelBefore ?: orig.socBefore ?: 0.25).toFloat(),
                 levelAfter = (orig.levelAfter ?: orig.socAfter ?: 1.0).toFloat(),
                 stationBrand = orig.stationName,
+            )
+        } else if (saved != null) {
+            val odoText = saved.odometerText ?: estimateOdometer(timestamp)
+            _state.value = FillUiState(
+                loading = false,
+                vehicleName = d.vehicle.name,
+                isDraft = true,
+                isElectric = electric,
+                fromCar = saved.fromCar,
+                timestamp = timestamp,
+                date = dateOf(timestamp),
+                odometerText = odoText,
+                odometerEstimated = saved.odometerText == null && odoText.isNotEmpty(),
+                lastOdometerKm = lastOdometerBefore(timestamp),
+                amountMode = if (saved.byLitres) AmountMode.LITRES else AmountMode.AED,
+                litresText = saved.litresText,
+                totalText = saved.totalText,
+                unitPriceText = saved.unitPriceText ?: price.prefill?.toInputText(2).orEmpty(),
+                priceSource = when {
+                    saved.unitPriceText != null -> saved.priceSource
+                    price.official != null -> PriceSource.OFFICIAL_MONTH
+                    else -> PriceSource.USER
+                },
+                officialPrice = price.official,
+                provisionalPrice = price.provisional,
+                provisionalMonth = price.provisionalMonth,
+                priceMonth = month,
+                grades = grades,
+                grade = grade,
+                isFull = saved.isFull,
+                missedPrevious = saved.missedPrevious,
+                showLevels = saved.showLevels,
+                levelBefore = saved.levelBefore,
+                levelAfter = saved.levelAfter,
+                stationBrand = saved.stationBrand,
             )
         } else {
             val draftOdometer = draft?.odometerKm?.toInputText(0)
@@ -250,7 +294,7 @@ class FillViewModel(
     override fun onDate(date: LocalDate?) {
         val now = Clock.System.now()
         val day = (date ?: return).coerceAtMost(dateOf(now))
-        val originalAt = original?.timestamp
+        val originalAt = original?.timestamp ?: resumed?.timestamp
         val at = when (day) {
             originalAt?.let(::dateOf) -> originalAt
             dateOf(now) -> now
@@ -384,7 +428,7 @@ class FillViewModel(
         val now = Clock.System.now()
         val electric = s.isElectric
         val base = original ?: EnergyEvent(
-            id = newId(),
+            id = resumed?.id ?: newId(),
             vehicleId = d.vehicle.id,
             storeId = st?.id ?: "${d.vehicle.id}-tank",
             timestamp = s.timestamp,
@@ -452,6 +496,7 @@ class FillViewModel(
                 )
             }
             container.events.upsert(event)
+            resumed?.let { container.drafts.delete(it.id) }
             // An untouched estimate is a guess, so an economy result based on it would mislead.
             val feedback = if (s.isEdit || s.odometerEstimated) {
                 FillFeedback.Saved
@@ -462,10 +507,47 @@ class FillViewModel(
         }
     }
 
-    override fun delete() {
-        val id = original?.id ?: return
+    override fun saveDraft() {
+        val s = _state.value
+        if (!s.canSaveDraft) return
+        val vehicleId = data?.vehicle?.id ?: return
+        val ownPrice = s.unitPriceText.takeIf {
+            it.isNotBlank() && s.priceSource != PriceSource.OFFICIAL_MONTH && !s.usesProvisionalPrice
+        }
+        val entry = SavedDraft.Fill(
+            id = resumed?.id ?: newId(),
+            vehicleId = vehicleId,
+            savedAt = Clock.System.now(),
+            timestamp = s.timestamp,
+            odometerText = s.odometerText.takeIf { it.isNotBlank() && !s.odometerEstimated },
+            byLitres = s.amountMode == AmountMode.LITRES,
+            litresText = s.litresText,
+            totalText = s.totalText,
+            unitPriceText = ownPrice,
+            priceSource = s.priceSource,
+            grade = s.grade,
+            isFull = s.isFull,
+            missedPrevious = s.missedPrevious,
+            showLevels = s.showLevels,
+            levelBefore = s.levelBefore,
+            levelAfter = s.levelAfter,
+            stationBrand = s.stationBrand,
+            fromCar = s.fromCar,
+        )
+        _state.update { it.copy(saving = true) }
         viewModelScope.launch {
-            container.events.delete(id)
+            container.drafts.upsert(entry)
+            _state.update { it.copy(saving = false, draftSaved = true, done = true) }
+        }
+    }
+
+    override fun delete() {
+        val eventId = original?.id
+        val draftId = resumed?.id
+        if (eventId == null && draftId == null) return
+        viewModelScope.launch {
+            eventId?.let { container.events.delete(it) }
+            draftId?.let { container.drafts.delete(it) }
             _state.update { it.copy(done = true) }
         }
     }

@@ -1,5 +1,6 @@
 package ae.sayyara.app.ui.screens.home
 
+import ae.sayyara.app.data.SavedDraft
 import ae.sayyara.app.ui.settings.UiSettings
 import ae.sayyara.core.consumption.EconomyUnit
 import ae.sayyara.core.insights.Insights
@@ -66,6 +67,10 @@ object HomePreviewData {
                 ReminderDue(insurance, ReminderPlanner.Due("r1", LocalDate(2026, 12, 1), 22, null, false)),
             ),
             hasMulkiyaReminder = false,
+            drafts = listOf(
+                SavedDraft.Fill("d1", "v1", now, timestamp = now, totalText = "100", grade = FuelGrade.SPECIAL_95),
+                SavedDraft.Expense("d2", "v1", now, ExpenseCategoryKey.PARKING, date = LocalDate(2026, 11, 8)),
+            ),
         )
     }
 

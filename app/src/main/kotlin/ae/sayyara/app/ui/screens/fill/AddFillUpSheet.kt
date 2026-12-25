@@ -112,7 +112,12 @@ import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 
 /** What the fill-up sheet should open with. [nonce] makes each request a fresh sheet. */
-data class FillSheetRequest(val eventId: Id? = null, val draft: FillDraft? = null, val nonce: Long = System.nanoTime())
+data class FillSheetRequest(
+    val eventId: Id? = null,
+    val draft: FillDraft? = null,
+    val savedDraftId: Id? = null,
+    val nonce: Long = System.nanoTime(),
+)
 
 /**
  * Add / edit fill-up bottom sheet. The common path is 3 taps: FAB, type the amount, Save
@@ -136,11 +141,15 @@ fun AddFillUpSheet(request: FillSheetRequest, onDismiss: () -> Unit, onSaved: (S
 
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         CompositionLocalProvider(LocalViewModelStoreOwner provides owner) {
-            val vm = appViewModel { FillViewModel(it.container, request.eventId, request.draft) }
+            val vm = appViewModel { FillViewModel(it.container, request.eventId, request.draft, request.savedDraftId) }
             val state by vm.state.collectAsStateWithLifecycle()
             val settings by LocalAppDeps.current.settings.state.collectAsStateWithLifecycle()
             val unit = settings.economyUnit.forStore(if (state.isElectric) EnergyStoreKind.BATTERY else EnergyStoreKind.TANK)
-            val message = state.feedback?.let { feedbackText(it, unit, state.isElectric, rememberUiFormatter()) }
+            val message = if (state.draftSaved) {
+                stringResource(R.string.draft_saved)
+            } else {
+                state.feedback?.let { feedbackText(it, unit, state.isElectric, rememberUiFormatter()) }
+            }
             LaunchedEffect(state.done) {
                 if (state.done) {
                     message?.let(onSaved)
@@ -401,11 +410,19 @@ private fun ColumnScope.FillForm(state: FillUiState, vm: FillActions, scanner: R
             maxLines = 1,
         )
     }
+    if (!state.isEdit) {
+        OutlinedButton(
+            onClick = vm::saveDraft,
+            enabled = state.canSaveDraft,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            shape = MaterialTheme.shapes.medium,
+        ) { Text(stringResource(R.string.draft_save)) }
+    }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
         TextButton(onClick = onCancel) { Text(stringResource(R.string.action_cancel)) }
-        if (state.isEdit) {
+        if (state.isEdit || state.isDraft) {
             TextButton(onClick = vm::delete) {
-                Text(stringResource(R.string.action_delete), color = MaterialTheme.colorScheme.error)
+                Text(stringResource(if (state.isDraft) R.string.draft_delete else R.string.action_delete), color = MaterialTheme.colorScheme.error)
             }
         }
     }
@@ -430,6 +447,7 @@ interface FillActions {
     fun acceptPartial()
     fun onReceipt(fields: ReceiptFields?)
     fun save()
+    fun saveDraft()
     fun delete()
 }
 
@@ -452,7 +470,13 @@ private fun FillHeader(state: FillUiState) {
         }
     } else {
         Text(
-            stringResource(if (state.isEdit) R.string.fill_title_edit else R.string.fill_title_add),
+            stringResource(
+                when {
+                    state.isEdit -> R.string.fill_title_edit
+                    state.isDraft -> R.string.fill_title_draft
+                    else -> R.string.fill_title_add
+                },
+            ),
             style = MaterialTheme.typography.headlineSmall,
         )
     }
@@ -576,6 +600,7 @@ private object NoFillActions : FillActions {
     override fun acceptPartial() = Unit
     override fun onReceipt(fields: ReceiptFields?) = Unit
     override fun save() = Unit
+    override fun saveDraft() = Unit
     override fun delete() = Unit
 }
 
