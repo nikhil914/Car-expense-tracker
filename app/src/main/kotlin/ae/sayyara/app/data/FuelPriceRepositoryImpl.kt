@@ -1,12 +1,10 @@
 package ae.sayyara.app.data
 
 import ae.sayyara.app.data.db.FuelPriceDao
-import ae.sayyara.app.data.db.FuelPriceEntity
 import ae.sayyara.app.data.db.toEntity
 import ae.sayyara.app.data.db.toModel
 import ae.sayyara.core.model.FuelGrade
 import ae.sayyara.core.model.FuelPrice
-import ae.sayyara.core.model.PriceStatus
 import ae.sayyara.core.model.YearMonth
 import ae.sayyara.core.uae.UaeFuelPrices
 import java.io.IOException
@@ -24,10 +22,10 @@ import kotlinx.coroutines.withContext
 /** Remote configuration for the published UAE price feed. */
 object PriceFeedConfig {
     /**
-     * JSON feed in the format of [UaeFuelPrices.toJson]. Empty while there is no server: prices
-     * then come only from the bundled table and nothing is requested or scheduled.
+     * JSON feed in the format of [UaeFuelPrices.toJson], served from `data/fuel-prices.json` on the
+     * main branch. When empty, prices come only from the bundled table and nothing is scheduled.
      */
-    const val PRICE_FEED_URL = ""
+    const val PRICE_FEED_URL = "https://raw.githubusercontent.com/nikhil914/Car-expense-tracker/main/data/fuel-prices.json"
 
     val enabled: Boolean get() = PRICE_FEED_URL.isNotEmpty()
 
@@ -50,18 +48,35 @@ class RoomFuelPriceRepository(
     @Volatile private var seeded = false
 
     /**
-     * Inserts the bundled seed with INSERT OR IGNORE. Runs once per process: on first run it fills the
-     * table, and after an app update it adds any months the new seed knows about, without overwriting
-     * prices that a refresh already stored.
+     * Writes the bundled seed. Runs once per process: on first run it fills the table, and after an app
+     * update it adds new months and confirms prices that an older seed only had as provisional.
      */
     suspend fun ensureSeeded() {
         if (seeded) return
         seedLock.withLock {
             if (seeded) return
-            val now = clock.now().toEpochMilliseconds()
-            dao.insertIgnore(UaeFuelPrices.seed.map { it.toEntity(now) })
+            writeSeed(UaeFuelPrices.seed)
             seeded = true
         }
+    }
+
+    private suspend fun writeSeed(seed: List<FuelPrice>) {
+        val stored = dao.dumpAll().filter { it.deletedAt == null }.map { it.toModel() }.associateBy { it.month to it.grade }
+        val toWrite = seed.filter { UaeFuelPrices.seedReplaces(stored[it.month to it.grade], it) }
+        if (toWrite.isEmpty()) return
+        val now = clock.now().toEpochMilliseconds()
+        dao.upsertAll(toWrite.map { it.toEntity(now) })
+    }
+
+    override suspend fun saveManual(month: YearMonth, prices: Map<FuelGrade, Double>) {
+        ensureSeeded()
+        val now = clock.now().toEpochMilliseconds()
+        dao.upsertAll(prices.map { (grade, aed) -> UaeFuelPrices.manual(month, grade, aed).toEntity(now) })
+    }
+
+    override suspend fun clearManual(month: YearMonth, grades: Set<FuelGrade>) {
+        dao.deleteFromSource(month.toString(), grades.map { it.name }, UaeFuelPrices.MANUAL_SOURCE)
+        writeSeed(UaeFuelPrices.seed.filter { it.month == month })
     }
 
     override fun observeAll(): Flow<List<FuelPrice>> =
@@ -82,14 +97,13 @@ class RoomFuelPriceRepository(
         return dao.maxMonth()?.let(YearMonth::parse)
     }
 
-    /** Contract version: never throws; network/parse problems report "no new month". */
-    override suspend fun refresh(): Boolean =
+    override suspend fun refresh(): PriceRefresh =
         try {
-            refreshDetailed().newMonth != null
+            if (refreshDetailed().written > 0) PriceRefresh.UPDATED else PriceRefresh.UP_TO_DATE
         } catch (e: IOException) {
-            false
+            PriceRefresh.FAILED
         } catch (e: IllegalArgumentException) { // malformed JSON from the feed
-            false
+            PriceRefresh.FAILED
         }
 
     /** Throws [IOException] on network failure so workers can retry. */
@@ -99,7 +113,7 @@ class RoomFuelPriceRepository(
         val before = dao.maxMonth()?.let(YearMonth::parse)
         val remote = UaeFuelPrices.fromJson(fetch(feedUrl))
         val now = clock.now().toEpochMilliseconds()
-        val toWrite = remote.filter { p -> shouldReplace(dao.get(p.month.toString(), p.grade.name), p) }
+        val toWrite = remote.filter { p -> UaeFuelPrices.feedReplaces(dao.get(p.month.toString(), p.grade.name)?.toModel(), p) }
         if (toWrite.isNotEmpty()) dao.upsertAll(toWrite.map { it.toEntity(now) })
         val after = dao.maxMonth()?.let(YearMonth::parse)
         PriceRefreshOutcome(
@@ -107,14 +121,6 @@ class RoomFuelPriceRepository(
             written = toWrite.size,
             newMonth = after?.takeIf { before == null || it > before },
         )
-    }
-
-    /** A provisional remote price never downgrades a verified local one. */
-    private fun shouldReplace(local: FuelPriceEntity?, remote: FuelPrice): Boolean = when {
-        local == null -> true
-        local.status == PriceStatus.VERIFIED && remote.status == PriceStatus.PROVISIONAL -> false
-        else -> local.aedPerLitre != remote.aedPerLitre || local.status != remote.status ||
-            local.sourceUrl != remote.sourceUrl
     }
 
     private fun fetch(url: String): String {

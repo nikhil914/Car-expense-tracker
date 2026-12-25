@@ -16,6 +16,7 @@ import kotlinx.serialization.Serializable
 @Serializable data class ExpenseEditRoute(val expenseId: String? = null, val category: String? = null)
 
 @Serializable data object RouteCostRoute
+@Serializable data object PricesRoute
 @Serializable data object RemindersRoute
 @Serializable data class ReminderEditRoute(val reminderId: String? = null)
 @Serializable data object MulkiyaWizardRoute

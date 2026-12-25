@@ -411,4 +411,25 @@
     <string name="vehicle_more_optional">تفاصيل إضافية (اختياري)</string>
     <string name="vehicle_tank_hint">اتركه فارغًا إذا لم تكن متأكدًا.</string>
     <string name="route_tolls_note">بوابات التعرفة تقديرية وقد ينقص بعضها. أضف سالك أو درب بنفسك إذا كان مسارك يمر بها.</string>
+    <string name="prices_title">أسعار الوقود في الإمارات</string>
+    <string name="more_prices_sub">تحقق من الأسعار الجديدة أو أدخلها بنفسك</string>
+    <string name="prices_check">التحقق من الأسعار الجديدة</string>
+    <string name="prices_checking">جارٍ التحقق…</string>
+    <string name="prices_updated">وصلت الأسعار الجديدة.</string>
+    <string name="prices_up_to_date">الأسعار محدَّثة.</string>
+    <string name="prices_not_published">أسعار %1$s غير متوفرة بعد. يمكنك إدخالها أدناه.</string>
+    <string name="prices_check_failed">تعذّر جلب الأسعار. تحقق من اتصالك بالإنترنت أو أدخلها أدناه.</string>
+    <string name="prices_enter_title">السعر لكل لتر</string>
+    <string name="prices_source_official">السعر الرسمي</string>
+    <string name="prices_source_manual">أدخلته أنت</string>
+    <string name="prices_source_missing">غير متوفر بعد. آخر سعر معروف: %1$s (%2$s)</string>
+    <string name="prices_source_none">غير متوفر بعد</string>
+    <string name="prices_invalid">أدخل سعرًا من %1$s إلى %2$s</string>
+    <string name="prices_manual_note">تُستخدم الأسعار التي تدخلها لهذا الشهر إلى أن تعود إلى الأسعار الرسمية.</string>
+    <string name="prices_use_official">استخدام الأسعار الرسمية</string>
+    <string name="dashboard_price_manual">سعر الوقود الذي أدخلته</string>
+    <string name="dashboard_price_enter_hint">السعر الرسمي لهذا الشهر غير متوفر في التطبيق بعد. يُستخدم آخر سعر معروف. اضغط لإدخاله.</string>
+    <string name="fill_manual_pill">سعرك لشهر %1$s · %2$s / %3$s</string>
+    <string name="fill_use_manual_price">استخدم سعرك %1$s</string>
+    <string name="fill_price_manual">السعر الذي أدخلته لشهر %1$s</string>
 </resources>

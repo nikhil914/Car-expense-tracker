@@ -110,7 +110,7 @@ These are in the code but are not claimed:
 
 | Feature | Why it is not in the listing |
 |---|---|
-| Automatic monthly price updates | There is no price server. Prices are bundled up to December 2026. |
+| Automatic monthly price updates | The app reads new prices from a file in the repository, and that file is updated by hand each month. |
 | Android Auto and refuel detection | Switched off in the phone app for the first release. Never tried in a car. |
 | Salik and Darb in trip cost | Gate positions in `Tolls.kt` are approximate and gates are missed. A test trip from Downtown Dubai to Abu Dhabi showed 0 gates. The app now says so under the estimate. |
 | Import | It reads files from one other fuel app only. Naming that brand in the listing is avoided. |

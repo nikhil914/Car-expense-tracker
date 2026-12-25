@@ -39,7 +39,7 @@ Follow [checklist.md](checklist.md). It has the exact text to paste at each step
 - **Estimated odometer.** If a fill-up is saved without correcting the estimated odometer, Home can show a wrong km/L for that tank until the entry is edited.
 - **Tolls in trip cost.** Gate positions are approximate and gates are missed. The app says so under the estimate. Correct `Tolls.kt` before promoting this feature.
 - **Routing server.** Trip cost uses the public OSRM demo server, limited to one request per second with no heavy use and no uptime promise. Move to your own server or a paid service before the app has many users.
-- **Fuel prices.** Bundled up to December 2026. Each new month needs an app update until there is a price server.
+- **Fuel prices.** The app reads `data/fuel-prices.json` from the main branch once a day. Someone has to add each new month to that file. Users can also enter prices themselves.
 - **Government information.** Play can ask about the fuel prices. The source link and the "does not represent any government entity" text answer it.
 - **Older phones.** The map library requires Vulkan, so Play hides the app from phones without it.
 - **Installs from GitHub.** The Play version has a different signature. Anyone with a GitHub install must back up, uninstall and install again.

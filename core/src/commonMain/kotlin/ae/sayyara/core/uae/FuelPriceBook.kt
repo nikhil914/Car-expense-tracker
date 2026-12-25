@@ -12,7 +12,14 @@ import kotlinx.datetime.toLocalDateTime
 /** FINAL: the month's price is announced. PROVISIONAL: not yet announced, latest known used. FORECAST: further out than next month. */
 enum class QuoteStatus { FINAL, PROVISIONAL, FORECAST }
 
-data class PriceQuote(val month: YearMonth, val grade: FuelGrade, val aedPerLitre: Double, val status: QuoteStatus)
+/** [manual] is true when the price behind the quote was typed in by the user. */
+data class PriceQuote(
+    val month: YearMonth,
+    val grade: FuelGrade,
+    val aedPerLitre: Double,
+    val status: QuoteStatus,
+    val manual: Boolean = false,
+)
 
 /** Asia/Dubai (UTC+4, no DST). */
 internal val UAE_ZONE: TimeZone by lazy { TimeZone.of("Asia/Dubai") }
@@ -50,10 +57,10 @@ class FuelPriceBook(
     fun quote(month: YearMonth, grade: FuelGrade): PriceQuote? {
         val list = byGrade[grade] ?: return null
         if (list.isEmpty() || month < list.first().month) return null
-        list.firstOrNull { it.month == month }?.let { return PriceQuote(month, grade, it.aedPerLitre, QuoteStatus.FINAL) }
+        list.firstOrNull { it.month == month }?.let { return PriceQuote(month, grade, it.aedPerLitre, QuoteStatus.FINAL, it.isManual) }
         val fallback = list.last { it.month <= month }
         val status = if (month > currentMonth().next()) QuoteStatus.FORECAST else QuoteStatus.PROVISIONAL
-        return PriceQuote(month, grade, fallback.aedPerLitre, status)
+        return PriceQuote(month, grade, fallback.aedPerLitre, status, fallback.isManual)
     }
 
     /**

@@ -52,13 +52,20 @@ interface TripRepository {
     suspend fun upsert(trip: Trip)
 }
 
-/** UAE monthly fuel prices: bundled seed + remote refresh. */
+/** What a price check found. */
+enum class PriceRefresh { UPDATED, UP_TO_DATE, FAILED }
+
+/** UAE monthly fuel prices: bundled seed, remote refresh and prices the user typed in. */
 interface FuelPriceRepository {
     fun observeAll(): Flow<List<FuelPrice>>
     suspend fun priceFor(month: YearMonth, grade: FuelGrade): FuelPrice?
     suspend fun latest(grade: FuelGrade): FuelPrice?
-    /** Pull latest published prices; returns true when a new month arrived. */
-    suspend fun refresh(): Boolean
+    /** Pull latest published prices. Never throws; network and parse problems return FAILED. */
+    suspend fun refresh(): PriceRefresh
+    /** Stores prices typed by the user. They win over the feed until [clearManual]. */
+    suspend fun saveManual(month: YearMonth, prices: Map<FuelGrade, Double>)
+    /** Drops typed prices for [month] and puts back the bundled ones, if any. */
+    suspend fun clearManual(month: YearMonth, grades: Set<FuelGrade>)
 }
 
 sealed interface ImportResult {

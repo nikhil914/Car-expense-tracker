@@ -15,6 +15,7 @@ import ae.sayyara.app.ui.screens.more.AboutScreen
 import ae.sayyara.app.ui.screens.more.MoreScreen
 import ae.sayyara.app.ui.screens.more.SettingsScreen
 import ae.sayyara.app.ui.screens.onboarding.OnboardingScreen
+import ae.sayyara.app.ui.screens.prices.PricesScreen
 import ae.sayyara.app.ui.screens.reminders.MulkiyaWizardScreen
 import ae.sayyara.app.ui.screens.reminders.ReminderEditScreen
 import ae.sayyara.app.ui.screens.reminders.RemindersScreen
@@ -133,6 +134,7 @@ fun AppNavHost(onboardingDone: Boolean, pendingLink: DeepLinkAction?, onLinkHand
                     onOpenReminders = { nav.navigate(RemindersRoute) },
                     onMulkiyaWizard = { nav.navigate(MulkiyaWizardRoute) },
                     onOpenStats = { nav.navigate(StatsRoute) },
+                    onOpenPrices = { nav.navigate(PricesRoute) },
                 )
             }
             composable<HistoryRoute> {
@@ -146,12 +148,13 @@ fun AppNavHost(onboardingDone: Boolean, pendingLink: DeepLinkAction?, onLinkHand
             composable<MoreRoute> {
                 MoreScreen(
                     onVehicles = { nav.navigate(VehiclesRoute) }, onReminders = { nav.navigate(RemindersRoute) },
-                    onRoute = { nav.navigate(RouteCostRoute) }, onImport = { nav.navigate(ImportRoute()) },
+                    onRoute = { nav.navigate(RouteCostRoute) }, onPrices = { nav.navigate(PricesRoute) }, onImport = { nav.navigate(ImportRoute()) },
                     onBackup = { nav.navigate(BackupRoute) },
                     onSettings = { nav.navigate(SettingsRoute) }, onAbout = { nav.navigate(AboutRoute) },
                 )
             }
             composable<RouteCostRoute> { RouteCostScreen(onBack = { nav.popBackStack() }) }
+            composable<PricesRoute> { PricesScreen(onBack = { nav.popBackStack() }) }
             composable<RemindersRoute> {
                 RemindersScreen(onBack = { nav.popBackStack() }, onEdit = { nav.navigate(ReminderEditRoute(it)) },
                     onMulkiya = { nav.navigate(MulkiyaWizardRoute) })

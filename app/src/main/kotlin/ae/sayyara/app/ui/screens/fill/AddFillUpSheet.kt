@@ -364,7 +364,7 @@ private fun ColumnScope.FillForm(state: FillUiState, vm: FillActions, scanner: R
             )
             if (state.officialPrice != null && state.priceSource != PriceSource.OFFICIAL_MONTH) {
                 TextButton(onClick = vm::useOfficialPrice) {
-                    Text(stringResource(R.string.fill_use_official_price, fmt.aed(state.officialPrice)))
+                    Text(stringResource(if (state.officialIsManual) R.string.fill_use_manual_price else R.string.fill_use_official_price, fmt.aed(state.officialPrice)))
                 }
             }
             SwitchRow(
@@ -471,7 +471,7 @@ private fun OfficialPricePill(state: FillUiState, unitShort: String, fmt: ae.say
         ) {
             Icon(Icons.Filled.Verified, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(16.dp))
             Text(
-                stringResource(R.string.fill_official_pill, fmt.monthShort(month), fmt.aed(price), unitShort),
+                stringResource(if (state.officialIsManual) R.string.fill_manual_pill else R.string.fill_official_pill, fmt.monthShort(month), fmt.aed(price), unitShort),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onPrimaryContainer,
                 maxLines = 2,
@@ -484,7 +484,7 @@ private fun OfficialPricePill(state: FillUiState, unitShort: String, fmt: ae.say
         )
         state.officialPrice != null -> AssistChip(
             onClick = onUseOfficial,
-            label = { Text(stringResource(R.string.fill_use_official_price, fmt.aed(state.officialPrice))) },
+            label = { Text(stringResource(if (state.officialIsManual) R.string.fill_use_manual_price else R.string.fill_use_official_price, fmt.aed(state.officialPrice))) },
             leadingIcon = { Icon(Icons.Filled.Verified, contentDescription = null, Modifier.size(18.dp)) },
             modifier = Modifier.heightIn(min = 48.dp),
         )
@@ -517,7 +517,9 @@ private fun PartialFillBanner(onAccept: () -> Unit) {
 private fun priceSupport(state: FillUiState, fmt: ae.sayyara.app.ui.format.UiFormatter): String? {
     val month = state.priceMonth
     return when (state.priceSource) {
-        PriceSource.OFFICIAL_MONTH -> month?.let { stringResource(R.string.fill_price_official, fmt.monthLong(it)) }
+        PriceSource.OFFICIAL_MONTH -> month?.let {
+            stringResource(if (state.officialIsManual) R.string.fill_price_manual else R.string.fill_price_official, fmt.monthLong(it))
+        }
         PriceSource.RECEIPT_OCR -> stringResource(R.string.fill_price_receipt)
         PriceSource.IMPORT -> null
         PriceSource.USER -> when {

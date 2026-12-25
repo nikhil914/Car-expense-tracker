@@ -7,6 +7,7 @@ import ae.sayyara.core.model.YearMonth
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.time.Instant
@@ -147,5 +148,49 @@ class FuelPriceBookTest {
         assertEquals(QuoteStatus.FINAL, updated.quote(YearMonth(2026, 12), FuelGrade.DIESEL)!!.status)
         assertEquals(1.97, book.maxMonthlyMove(FuelGrade.DIESEL), 1e-9)
         assertEquals(0.80, book.maxMonthlyMove(FuelGrade.SPECIAL_95), 1e-9)
+    }
+}
+
+class PriceMergeTest {
+    private val jan = YearMonth(2027, 1)
+    private val official = FuelPrice(jan, FuelGrade.SUPER_98, 3.40)
+    private val provisional = official.copy(status = PriceStatus.PROVISIONAL)
+    private val typed = UaeFuelPrices.manual(jan, FuelGrade.SUPER_98, 3.35)
+
+    @Test
+    fun feedFillsGapsAndCorrectsPrices() {
+        assertTrue(UaeFuelPrices.feedReplaces(null, provisional))
+        assertTrue(UaeFuelPrices.feedReplaces(provisional, official))
+        assertTrue(UaeFuelPrices.feedReplaces(official, official.copy(aedPerLitre = 3.41)))
+        assertFalse(UaeFuelPrices.feedReplaces(official, official))
+        assertFalse(UaeFuelPrices.feedReplaces(official, provisional))
+    }
+
+    @Test
+    fun typedPricesStay() {
+        assertFalse(UaeFuelPrices.feedReplaces(typed, official))
+        assertFalse(UaeFuelPrices.seedReplaces(typed, official))
+    }
+
+    @Test
+    fun bundledPricesConfirmProvisionalOnes() {
+        assertTrue(UaeFuelPrices.seedReplaces(null, official))
+        assertTrue(UaeFuelPrices.seedReplaces(provisional, official))
+        assertFalse(UaeFuelPrices.seedReplaces(official.copy(aedPerLitre = 3.41), official))
+    }
+
+    @Test
+    fun typedPriceIsFinalAndMarkedManual() {
+        val q = FuelPriceBook(UaeFuelPrices.seed + typed).quote(jan, FuelGrade.SUPER_98)!!
+        assertEquals(QuoteStatus.FINAL, q.status)
+        assertTrue(q.manual)
+    }
+
+    @Test
+    fun rejectsImplausibleTypedPriceAndBadFeedMonth() {
+        assertFailsWith<IllegalArgumentException> { UaeFuelPrices.manual(jan, FuelGrade.DIESEL, 33.5) }
+        assertFailsWith<IllegalArgumentException> {
+            UaeFuelPrices.fromJson("""{"prices":[{"month":"2027-13","grade":"DIESEL","aedPerLitre":4.2}]}""")
+        }
     }
 }

@@ -1,8 +1,6 @@
 package ae.sayyara.app.data.db
 
 import androidx.room.Dao
-import androidx.room.Insert
-import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Upsert
 import kotlinx.coroutines.flow.Flow
@@ -221,12 +219,11 @@ interface FuelPriceDao {
     @Query("SELECT MAX(month) FROM fuel_prices WHERE deletedAt IS NULL")
     suspend fun maxMonth(): String?
 
-    /** Seed insert: never overwrites rows that a refresh already wrote. */
-    @Insert(onConflict = OnConflictStrategy.IGNORE)
-    suspend fun insertIgnore(entities: List<FuelPriceEntity>)
-
     @Upsert
     suspend fun upsertAll(entities: List<FuelPriceEntity>)
+
+    @Query("DELETE FROM fuel_prices WHERE month = :month AND grade IN (:grades) AND sourceUrl = :source")
+    suspend fun deleteFromSource(month: String, grades: List<String>, source: String)
 
     @Query("SELECT * FROM fuel_prices")
     suspend fun dumpAll(): List<FuelPriceEntity>

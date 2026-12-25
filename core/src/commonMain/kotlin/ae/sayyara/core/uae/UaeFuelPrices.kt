@@ -61,6 +61,31 @@ object UaeFuelPrices {
     const val MIN_PLAUSIBLE_AED = 0.5
     const val MAX_PLAUSIBLE_AED = 10.0
 
+    // ---------------------------------------------------------------- merging sources
+
+    /** [FuelPrice.sourceUrl] of a price the user typed in. */
+    const val MANUAL_SOURCE = "manual"
+
+    /** A price typed by the user for months the feed does not have, or to correct it. */
+    fun manual(month: YearMonth, grade: FuelGrade, aedPerLitre: Double): FuelPrice {
+        require(isPlausible(aedPerLitre)) { "Implausible price $aedPerLitre for $month $grade" }
+        return FuelPrice(month, grade, aedPerLitre, PriceStatus.PROVISIONAL, MANUAL_SOURCE)
+    }
+
+    fun isPlausible(aedPerLitre: Double): Boolean = aedPerLitre in MIN_PLAUSIBLE_AED..MAX_PLAUSIBLE_AED
+
+    /** Whether a feed price replaces the stored one. Manual prices stay, and provisional never downgrades verified. */
+    fun feedReplaces(local: FuelPrice?, remote: FuelPrice): Boolean = when {
+        local == null -> true
+        local.isManual -> false
+        local.status == PriceStatus.VERIFIED && remote.status == PriceStatus.PROVISIONAL -> false
+        else -> local != remote
+    }
+
+    /** Whether a bundled price replaces the stored one: only to fill a gap or confirm a provisional price. */
+    fun seedReplaces(local: FuelPrice?, bundled: FuelPrice): Boolean =
+        local == null || (!local.isManual && local.status == PriceStatus.PROVISIONAL && bundled.status == PriceStatus.VERIFIED)
+
     // ---------------------------------------------------------------- announcement parsing
 
     private val ENGLISH_GRADES: List<Pair<FuelGrade, Regex>> = listOf(
@@ -180,6 +205,8 @@ object UaeFuelPrices {
         val sourceUrl: String? = null,
     )
 
+    private val FEED_MONTH = Regex("""\d{4}-(0[1-9]|1[0-2])""")
+
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true; prettyPrint = false }
 
     fun toJson(prices: List<FuelPrice>): String = json.encodeToString(
@@ -193,8 +220,12 @@ object UaeFuelPrices {
         require(feed.schemaVersion in 1..SCHEMA_VERSION) { "Unsupported price feed schemaVersion ${feed.schemaVersion}" }
         require(feed.currency == "AED") { "Unsupported currency ${feed.currency}" }
         return feed.prices.map {
-            require(it.aedPerLitre in MIN_PLAUSIBLE_AED..MAX_PLAUSIBLE_AED) { "Implausible price ${it.aedPerLitre} for ${it.month} ${it.grade}" }
+            require(isPlausible(it.aedPerLitre)) { "Implausible price ${it.aedPerLitre} for ${it.month} ${it.grade}" }
+            require(FEED_MONTH.matches(it.month)) { "Bad month ${it.month}" }
             FuelPrice(YearMonth.parse(it.month), it.grade, it.aedPerLitre, it.status, it.sourceUrl)
         }
     }
 }
+
+/** True when the user typed this price in. */
+val FuelPrice.isManual: Boolean get() = sourceUrl == UaeFuelPrices.MANUAL_SOURCE

@@ -53,6 +53,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DirectionsCar
 import androidx.compose.material.icons.filled.FileDownload
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.LocalGasStation
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Route
 import androidx.compose.material.icons.filled.Settings
@@ -81,7 +82,7 @@ data class MoreEntry(val icon: ImageVector, val title: Int, val subtitle: Int, v
 
 @Composable
 fun MoreScreen(
-    onVehicles: () -> Unit, onReminders: () -> Unit, onRoute: () -> Unit,
+    onVehicles: () -> Unit, onReminders: () -> Unit, onRoute: () -> Unit, onPrices: () -> Unit,
     onImport: () -> Unit, onBackup: () -> Unit, onSettings: () -> Unit, onAbout: () -> Unit,
 ) {
     val c = SayyaraTheme.colors
@@ -94,6 +95,7 @@ fun MoreScreen(
         ),
         R.string.more_group_plan to listOf(
             MoreEntry(Icons.Filled.Route, R.string.route_title, R.string.more_route_sub, accent, onRoute),
+            MoreEntry(Icons.Filled.LocalGasStation, R.string.prices_title, R.string.more_prices_sub, primary, onPrices),
         ),
         R.string.more_group_data to listOf(
             MoreEntry(Icons.Filled.CloudUpload, R.string.backup_title, R.string.more_backup_sub, c.success, onBackup),

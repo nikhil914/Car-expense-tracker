@@ -64,6 +64,8 @@ data class FillUiState(
     val priceSource: PriceSource = PriceSource.OFFICIAL_MONTH,
     /** Announced price for the month of the fill; null while that month is not announced. */
     val officialPrice: Double? = null,
+    /** [officialPrice] was typed in by the user on the fuel prices screen. */
+    val officialIsManual: Boolean = false,
     val priceMonth: YearMonth? = null,
     /** Latest known price standing in for an unannounced month, and the month it belongs to. */
     val provisionalPrice: Double? = null,
@@ -168,6 +170,7 @@ class FillViewModel(
                 unitPriceText = (orig.unitPriceAed ?: price.official)?.toInputText(2) ?: "",
                 priceSource = orig.priceSource,
                 officialPrice = price.official,
+                officialIsManual = price.manual,
                 provisionalPrice = price.provisional,
                 provisionalMonth = price.provisionalMonth,
                 priceMonth = month,
@@ -199,6 +202,7 @@ class FillViewModel(
                 unitPriceText = price.prefill?.toInputText(2) ?: "",
                 priceSource = if (price.official != null) PriceSource.OFFICIAL_MONTH else PriceSource.USER,
                 officialPrice = price.official,
+                officialIsManual = price.manual,
                 provisionalPrice = price.provisional,
                 provisionalMonth = price.provisionalMonth,
                 priceMonth = month,
@@ -216,6 +220,7 @@ class FillViewModel(
     /** What is known about one month's price: the announced one, or the latest price standing in for it. */
     private data class MonthPrice(
         val official: Double? = null,
+        val manual: Boolean = false,
         val provisional: Double? = null,
         val provisionalMonth: YearMonth? = null,
     ) {
@@ -226,7 +231,7 @@ class FillViewModel(
         val book = FuelPriceBook(container.fuelPrices.observeAll().first())
         val quote = book.quote(month, grade) ?: return@runCatching MonthPrice()
         if (quote.status == QuoteStatus.FINAL) {
-            MonthPrice(official = quote.aedPerLitre)
+            MonthPrice(official = quote.aedPerLitre, manual = quote.manual)
         } else {
             MonthPrice(provisional = quote.aedPerLitre, provisionalMonth = book.history(grade).last { it.month <= month }.month)
         }
@@ -280,6 +285,7 @@ class FillViewModel(
                 val replace = cur.priceSource == PriceSource.OFFICIAL_MONTH || cur.unitPriceText.isBlank() || cur.usesProvisionalPrice
                 val next = cur.copy(
                     officialPrice = price.official,
+                    officialIsManual = price.manual,
                     provisionalPrice = price.provisional,
                     provisionalMonth = price.provisionalMonth,
                 )

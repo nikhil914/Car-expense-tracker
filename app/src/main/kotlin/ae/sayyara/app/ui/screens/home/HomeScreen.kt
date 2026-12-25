@@ -117,10 +117,11 @@ fun HomeScreen(
     onOpenReminders: () -> Unit,
     onMulkiyaWizard: () -> Unit,
     onOpenStats: () -> Unit,
+    onOpenPrices: () -> Unit,
 ) {
     val vm = appViewModel { HomeViewModel(it.container, it.settings) }
     val state by vm.state.collectAsStateWithLifecycle()
-    HomeContent(state, vm::selectVehicle, onAddFill, onAddCost, onAddVehicle, onOpenReminders, onMulkiyaWizard, onOpenStats)
+    HomeContent(state, vm::selectVehicle, onAddFill, onAddCost, onAddVehicle, onOpenReminders, onMulkiyaWizard, onOpenStats, onOpenPrices)
 }
 
 /** Stateless dashboard; previewable. */
@@ -134,6 +135,7 @@ fun HomeContent(
     onOpenReminders: () -> Unit,
     onMulkiyaWizard: () -> Unit,
     onOpenStats: () -> Unit,
+    onOpenPrices: () -> Unit,
 ) {
     val fmt = rememberUiFormatter()
     Scaffold(
@@ -176,7 +178,7 @@ fun HomeContent(
                 item { EconomyHeroCard(state, fmt, onOpenStats) }
                 item { QuickCostRow(state.vehicle.emirate, onAddCost) }
                 item { MonthSpendCard(state, fmt) }
-                item { PriceTickerCard(state, fmt) }
+                item { PriceTickerCard(state, fmt, onOpenPrices) }
                 item { RemindersCard(state, fmt, onOpenReminders, onMulkiyaWizard) }
             }
         }
@@ -434,18 +436,23 @@ private fun BudgetBar(budget: BudgetProjection, fmt: UiFormatter) {
 // ---------------------------------------------------------------- card 3: price ticker
 
 @Composable
-private fun PriceTickerCard(state: HomeUiState, fmt: UiFormatter) {
+private fun PriceTickerCard(state: HomeUiState, fmt: UiFormatter, onOpen: () -> Unit) {
     val grade = state.priceGrade ?: return
     val now = state.priceNow ?: return
-    SayyaraCard {
+    SayyaraCard(onClick = onOpen) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Overline(stringResource(R.string.dashboard_price_official), Modifier.weight(1f))
+            Overline(stringResource(if (now.manual) R.string.dashboard_price_manual else R.string.dashboard_price_official), Modifier.weight(1f))
             PillBadge(fmt.monthShort(now.month), MaterialTheme.colorScheme.onSurfaceVariant)
             when (now.status) {
                 QuoteStatus.PROVISIONAL -> PillBadge(stringResource(R.string.badge_provisional), MaterialTheme.colorScheme.secondary)
                 QuoteStatus.FORECAST -> PillBadge(stringResource(R.string.badge_forecast), MaterialTheme.colorScheme.secondary)
                 QuoteStatus.FINAL -> Unit
             }
+            Icon(
+                Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = stringResource(R.string.prices_title),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -459,7 +466,7 @@ private fun PriceTickerCard(state: HomeUiState, fmt: UiFormatter) {
             state.pricePrevious?.let { prev -> TrendPill(now.aedPerLitre - prev.aedPerLitre, fmt.monthShort(prev.month), fmt) }
         }
         if (now.status != QuoteStatus.FINAL) {
-            Text(stringResource(R.string.price_provisional_explain), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(stringResource(R.string.dashboard_price_enter_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
@@ -584,7 +591,7 @@ fun dueText(item: ReminderDue, fmt: UiFormatter): String {
 @Composable
 private fun HomePreview(dark: Boolean) {
     SayyaraTheme(themeMode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT) {
-        HomeContent(HomePreviewData.state(), {}, {}, {}, {}, {}, {}, {})
+        HomeContent(HomePreviewData.state(), {}, {}, {}, {}, {}, {}, {}, {})
     }
 }
 

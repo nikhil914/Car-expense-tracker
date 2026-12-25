@@ -412,4 +412,25 @@
     <string name="vehicle_more_optional">More details (optional)</string>
     <string name="vehicle_tank_hint">Leave empty if you are not sure.</string>
     <string name="route_tolls_note">Toll gates are an estimate and some can be missing. Add Salik or Darb yourself if your route uses them.</string>
+    <string name="prices_title">UAE fuel prices</string>
+    <string name="more_prices_sub">Check for new prices or enter them yourself</string>
+    <string name="prices_check">Check for new prices</string>
+    <string name="prices_checking">Checking…</string>
+    <string name="prices_updated">New prices are in.</string>
+    <string name="prices_up_to_date">Prices are up to date.</string>
+    <string name="prices_not_published">The prices for %1$s are not available yet. You can enter them below.</string>
+    <string name="prices_check_failed">Could not get the prices. Check your internet connection, or enter them below.</string>
+    <string name="prices_enter_title">Price per litre</string>
+    <string name="prices_source_official">Official price</string>
+    <string name="prices_source_manual">Entered by you</string>
+    <string name="prices_source_missing">Not available yet. Last known: %1$s (%2$s)</string>
+    <string name="prices_source_none">Not available yet</string>
+    <string name="prices_invalid">Enter a price from %1$s to %2$s</string>
+    <string name="prices_manual_note">Prices you enter are used for this month until you go back to the official ones.</string>
+    <string name="prices_use_official">Use official prices</string>
+    <string name="dashboard_price_manual">Fuel price you entered</string>
+    <string name="dashboard_price_enter_hint">This month\'s official price is not in the app yet. Using the latest known price. Tap to enter it.</string>
+    <string name="fill_manual_pill">Your %1$s price · %2$s / %3$s</string>
+    <string name="fill_use_manual_price">Use your price %1$s</string>
+    <string name="fill_price_manual">Price you entered for %1$s</string>
 </resources>
