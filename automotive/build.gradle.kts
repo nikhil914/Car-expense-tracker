@@ -6,11 +6,11 @@ android {
     namespace = "ae.sayyara.automotive"
     compileSdk { version = release(37) { minorApiLevel = 2 } }
     defaultConfig {
-        applicationId = "ae.redbrickdev.sayyara" // same package as phone app; separate AAOS APK/track
+        applicationId = "ae.sayyara.app" // same package as phone app; separate AAOS APK/track
         minSdk = 29
         targetSdk = 37
-        versionCode = 12
-        versionName = "0.2.5"
+        versionCode = 11
+        versionName = "0.2.4"
     }
     useLibrary("android.car")
     signingConfigs {

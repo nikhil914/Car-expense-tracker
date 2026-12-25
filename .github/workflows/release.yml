@@ -208,7 +208,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "SayyaraFuel $TAG" --prerelease \
+            --title "Sayyara $TAG" --prerelease \
             --notes "Signed app bundles for Play Console: sayyara-phone for phones (Android 8.0+), sayyara-automotive for Android Automotive OS. Built from $GITHUB_SHA."
 
       # The signature check above has already rejected any bundle without the Play upload key.
@@ -230,7 +230,7 @@ jobs:
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJson: ${{ steps.gcp.outputs.credentials_file_path }}
-          packageName: ae.redbrickdev.sayyara
+          packageName: ae.sayyara.app
           releaseFiles: dist/sayyara-phone-${{ env.TAG }}.aab
           releaseName: ${{ needs.check.outputs.version }}
           track: internal

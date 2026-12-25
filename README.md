@@ -1,4 +1,4 @@
-# SayyaraFuel — UAE car expense & fuel tracker
+# Sayyara — UAE car expense & fuel tracker
 
 An Android-first fuel and vehicle expense tracker for the UAE, built as a better Fuelio:
 - Correct fuel economy for partial and missed fill-ups.

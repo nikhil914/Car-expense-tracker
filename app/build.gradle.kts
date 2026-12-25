@@ -9,11 +9,11 @@ android {
     namespace = "ae.sayyara.app"
     compileSdk { version = release(37) { minorApiLevel = 2 } }
     defaultConfig {
-        applicationId = "ae.redbrickdev.sayyara"
+        applicationId = "ae.sayyara.app"
         minSdk = 26
         targetSdk = 37
-        versionCode = 12
-        versionName = "0.2.5"
+        versionCode = 11
+        versionName = "0.2.4"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true; buildConfig = true }

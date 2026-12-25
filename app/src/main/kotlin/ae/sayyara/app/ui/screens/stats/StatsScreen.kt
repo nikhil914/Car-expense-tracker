@@ -109,7 +109,7 @@ fun StatsScreen() {
     }
     StatsContent(state, vm, onExportPdf = {
         val name = state.vehicleName.filter { it.isLetterOrDigit() }.ifEmpty { "car" }
-        exporter.launch("sayyarafuel-report-$name.pdf")
+        exporter.launch("sayyara-report-$name.pdf")
     })
 }
 

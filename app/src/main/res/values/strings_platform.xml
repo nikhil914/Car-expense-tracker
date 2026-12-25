@@ -3,7 +3,7 @@
 <resources>
     <!-- Quick Settings tile -->
     <string name="tile_label">Log fill-up</string>
-    <string name="tile_subtitle">SayyaraFuel</string>
+    <string name="tile_subtitle">Sayyara</string>
 
     <!-- App shortcuts -->
     <string name="shortcut_add_fill_short">Add fill</string>
@@ -16,7 +16,7 @@
 
     <!-- Home-screen widget -->
     <string name="widget_description">Latest consumption, this month\'s spend and the UAE fuel price</string>
-    <string name="widget_title">SayyaraFuel</string>
+    <string name="widget_title">Sayyara</string>
     <string name="widget_add_fill">Add fill</string>
     <string name="widget_consumption_label_kmpl">km/L last</string>
     <string name="widget_consumption_label_kmkwh">km/kWh last</string>
@@ -66,16 +66,16 @@
     <string name="import_error_empty">The file has no fill-ups, expenses or reminders to import</string>
     <!-- %1$s = existing vehicle name -->
     <string name="import_warning_merged_vehicle">Will be added to your existing vehicle \"%1$s\"</string>
-    <string name="import_warning_duplicates">Skipping entries already in SayyaraFuel: %1$d fill-ups, %2$d expenses, %3$d reminders</string>
+    <string name="import_warning_duplicates">Skipping entries already in Sayyara: %1$d fill-ups, %2$d expenses, %3$d reminders</string>
 
     <!-- Parking SMS -->
     <string name="parking_sms_no_app">No SMS app found to send the parking message</string>
 
     <!-- App updates -->
     <string name="update_available_title">Update available</string>
-    <string name="update_available_body">A new version of SayyaraFuel is available. It downloads in the background while you keep using the app.</string>
+    <string name="update_available_body">A new version of Sayyara is available. It downloads in the background while you keep using the app.</string>
     <string name="update_ready_title">Update downloaded</string>
-    <string name="update_ready_body">Restart SayyaraFuel to finish installing the update.</string>
+    <string name="update_ready_body">Restart Sayyara to finish installing the update.</string>
     <string name="update_failed_title">Update not finished</string>
     <string name="update_failed_body">Check your connection and try again.</string>
     <string name="update_retry">Try again</string>

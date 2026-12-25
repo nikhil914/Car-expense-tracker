@@ -197,7 +197,7 @@ fun SettingsScreen(onBack: () -> Unit, onBackup: () -> Unit, onImport: () -> Uni
         actions = object : SettingsActions {
             override fun setLanguage(language: AppLanguage) = deps.settings.setLanguage(language)
             override fun update(transform: (UiSettings) -> UiSettings) = deps.settings.update(transform)
-            override fun exportCsv() = exporter.launch("sayyarafuel-export.csv")
+            override fun exportCsv() = exporter.launch("sayyara-export.csv")
             override fun openBackup() = onBackup()
             override fun openImport() = onImport()
         },
@@ -297,7 +297,7 @@ private fun SettingsLink(icon: ImageVector, title: Int, onClick: () -> Unit) {
     }
 }
 
-private const val PRIVACY_POLICY_URL = "https://nikhil914.github.io/sayyarafuel/privacy/"
+private const val PRIVACY_POLICY_URL = "https://nikhil914.github.io/sayyara/privacy/"
 private const val PRICE_SOURCE_URL = "https://www.wam.ae/en"
 
 @Composable
