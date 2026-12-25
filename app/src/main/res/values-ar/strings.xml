@@ -422,6 +422,7 @@
     <string name="prices_enter_title">السعر لكل لتر</string>
     <string name="prices_source_official">السعر الرسمي</string>
     <string name="prices_source_manual">أدخلته أنت</string>
+    <string name="prices_source_online">من fares.net، لم يُؤكَّد بعد</string>
     <string name="prices_source_missing">غير متوفر بعد. آخر سعر معروف: %1$s (%2$s)</string>
     <string name="prices_source_none">غير متوفر بعد</string>
     <string name="prices_invalid">أدخل سعرًا من %1$s إلى %2$s</string>

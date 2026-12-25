@@ -423,6 +423,7 @@
     <string name="prices_enter_title">Price per litre</string>
     <string name="prices_source_official">Official price</string>
     <string name="prices_source_manual">Entered by you</string>
+    <string name="prices_source_online">From fares.net, not confirmed yet</string>
     <string name="prices_source_missing">Not available yet. Last known: %1$s (%2$s)</string>
     <string name="prices_source_none">Not available yet</string>
     <string name="prices_invalid">Enter a price from %1$s to %2$s</string>

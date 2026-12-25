@@ -63,7 +63,7 @@ Leave every other type unticked.
 | Diagnostics, App functionality | `com.google.android.play:app-update` sends Google Play device details and the app version to find an update. [Google's disclosure](https://developer.android.com/guide/playcore/in-app-updates) |
 | Records not collected | Vehicles, plate, fill-ups, costs and notes stay in the Room database `sayyara.db`. Android backup and the encrypted backups go to the user's own storage |
 | Photos not collected | The receipt photo is read on the phone and not stored or uploaded |
-| IP address not declared | Map (`RouteMap.kt`, tiles.openfreemap.org), routing and fuel price (raw.githubusercontent.com) servers see it, as with any web request. The app does not use it |
+| IP address not declared | Map (`RouteMap.kt`, tiles.openfreemap.org), routing and fuel price (raw.githubusercontent.com, fares.net) servers see it, as with any web request. The app does not use it |
 
 ## Permissions
 

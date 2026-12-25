@@ -33,4 +33,4 @@ gradle :automotive:assembleDebug
 ## Status / caveats
 - **The Android code has not been compiled yet.** It was written against current AndroidX APIs without access to the Android SDK, so expect a round of compile fixes on the first SDK build.
 - **UAE data needs checking before release.** Verify the fuel prices, toll gate coordinates and tariffs in `core/.../uae` against the official sources: WAM, RTA, AD Mobility.
-- **Monthly fuel prices** are read from `data/fuel-prices.json` on `main`. Add four rows there each month; installed apps pick them up within a day, with no release. Also add them to `UaeFuelPrices.seed` before a release.
+- **Monthly fuel prices** are read from `data/fuel-prices.json` on `main`. Add four rows there each month; installed apps pick them up within a day, with no release. While a month is missing there, the app reads it from the table on fares.net and marks it as not confirmed. Also add them to `UaeFuelPrices.seed` before a release.

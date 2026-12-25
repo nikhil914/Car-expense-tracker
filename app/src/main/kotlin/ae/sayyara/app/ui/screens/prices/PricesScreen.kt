@@ -15,6 +15,7 @@ import ae.sayyara.app.ui.settings.ThemeMode
 import ae.sayyara.app.ui.theme.SayyaraTheme
 import ae.sayyara.core.model.FuelGrade
 import ae.sayyara.core.model.FuelPrice
+import ae.sayyara.core.model.PriceStatus
 import ae.sayyara.core.model.YearMonth
 import ae.sayyara.core.uae.UaeFuelPrices
 import ae.sayyara.core.uae.isManual
@@ -120,7 +121,13 @@ private fun supportText(row: GradePriceRow, fmt: UiFormatter): String = when {
         fmt.aed(UaeFuelPrices.MIN_PLAUSIBLE_AED),
         fmt.aed(UaeFuelPrices.MAX_PLAUSIBLE_AED),
     )
-    row.stored != null -> stringResource(if (row.stored.isManual) R.string.prices_source_manual else R.string.prices_source_official)
+    row.stored != null -> stringResource(
+        when {
+            row.stored.isManual -> R.string.prices_source_manual
+            row.stored.status == PriceStatus.PROVISIONAL -> R.string.prices_source_online
+            else -> R.string.prices_source_official
+        },
+    )
     row.lastKnown != null -> stringResource(R.string.prices_source_missing, fmt.aed(row.lastKnown.aedPerLitre), fmt.monthShort(row.lastKnown.month))
     else -> stringResource(R.string.prices_source_none)
 }

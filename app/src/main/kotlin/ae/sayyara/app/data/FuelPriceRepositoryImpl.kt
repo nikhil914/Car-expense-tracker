@@ -3,10 +3,13 @@ package ae.sayyara.app.data
 import ae.sayyara.app.data.db.FuelPriceDao
 import ae.sayyara.app.data.db.toEntity
 import ae.sayyara.app.data.db.toModel
+import ae.sayyara.app.platform.WorkScheduler
 import ae.sayyara.core.model.FuelGrade
 import ae.sayyara.core.model.FuelPrice
 import ae.sayyara.core.model.YearMonth
+import ae.sayyara.core.uae.PriceTableParser
 import ae.sayyara.core.uae.UaeFuelPrices
+import ae.sayyara.core.uae.isManual
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
@@ -27,6 +30,9 @@ object PriceFeedConfig {
      */
     const val PRICE_FEED_URL = "https://raw.githubusercontent.com/nikhil914/Car-expense-tracker/main/data/fuel-prices.json"
 
+    /** Public page with a monthly price table, read only while a wanted month is missing from the feed. */
+    const val PRICE_TABLE_URL = "https://fares.net/prkn/fuel/?lang=en"
+
     val enabled: Boolean get() = PRICE_FEED_URL.isNotEmpty()
 
     const val CONNECT_TIMEOUT_MS = 10_000
@@ -40,6 +46,7 @@ data class PriceRefreshOutcome(val received: Int, val written: Int, val newMonth
 class RoomFuelPriceRepository(
     private val dao: FuelPriceDao,
     private val feedUrl: String = PriceFeedConfig.PRICE_FEED_URL,
+    private val tableUrl: String = PriceFeedConfig.PRICE_TABLE_URL,
     private val clock: NowProvider = SystemNow,
     private val io: CoroutineDispatcher = Dispatchers.IO,
 ) : FuelPriceRepository {
@@ -106,15 +113,36 @@ class RoomFuelPriceRepository(
             PriceRefresh.FAILED
         }
 
-    /** Throws [IOException] on network failure so workers can retry. */
+    /**
+     * Reads the feed, then the public price table if this month (or next month, around the
+     * announcement) is still missing. Throws [IOException] when nothing new came in and a source
+     * could not be read, so workers can retry.
+     */
     suspend fun refreshDetailed(): PriceRefreshOutcome = withContext(io) {
         ensureSeeded()
         if (feedUrl.isEmpty()) return@withContext PriceRefreshOutcome(received = 0, written = 0, newMonth = null)
         val before = dao.maxMonth()?.let(YearMonth::parse)
-        val remote = UaeFuelPrices.fromJson(fetch(feedUrl))
+        var failure: Exception? = null
+        suspend fun read(source: suspend () -> List<FuelPrice>): List<FuelPrice> = try {
+            source()
+        } catch (e: IOException) {
+            failure = e
+            emptyList()
+        } catch (e: IllegalArgumentException) { // malformed JSON from the feed
+            failure = e
+            emptyList()
+        }
+
+        val feed = read { UaeFuelPrices.fromJson(fetch(feedUrl)) }
+        val inFeed = feed.map { it.month }.toSet()
+        val missing = wantedMonths().filter { m -> m !in inFeed && dao.get(m.toString(), FuelGrade.SUPER_98.name)?.toModel()?.takeIf { !it.isManual } == null }
+        val table = if (missing.isEmpty()) emptyList()
+        else read { PriceTableParser.parse(fetch(tableUrl), tableUrl).filter { it.month in missing } }
+        val remote = feed + table
         val now = clock.now().toEpochMilliseconds()
         val toWrite = remote.filter { p -> UaeFuelPrices.feedReplaces(dao.get(p.month.toString(), p.grade.name)?.toModel(), p) }
         if (toWrite.isNotEmpty()) dao.upsertAll(toWrite.map { it.toEntity(now) })
+        failure?.let { if (toWrite.isEmpty()) throw IOException("Price refresh failed", it) }
         val after = dao.maxMonth()?.let(YearMonth::parse)
         PriceRefreshOutcome(
             received = remote.size,
@@ -123,13 +151,20 @@ class RoomFuelPriceRepository(
         )
     }
 
+    private fun wantedMonths(): List<YearMonth> {
+        val today = WorkScheduler.todayInUae()
+        val current = YearMonth.of(today)
+        return if (WorkScheduler.inPriceWindow(today)) listOf(current, WorkScheduler.targetMonth(today)).distinct() else listOf(current)
+    }
+
     private fun fetch(url: String): String {
         val conn = URL(url).openConnection() as HttpURLConnection
         try {
             conn.requestMethod = "GET"
             conn.connectTimeout = PriceFeedConfig.CONNECT_TIMEOUT_MS
             conn.readTimeout = PriceFeedConfig.READ_TIMEOUT_MS
-            conn.setRequestProperty("Accept", "application/json")
+            conn.setRequestProperty("Accept", "application/json, text/html")
+            conn.setRequestProperty("User-Agent", "Sayyara-Android")
             conn.useCaches = false
             val code = conn.responseCode
             if (code != HttpURLConnection.HTTP_OK) throw IOException("Price feed HTTP $code")
