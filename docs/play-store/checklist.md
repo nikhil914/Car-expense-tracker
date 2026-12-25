@@ -2,7 +2,7 @@
 
 Do the steps in order. Paste the grey blocks as they are. Images are in `graphics/`. Reasons and proof for each form answer: [app-content.md](app-content.md).
 
-**Before the first upload: the package name `ae.sayyara.app` can never change after it.** If you want another name, say so before step 13.
+**Before the first upload: the package name `ae.redbrickdev.sayyara` can never change after it.** If you want another name, say so before step 13.
 
 ## Prepare
 

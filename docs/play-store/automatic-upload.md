@@ -1,6 +1,6 @@
 # Automatic upload to internal testing
 
-The Release workflow (`.github/workflows/release.yml`) uploads the signed phone bundle (`ae.sayyara.app`) to the Play internal testing track. It signs in with Workload Identity Federation, so no JSON key is stored in GitHub.
+The Release workflow (`.github/workflows/release.yml`) uploads the signed phone bundle (`ae.redbrickdev.sayyara`) to the Play internal testing track. It signs in with Workload Identity Federation, so no JSON key is stored in GitHub.
 
 ## Releasing
 

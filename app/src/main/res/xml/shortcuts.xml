@@ -10,7 +10,7 @@
         <intent
             android:action="android.intent.action.VIEW"
             android:data="sayyara://add-fill"
-            android:targetPackage="ae.sayyara.app"
+            android:targetPackage="ae.redbrickdev.sayyara"
             android:targetClass="ae.sayyara.app.MainActivity" />
     </shortcut>
     <shortcut
@@ -22,7 +22,7 @@
         <intent
             android:action="android.intent.action.VIEW"
             android:data="sayyara://expenses/add"
-            android:targetPackage="ae.sayyara.app"
+            android:targetPackage="ae.redbrickdev.sayyara"
             android:targetClass="ae.sayyara.app.MainActivity" />
     </shortcut>
     <shortcut
@@ -34,7 +34,7 @@
         <intent
             android:action="android.intent.action.VIEW"
             android:data="sayyara://route"
-            android:targetPackage="ae.sayyara.app"
+            android:targetPackage="ae.redbrickdev.sayyara"
             android:targetClass="ae.sayyara.app.MainActivity" />
     </shortcut>
 </shortcuts>
