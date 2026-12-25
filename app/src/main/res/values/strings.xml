@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- UI strings. Platform and car strings live in strings_platform.xml / strings_car.xml. -->
 <resources>
-    <string name="app_name">Sayyara</string>
+    <string name="app_name">SayyaraFuel</string>
     <string name="about_title">About</string>
-    <string name="about_body">Sayyara tracks fuel, charging and every car cost in the UAE, with exact monthly fuel prices.</string>
-    <string name="about_price_disclaimer">Fuel prices are copied from the UAE Fuel Price Committee monthly announcement. Verify before relying on them. Sayyara is an independent app and does not represent any government entity.</string>
+    <string name="about_body">SayyaraFuel tracks fuel, charging and every car cost in the UAE, with exact monthly fuel prices.</string>
+    <string name="about_price_disclaimer">Fuel prices are copied from the UAE Fuel Price Committee monthly announcement. Verify before relying on them. SayyaraFuel is an independent app and does not represent any government entity.</string>
     <string name="about_price_source_link">Price announcements: wam.ae</string>
     <string name="action_add_vehicle">Add vehicle</string>
     <string name="action_back">Back</string>
@@ -150,7 +150,7 @@
     <string name="onboarding_body">Track fuel, Salik, parking and every car cost, with exact UAE fuel prices each month.</string>
     <string name="onboarding_consent">I agree to store my vehicle data on this device</string>
     <string name="onboarding_import">Import from Fuelio instead</string>
-    <string name="onboarding_title">Welcome to Sayyara</string>
+    <string name="onboarding_title">Welcome to SayyaraFuel</string>
     <string name="onboarding_vehicle">Your car</string>
     <string name="parking_helper_title">Pay parking by SMS</string>
     <string name="parking_hours">Hours</string>
@@ -356,7 +356,7 @@
     <string name="backup_msg_done">Backup saved and verified</string>
     <string name="backup_msg_restored">Data restored</string>
     <string name="backup_msg_wrong_passphrase">Wrong passphrase or damaged file</string>
-    <string name="backup_msg_not_backup">This is not a Sayyara backup</string>
+    <string name="backup_msg_not_backup">This is not a SayyaraFuel backup</string>
     <string name="backup_msg_newer">This backup needs a newer app version</string>
     <string name="backup_msg_folder">Folder not accessible, choose it again</string>
     <string name="backup_msg_failed">Something went wrong, try again</string>
@@ -380,7 +380,7 @@
     <string name="settings_budget_help">All running costs for the selected car. Leave empty to turn off.</string>
     <string name="settings_budget_invalid">Enter a whole amount above zero</string>
     <string name="report_title">Car running cost report</string>
-    <string name="report_generated">Generated %1$s with Sayyara</string>
+    <string name="report_generated">Generated %1$s with SayyaraFuel</string>
     <string name="report_col_share">Share</string>
     <string name="report_col_amount">Amount</string>
     <string name="report_by_month">By month</string>

@@ -50,17 +50,17 @@
     <string name="car_autodetect_on_level">On. Fuel level %1$s%%</string>
     <string name="car_autodetect_off">Unavailable. Tap for details</string>
     <string name="car_autodetect_no_fuel_level">Auto-detect is unavailable for this car. It does not share its fuel level with Android Auto. You can still log fill-ups on your phone.</string>
-    <string name="car_autodetect_no_vehicle">Add a vehicle in the Sayyara phone app to turn on refuel auto-detect.</string>
-    <string name="car_autodetect_no_capacity">Set the tank size of your vehicle in the Sayyara phone app to turn on refuel auto-detect.</string>
+    <string name="car_autodetect_no_vehicle">Add a vehicle in the SayyaraFuel phone app to turn on refuel auto-detect.</string>
+    <string name="car_autodetect_no_capacity">Set the tank size of your vehicle in the SayyaraFuel phone app to turn on refuel auto-detect.</string>
     <string name="car_autodetect_electric">Charge auto-detect is not available on Android Auto yet. Log charging sessions on your phone.</string>
-    <string name="car_autodetect_no_permission">Sayyara does not have permission to read car fuel data. Allow it in the phone app settings.</string>
+    <string name="car_autodetect_no_permission">SayyaraFuel does not have permission to read car fuel data. Allow it in the phone app settings.</string>
     <string name="car_autodetect_not_supported">This car screen does not support car data. Auto-detect is off.</string>
 
     <!-- Toasts -->
     <string name="car_toast_saved">Fill-up saved</string>
     <string name="car_toast_save_failed">Could not save. Try again on your phone.</string>
     <string name="car_toast_sent_to_phone">Sent to your phone</string>
-    <string name="car_toast_notifications_off">Turn on Sayyara notifications on your phone</string>
+    <string name="car_toast_notifications_off">Turn on SayyaraFuel notifications on your phone</string>
     <string name="car_toast_no_navigation">No navigation app available</string>
 
     <!-- Phone notifications -->

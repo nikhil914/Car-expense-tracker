@@ -1,9 +1,9 @@
 # First Google Play release
 
-- Package name: `ae.sayyara.app`. **It can never change after the first upload.** A different name would be a new app with a new listing, new installs and no reviews. Be sure before the first upload.
-- Version: 0.2.4, version code 11. Every upload needs a higher code.
+- Package name: `ae.redbrickdev.sayyara`. **It can never change after the first upload.** `ae.sayyara.app` was already taken on Google Play. A different name would be a new app with a new listing, new installs and no reviews. Be sure before the first upload.
+- Version: 0.2.5, version code 12. Every upload needs a higher code.
 - Texts: [listing.md](listing.md). Declarations: [app-content.md](app-content.md). Tester texts and production answers: [testing.md](testing.md). Images: [graphics/](graphics/).
-- Privacy policy: https://nikhil914.github.io/sayyara/privacy/
+- Privacy policy: https://nikhil914.github.io/sayyarafuel/privacy/
 
 ## Checked against Play rules on 24 December 2026
 
@@ -25,9 +25,9 @@ Sources: [target API](https://support.google.com/googleplay/android-developer/an
 
 ## Get the bundle
 
-Merge the pull request with **Create a merge commit**. The push to `main` publishes the GitHub release v0.2.4 and, if the Google Cloud variables are set, uploads the phone bundle to internal testing. Do not squash: the squash text can contain `[skip ci]` from an older commit, and GitHub then skips the release.
+Merge the pull request with **Create a merge commit**. The push to `main` publishes the GitHub release v0.2.5 and, if the Google Cloud variables are set, uploads the phone bundle to internal testing. Do not squash: the squash text can contain `[skip ci]` from an older commit, and GitHub then skips the release.
 
-To upload by hand, take `sayyara-phone-v0.2.4.aab` from the GitHub release. Never upload the automotive bundle: it has the same package name and version code.
+To upload by hand, take `sayyara-phone-v0.2.5.aab` from the GitHub release. Never upload the automotive bundle: it has the same package name and version code.
 
 ## Play Console steps
 
@@ -42,7 +42,7 @@ Follow [checklist.md](checklist.md). It has the exact text to paste at each step
 - **Fuel prices.** Bundled up to December 2026. Each new month needs an app update until there is a price server.
 - **Government information.** Play can ask about the fuel prices. The source link and the "does not represent any government entity" text answer it.
 - **Older phones.** The map library requires Vulkan, so Play hides the app from phones without it.
-- **Installs from GitHub.** The Play version has a different signature. Anyone with a GitHub install must back up, uninstall and install again.
+- **Installs from GitHub.** Versions up to 0.2.4 were called Sayyara and used the package `ae.sayyara.app`. Android treats 0.2.5 as a separate app, so anyone moving over must make a backup in the old app and restore it in the new one.
 
 ## Android Auto
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="aaos_app_name">سيّارة</string>
+    <string name="aaos_app_name">سيّارة فيول</string>
     <string name="aaos_action_allow">السماح</string>
     <string name="aaos_action_confirm">حفظ</string>
     <string name="aaos_action_detected">المكتشفة</string>
@@ -28,10 +28,10 @@
     <string name="aaos_notif_charge_kwh">تم اكتشاف شحن: ~%1$s ك.و.س. اضغط للمراجعة.</string>
     <string name="aaos_notif_charge_soc">تم اكتشاف شحن: %1$s%% ← %2$s%%. اضغط للمراجعة.</string>
     <string name="aaos_notif_fuel">تم اكتشاف تعبئة: ~%1$s لتر. اضغط للمراجعة.</string>
-    <string name="aaos_notif_title">سيّارة</string>
+    <string name="aaos_notif_title">سيّارة فيول</string>
     <string name="aaos_pending_empty">لا توجد تعبئات مكتشفة</string>
     <string name="aaos_pending_title">التعبئات المكتشفة</string>
-    <string name="aaos_permission_message">اسمح بالوصول إلى مستوى الوقود ليتمكن سيّارة من تسجيل التعبئات تلقائيًا.</string>
+    <string name="aaos_permission_message">اسمح بالوصول إلى مستوى الوقود ليتمكن سيّارة فيول من تسجيل التعبئات تلقائيًا.</string>
     <string name="aaos_permission_title">الاكتشاف التلقائي للتعبئة</string>
     <string name="aaos_price_per_litre">%1$s د.إ / لتر</string>
     <string name="aaos_price_provisional">مؤقت</string>
