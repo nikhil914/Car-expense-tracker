@@ -1,25 +1,28 @@
-12-24 09:47:44.260   934   934 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-24 09:48:25.622  3726  3726 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-24 09:48:25.632  3726  3726 I AndroidRuntime: Using default boot image
-12-24 09:48:25.632  3726  3726 I AndroidRuntime: Leaving lock profiling enabled
-12-24 09:48:26.034  3726  3726 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-24 09:50:26.014  3726  3726 I AndroidRuntime: VM exiting with result code 0.
-12-24 09:50:28.646  4706  4706 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-24 09:50:28.989  4706  4706 I AndroidRuntime: Using default boot image
-12-24 09:50:28.989  4706  4706 I AndroidRuntime: Leaving lock profiling enabled
-12-24 09:50:29.516  4706  4706 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-24 09:50:42.250  4716  4732 I SHOTS   : rotate before [123, 51440, Dec 24, 2026]
-12-24 09:50:45.486  4716  4732 I SHOTS   : rotate landscape [123]
-12-24 09:50:50.558  4716  4732 I SHOTS   : rotate back [123, 51440, Dec 24, 2026]
-12-24 09:51:09.013  4716  4732 I SHOTS   : back from Stats: home=true pkg=ae.sayyara.app
-12-24 09:51:13.838  4716  4732 I SHOTS   : back from Reminders: more=true
-12-24 09:51:16.114  4716  4732 I SHOTS   : back from More: home=true
-12-24 09:51:22.404  4716  4732 I SHOTS   : back from fill sheet pkg=ae.sayyara.app fields=0
-12-24 09:51:25.166  4716  4732 I SHOTS   : back from home pkg=com.google.android.apps.nexuslauncher
-12-24 09:51:31.213  4716  4732 I SHOTS   : two links [, A 12345, , Dec 24, 2026]
-12-24 09:51:32.700  4716  4732 I SHOTS   : after back []
-12-24 09:51:32.720  4716  4732 I SHOTS   : instances 1
-12-24 09:51:55.490  4716  4732 I SHOTS   : backdated [48227, Nov 10, 2026]
-12-24 09:51:57.619  3638  3638 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-24 09:51:58.249  1064  1064 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-24 09:52:56.942  4706  4706 I AndroidRuntime: VM exiting with result code 0.
+12-25 06:44:15.682   360   360 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-25 06:44:15.686   360   360 I AndroidRuntime: Using default boot image
+12-25 06:44:15.686   360   360 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:44:39.358   947   947 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 06:45:26.070  3611  3611 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:45:26.081  3611  3611 I AndroidRuntime: Using default boot image
+12-25 06:45:26.081  3611  3611 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:45:26.634  3611  3611 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-25 06:47:34.807  3611  3611 I AndroidRuntime: VM exiting with result code 0.
+12-25 06:47:38.185  4659  4659 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:47:38.201  4659  4659 I AndroidRuntime: Using default boot image
+12-25 06:47:38.201  4659  4659 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:47:38.397  4659  4659 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-25 06:47:51.574  4669  4685 I SHOTS   : rotate before [123, 51440, Dec 25, 2026]
+12-25 06:47:54.806  4669  4685 I SHOTS   : rotate landscape [123]
+12-25 06:47:59.864  4669  4685 I SHOTS   : rotate back [123, 51440, Dec 25, 2026]
+12-25 06:48:18.935  4669  4685 I SHOTS   : back from Stats: home=true pkg=ae.redbrickdev.sayyara
+12-25 06:48:23.732  4669  4685 I SHOTS   : back from Reminders: more=true
+12-25 06:48:26.004  4669  4685 I SHOTS   : back from More: home=true
+12-25 06:48:32.151  4669  4685 I SHOTS   : back from fill sheet pkg=ae.redbrickdev.sayyara fields=0
+12-25 06:48:34.889  4669  4685 I SHOTS   : back from home pkg=com.google.android.apps.nexuslauncher
+12-25 06:48:41.133  4669  4685 I SHOTS   : two links [, A 12345, , Dec 25, 2026]
+12-25 06:48:42.634  4669  4685 I SHOTS   : after back []
+12-25 06:48:42.656  4669  4685 I SHOTS   : instances 1
+12-25 06:48:45.038  4669  4685 I SHOTS   : shortcuts [            activity=ComponentInfo{ae.redbrickdev.sayyara/ae.sayyara.app.MainActivity},             intents=[Intent { act=android.intent.action.VIEW dat=sayyara://route/... flg=0x1000c000 cmp=ae.redbrickdev.sayyara/ae.sayyara.app.MainActivity }/null],             activity=ComponentInfo{ae.redbrickdev.sayyara/ae.sayyara.app.MainActivity}]
+12-25 06:49:14.632  4669  4685 I SHOTS   : backdated [48179, Nov 10, 2026]
+12-25 06:49:17.207  1095  1095 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 06:50:16.849  4659  4659 I AndroidRuntime: VM exiting with result code 0.
