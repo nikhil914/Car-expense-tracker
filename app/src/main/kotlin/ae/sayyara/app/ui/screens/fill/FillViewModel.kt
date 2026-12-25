@@ -7,7 +7,9 @@ import ae.sayyara.app.ui.common.selectedVehicleData
 import ae.sayyara.app.ui.format.parseDecimal
 import ae.sayyara.app.ui.format.toInputText
 import ae.sayyara.app.ui.navigation.FillDraft
+import ae.sayyara.core.consumption.FillFeedback
 import ae.sayyara.core.consumption.FillValidation
+import ae.sayyara.core.consumption.OdometerEstimate
 import ae.sayyara.core.consumption.ValidationWarning
 import ae.sayyara.core.model.EnergyEvent
 import ae.sayyara.core.model.EnergyStore
@@ -19,6 +21,8 @@ import ae.sayyara.core.model.PriceSource
 import ae.sayyara.core.model.YearMonth
 import ae.sayyara.core.ocr.ReceiptFields
 import ae.sayyara.core.ocr.ReceiptParser
+import ae.sayyara.core.uae.FuelPriceBook
+import ae.sayyara.core.uae.QuoteStatus
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlin.math.roundToLong
@@ -30,7 +34,10 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.atTime
+import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
 
 enum class AmountMode { LITRES, AED }
@@ -46,6 +53,7 @@ data class FillUiState(
     val isElectric: Boolean = false,
     val fromCar: Boolean = false,
     val timestamp: Instant = Clock.System.now(),
+    val date: LocalDate? = null,
     val odometerText: String = "",
     val odometerEstimated: Boolean = false,
     val lastOdometerKm: Double? = null,
@@ -54,8 +62,12 @@ data class FillUiState(
     val totalText: String = "",
     val unitPriceText: String = "",
     val priceSource: PriceSource = PriceSource.OFFICIAL_MONTH,
+    /** Announced price for the month of the fill; null while that month is not announced. */
     val officialPrice: Double? = null,
     val priceMonth: YearMonth? = null,
+    /** Latest known price standing in for an unannounced month, and the month it belongs to. */
+    val provisionalPrice: Double? = null,
+    val provisionalMonth: YearMonth? = null,
     val grades: List<FuelGrade> = emptyList(),
     val grade: FuelGrade = FuelGrade.SPECIAL_95,
     val isFull: Boolean = true,
@@ -68,10 +80,15 @@ data class FillUiState(
     val suggestPartial: Boolean = false,
     val scanFailed: Boolean = false,
     val saving: Boolean = false,
+    val feedback: FillFeedback? = null,
     val done: Boolean = false,
 ) {
     val odometer: Double? get() = parseDecimal(odometerText)
     val unitPrice: Double? get() = parseDecimal(unitPriceText)?.takeIf { it > 0 }
+
+    /** The price is the untouched stand-in for a month that is not announced yet. */
+    val usesProvisionalPrice: Boolean
+        get() = priceSource == PriceSource.USER && provisionalPrice != null && unitPrice == provisionalPrice
 
     /** Litres (or kWh): typed, or derived from the AED total. */
     val amount: Double?
@@ -97,6 +114,8 @@ data class FillUiState(
 
     val canSave: Boolean get() = !saving && !noVehicle && odometer != null && amount != null
 }
+
+private val UaeZone = TimeZone.of("Asia/Dubai")
 
 class FillViewModel(
     private val container: AppContainer,
@@ -132,7 +151,7 @@ class FillViewModel(
         val now = Clock.System.now()
         val timestamp = orig?.timestamp ?: now
         val month = monthOf(timestamp)
-        val official = if (electric) null else officialPrice(month, grade)
+        val price = if (electric) MonthPrice() else priceFor(month, grade)
 
         if (orig != null) {
             _state.value = FillUiState(
@@ -141,14 +160,16 @@ class FillViewModel(
                 isEdit = true,
                 isElectric = electric,
                 timestamp = orig.timestamp,
+                date = dateOf(orig.timestamp),
                 odometerText = orig.odometerKm.toInputText(1),
-                lastOdometerKm = d.events.filter { it.id != orig.id && it.timestamp < orig.timestamp }
-                    .maxOfOrNull { it.odometerKm },
+                lastOdometerKm = lastOdometerBefore(orig.timestamp),
                 amountMode = AmountMode.LITRES,
                 litresText = orig.amount.toInputText(2),
-                unitPriceText = (orig.unitPriceAed ?: official)?.toInputText(2) ?: "",
+                unitPriceText = (orig.unitPriceAed ?: price.official)?.toInputText(2) ?: "",
                 priceSource = orig.priceSource,
-                officialPrice = official,
+                officialPrice = price.official,
+                provisionalPrice = price.provisional,
+                provisionalMonth = price.provisionalMonth,
                 priceMonth = month,
                 grades = grades,
                 grade = orig.grade,
@@ -160,18 +181,8 @@ class FillViewModel(
                 stationBrand = orig.stationName,
             )
         } else {
-            val last = d.lastOdometerKm()
-            val (odoText, estimated) = when {
-                draft?.odometerKm != null -> draft.odometerKm.toInputText(0) to false
-                last != null -> {
-                    val perDay = d.kmPerDay()
-                    val lastAt = d.events.maxByOrNull { it.timestamp }?.timestamp
-                    val days = lastAt?.let { (now - it).inWholeHours / 24.0 } ?: 0.0
-                    val est = if (perDay != null && days > 0.5) last + perDay * days else last
-                    est.roundToLong().toDouble().toInputText(0) to true
-                }
-                else -> "" to false
-            }
+            val draftOdometer = draft?.odometerKm?.toInputText(0)
+            val odoText = draftOdometer ?: estimateOdometer(now)
             val levelBefore = draft?.levelBefore
             val levelAfter = draft?.levelAfter
             _state.value = FillUiState(
@@ -180,13 +191,16 @@ class FillViewModel(
                 isElectric = electric,
                 fromCar = draft?.fromCar == true,
                 timestamp = now,
+                date = dateOf(now),
                 odometerText = odoText,
-                odometerEstimated = estimated,
-                lastOdometerKm = last,
+                odometerEstimated = draftOdometer == null && odoText.isNotEmpty(),
+                lastOdometerKm = lastOdometerBefore(now),
                 litresText = draft?.litres?.toInputText(2) ?: "",
-                unitPriceText = official?.toInputText(2) ?: "",
-                priceSource = if (official != null) PriceSource.OFFICIAL_MONTH else PriceSource.USER,
-                officialPrice = official,
+                unitPriceText = price.prefill?.toInputText(2) ?: "",
+                priceSource = if (price.official != null) PriceSource.OFFICIAL_MONTH else PriceSource.USER,
+                officialPrice = price.official,
+                provisionalPrice = price.provisional,
+                provisionalMonth = price.provisionalMonth,
                 priceMonth = month,
                 grades = grades,
                 grade = grade,
@@ -199,13 +213,84 @@ class FillViewModel(
         revalidate()
     }
 
-    private suspend fun officialPrice(month: YearMonth, grade: FuelGrade): Double? =
-        runCatching {
-            (container.fuelPrices.priceFor(month, grade) ?: container.fuelPrices.latest(grade))?.aedPerLitre
-        }.getOrNull()
+    /** What is known about one month's price: the announced one, or the latest price standing in for it. */
+    private data class MonthPrice(
+        val official: Double? = null,
+        val provisional: Double? = null,
+        val provisionalMonth: YearMonth? = null,
+    ) {
+        val prefill: Double? get() = official ?: provisional
+    }
 
-    private fun monthOf(instant: Instant): YearMonth =
-        YearMonth.of(instant.toLocalDateTime(TimeZone.currentSystemDefault()).date)
+    private suspend fun priceFor(month: YearMonth, grade: FuelGrade): MonthPrice = runCatching {
+        val book = FuelPriceBook(container.fuelPrices.observeAll().first())
+        val quote = book.quote(month, grade) ?: return@runCatching MonthPrice()
+        if (quote.status == QuoteStatus.FINAL) {
+            MonthPrice(official = quote.aedPerLitre)
+        } else {
+            MonthPrice(provisional = quote.aedPerLitre, provisionalMonth = book.history(grade).last { it.month <= month }.month)
+        }
+    }.getOrDefault(MonthPrice())
+
+    private fun dateOf(instant: Instant): LocalDate = instant.toLocalDateTime(UaeZone).date
+
+    private fun monthOf(instant: Instant): YearMonth = YearMonth.of(dateOf(instant))
+
+    private fun lastOdometerBefore(at: Instant): Double? {
+        val d = data ?: return null
+        val fills = d.events.filter { it.id != original?.id && it.timestamp < at }.map { it.odometerKm }
+        val costs = d.expenses.filter { it.timestamp < at }.mapNotNull { it.odometerKm }
+        return (fills + costs).maxOrNull()
+    }
+
+    private fun estimateOdometer(at: Instant): String =
+        OdometerEstimate.at(at, data?.events.orEmpty(), lastOdometerBefore(at))
+            ?.roundToLong()?.toDouble()?.toInputText(0).orEmpty()
+
+    override fun onDate(date: LocalDate?) {
+        val now = Clock.System.now()
+        val day = (date ?: return).coerceAtMost(dateOf(now))
+        val originalAt = original?.timestamp
+        val at = when (day) {
+            originalAt?.let(::dateOf) -> originalAt
+            dateOf(now) -> now
+            else -> day.atTime(12, 0).toInstant(UaeZone)
+        } ?: return
+        edit { s ->
+            val moved = s.copy(timestamp = at, date = day, priceMonth = YearMonth.of(day), lastOdometerKm = lastOdometerBefore(at))
+            if (!s.isEdit && (s.odometerEstimated || s.odometerText.isBlank())) {
+                val estimate = estimateOdometer(at)
+                moved.copy(odometerText = estimate, odometerEstimated = estimate.isNotEmpty())
+            } else {
+                moved
+            }
+        }
+        refreshPrice()
+    }
+
+    /** Loads the price for the chosen month and grade; replaces the unit price unless the user or a receipt set it. */
+    private fun refreshPrice() {
+        val asked = _state.value
+        if (asked.isElectric) return
+        val month = asked.priceMonth ?: monthOf(asked.timestamp)
+        viewModelScope.launch {
+            val price = priceFor(month, asked.grade)
+            edit { cur ->
+                if (cur.priceMonth != asked.priceMonth || cur.grade != asked.grade) return@edit cur
+                val replace = cur.priceSource == PriceSource.OFFICIAL_MONTH || cur.unitPriceText.isBlank() || cur.usesProvisionalPrice
+                val next = cur.copy(
+                    officialPrice = price.official,
+                    provisionalPrice = price.provisional,
+                    provisionalMonth = price.provisionalMonth,
+                )
+                if (!replace) return@edit next
+                next.copy(
+                    unitPriceText = price.prefill?.toInputText(2).orEmpty(),
+                    priceSource = if (price.official != null) PriceSource.OFFICIAL_MONTH else PriceSource.USER,
+                )
+            }
+        }
+    }
 
     override fun onOdometer(text: String) = edit { it.copy(odometerText = text, odometerEstimated = false) }
 
@@ -235,20 +320,8 @@ class FillViewModel(
     }
 
     override fun onGrade(grade: FuelGrade) {
-        val s = _state.value
         edit { it.copy(grade = grade) }
-        viewModelScope.launch {
-            val month = s.priceMonth ?: monthOf(s.timestamp)
-            val official = if (s.isElectric) null else officialPrice(month, grade)
-            edit { cur ->
-                val replacePrice = cur.priceSource == PriceSource.OFFICIAL_MONTH || cur.unitPriceText.isBlank()
-                cur.copy(
-                    officialPrice = official,
-                    unitPriceText = if (replacePrice && official != null) official.toInputText(2) else cur.unitPriceText,
-                    priceSource = if (replacePrice && official != null) PriceSource.OFFICIAL_MONTH else cur.priceSource,
-                )
-            }
-        }
+        refreshPrice()
     }
 
     override fun onFull(full: Boolean) = edit { it.copy(isFull = full) }
@@ -323,6 +396,7 @@ class FillViewModel(
         val before = if (s.showLevels) s.levelBefore.toDouble() else null
         val after = if (s.showLevels) s.levelAfter.toDouble() else null
         return base.copy(
+            timestamp = s.timestamp,
             odometerKm = odo,
             amount = amount,
             unitPriceAed = s.unitPrice,
@@ -378,7 +452,13 @@ class FillViewModel(
                 )
             }
             container.events.upsert(event)
-            _state.update { it.copy(saving = false, done = true) }
+            // An untouched estimate is a guess, so an economy result based on it would mislead.
+            val feedback = if (s.isEdit || s.odometerEstimated) {
+                FillFeedback.Saved
+            } else {
+                runCatching { FillFeedback.of(event.id, d.eventsFor(store) + event, store) }.getOrDefault(FillFeedback.Saved)
+            }
+            _state.update { it.copy(saving = false, feedback = feedback, done = true) }
         }
     }
 

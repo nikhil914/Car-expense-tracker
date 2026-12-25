@@ -24,6 +24,7 @@ import ae.sayyara.app.ui.settings.ThemeMode
 import ae.sayyara.app.ui.theme.ChipShape
 import ae.sayyara.app.ui.theme.SayyaraTheme
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -32,6 +33,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material.icons.filled.DirectionsCar
 import androidx.compose.material.icons.filled.ElectricCar
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Alignment
@@ -62,7 +65,11 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
@@ -120,7 +127,7 @@ fun VehiclesContent(
             if (list.isNotEmpty()) {
                 ExtendedFloatingActionButton(
                     onClick = { onEdit(null) },
-                    icon = { Icon(Icons.Filled.Add, contentDescription = null) },
+                    icon = { Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.vehicle_add)) },
                     text = { Text(stringResource(R.string.vehicle_add)) },
                     containerColor = MaterialTheme.colorScheme.primary,
                     contentColor = MaterialTheme.colorScheme.onPrimary,
@@ -198,13 +205,14 @@ data class VehicleForm(
     val plate: String = "",
     val emirate: Emirate = Emirate.DUBAI,
     val grade: FuelGrade = FuelGrade.SPECIAL_95,
-    val tankText: String = "60",
+    /** Blank when unknown: a wrong size would trigger false fill-up warnings. */
+    val tankText: String = "",
     val hasBattery: Boolean = false,
     val batteryText: String = "",
     val saved: Boolean = false,
 ) {
     val isEv get() = grade == FuelGrade.ELECTRIC
-    val valid get() = name.isNotBlank() && (isEv || parseDecimal(tankText)?.let { it > 0 } == true)
+    val valid get() = name.isNotBlank() && (isEv || tankText.isBlank() || parseDecimal(tankText)?.let { it > 0 } == true)
 }
 
 class VehicleEditViewModel(private val c: AppContainer, private val vehicleId: String?) : ViewModel(), VehicleEditActions {
@@ -266,24 +274,70 @@ class VehicleEditViewModel(private val c: AppContainer, private val vehicleId: S
     }
 }
 
-/** Shared vehicle form; also used by onboarding. */
+/** First-run form: name and fuel, with everything else folded away. */
+@Composable
+fun VehicleQuickFields(f: VehicleForm, update: ((VehicleForm) -> VehicleForm) -> Unit) {
+    var more by rememberSaveable { mutableStateOf(false) }
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        NameField(f, update)
+        FuelChoice(f, update)
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(MaterialTheme.shapes.medium).clickable { more = !more }.padding(vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(stringResource(R.string.vehicle_more_optional), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+            Icon(if (more) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, contentDescription = null)
+        }
+        if (more) {
+            IdentityFields(f, update)
+            CapacityFields(f, update)
+        }
+    }
+}
+
+/** Full vehicle form. */
 @Composable
 fun VehicleFormFields(f: VehicleForm, update: ((VehicleForm) -> VehicleForm) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        TextInput(f.name, { v -> update { it.copy(name = v) } }, stringResource(R.string.vehicle_name))
+        NameField(f, update)
+        IdentityFields(f, update)
+        FuelChoice(f, update)
+        CapacityFields(f, update)
+    }
+}
+
+@Composable
+private fun NameField(f: VehicleForm, update: ((VehicleForm) -> VehicleForm) -> Unit) =
+    TextInput(f.name, { v -> update { it.copy(name = v) } }, stringResource(R.string.vehicle_name))
+
+@Composable
+private fun IdentityFields(f: VehicleForm, update: ((VehicleForm) -> VehicleForm) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         TextInput(f.make, { v -> update { it.copy(make = v) } }, stringResource(R.string.vehicle_make))
         TextInput(f.model, { v -> update { it.copy(model = v) } }, stringResource(R.string.vehicle_model))
         NumberField(f.year, { v -> update { it.copy(year = v) } }, stringResource(R.string.vehicle_year), decimal = false)
         TextInput(f.plate, { v -> update { it.copy(plate = v) } }, stringResource(R.string.vehicle_plate))
         Overline(stringResource(R.string.vehicle_emirate))
         ChoiceChips(Emirate.entries, f.emirate, { e -> update { it.copy(emirate = e) } }, { stringResource(it.labelRes()) })
+    }
+}
+
+@Composable
+private fun FuelChoice(f: VehicleForm, update: ((VehicleForm) -> VehicleForm) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Overline(stringResource(R.string.vehicle_grade))
         ChoiceChips(
             listOf(FuelGrade.SUPER_98, FuelGrade.SPECIAL_95, FuelGrade.E_PLUS_91, FuelGrade.DIESEL, FuelGrade.ELECTRIC),
             f.grade, { g -> update { it.copy(grade = g) } }, { stringResource(it.labelRes()) },
         )
+    }
+}
+
+@Composable
+private fun CapacityFields(f: VehicleForm, update: ((VehicleForm) -> VehicleForm) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (!f.isEv) {
-            NumberField(f.tankText, { v -> update { it.copy(tankText = v) } }, stringResource(R.string.vehicle_tank), suffix = stringResource(R.string.unit_litre))
+            NumberField(f.tankText, { v -> update { it.copy(tankText = v) } }, stringResource(R.string.vehicle_tank), supportingText = stringResource(R.string.vehicle_tank_hint), suffix = stringResource(R.string.unit_litre))
             SwitchRow(stringResource(R.string.vehicle_phev), f.hasBattery, { v -> update { it.copy(hasBattery = v) } })
         }
         if (f.isEv || f.hasBattery) {

@@ -1,6 +1,8 @@
 package ae.sayyara.app.ui.navigation
 
 import ae.sayyara.app.R
+import ae.sayyara.app.ui.LocalAppDeps
+import ae.sayyara.app.ui.common.UpdatePrompt
 import ae.sayyara.app.ui.screens.home.HomeScreen
 import ae.sayyara.app.ui.screens.backup.BackupScreen
 import ae.sayyara.app.ui.screens.fill.AddFillUpSheet
@@ -30,16 +32,20 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
@@ -48,6 +54,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import kotlin.reflect.KClass
+import kotlinx.coroutines.launch
 
 private data class Tab(val route: Any, val cls: KClass<*>, val icon: ImageVector, val label: Int)
 
@@ -67,22 +74,34 @@ fun AppNavHost(onboardingDone: Boolean, pendingLink: DeepLinkAction?, onLinkHand
     val nav = rememberNavController()
     var fill by remember { mutableStateOf<FillSheetRequest?>(null) }
     var expense by remember { mutableStateOf<ExpenseSheetRequest?>(null) }
+    val snackbar = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    val showSaved: (String) -> Unit = { message ->
+        snackbar.currentSnackbarData?.dismiss()
+        scope.launch { snackbar.showSnackbar(message) }
+    }
     val entry by nav.currentBackStackEntryAsState()
     val dest = entry?.destination
     val showBar = tabs.any { t -> dest?.hasRoute(t.cls) == true }
 
     LaunchedEffect(pendingLink) {
-        when (val l = pendingLink ?: return@LaunchedEffect) {
-            is DeepLinkAction.AddFill -> fill = FillSheetRequest(draft = l.draft)
+        val link = pendingLink ?: return@LaunchedEffect
+        // One sheet at a time: a link replaces a sheet of another kind that is still open.
+        if (link !is DeepLinkAction.AddFill) fill = null
+        if (link !is DeepLinkAction.AddExpense) expense = null
+        when (link) {
+            is DeepLinkAction.AddFill -> fill = FillSheetRequest(draft = link.draft)
             DeepLinkAction.Dashboard -> nav.navigate(DashboardRoute) { launchSingleTop = true }
-            is DeepLinkAction.AddExpense -> expense = ExpenseSheetRequest(category = l.category)
-            is DeepLinkAction.Import -> nav.navigate(ImportRoute(l.uri?.toString()))
+            is DeepLinkAction.AddExpense -> expense = ExpenseSheetRequest(category = link.category)
+            is DeepLinkAction.Import -> nav.navigate(ImportRoute(link.uri?.toString()))
             DeepLinkAction.Route -> nav.navigate(RouteCostRoute)
         }
         onLinkHandled()
     }
 
-    Scaffold(bottomBar = {
+    // Home's floating button sits in the same corner; keep the message above it.
+    val snackbarLift = if (dest?.hasRoute(DashboardRoute::class) == true) 80.dp else 0.dp
+    Scaffold(snackbarHost = { SnackbarHost(snackbar, Modifier.padding(bottom = snackbarLift)) }, bottomBar = {
         if (showBar) NavigationBar {
             tabs.forEach { t ->
                 NavigationBarItem(
@@ -109,6 +128,7 @@ fun AppNavHost(onboardingDone: Boolean, pendingLink: DeepLinkAction?, onLinkHand
             composable<DashboardRoute> {
                 HomeScreen(
                     onAddFill = { fill = FillSheetRequest() },
+                    onAddCost = { expense = ExpenseSheetRequest(category = it) },
                     onAddVehicle = { nav.navigate(VehicleEditRoute()) },
                     onOpenReminders = { nav.navigate(RemindersRoute) },
                     onMulkiyaWizard = { nav.navigate(MulkiyaWizardRoute) },
@@ -153,6 +173,9 @@ fun AppNavHost(onboardingDone: Boolean, pendingLink: DeepLinkAction?, onLinkHand
         }
     }
 
-    fill?.let { req -> AddFillUpSheet(req, onDismiss = { fill = null }) }
-    expense?.let { req -> AddExpenseSheet(req, onDismiss = { expense = null }) }
+    fill?.let { req -> AddFillUpSheet(req, onDismiss = { fill = null }, onSaved = showSaved) }
+    expense?.let { req -> AddExpenseSheet(req, onDismiss = { expense = null }, onSaved = showSaved) }
+
+    val homeIdle = dest?.hasRoute(DashboardRoute::class) == true && fill == null && expense == null && pendingLink == null
+    if (homeIdle) UpdatePrompt(LocalAppDeps.current.updater)
 }

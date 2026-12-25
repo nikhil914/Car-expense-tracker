@@ -230,6 +230,11 @@ private fun EstimateCard(e: RouteCostEstimate, grade: FuelGrade, fmt: UiFormatte
                 Text(fmt.aed(t.aed), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
             }
         }
+        Text(
+            stringResource(R.string.route_tolls_note),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
         if (e.parkingAed > 0) {
             CategoryIconPill(ExpenseCategoryKey.PARKING, Modifier.fillMaxWidth(), amount = fmt.aed(e.parkingAed), label = stringResource(R.string.route_parking))
         }

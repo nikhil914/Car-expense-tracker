@@ -6,7 +6,7 @@ import ae.sayyara.app.ui.appViewModel
 import ae.sayyara.app.ui.components.ChoiceChips
 import ae.sayyara.app.ui.components.SwitchRow
 import ae.sayyara.app.ui.screens.vehicles.VehicleEditViewModel
-import ae.sayyara.app.ui.screens.vehicles.VehicleFormFields
+import ae.sayyara.app.ui.screens.vehicles.VehicleQuickFields
 import ae.sayyara.app.ui.settings.AppLanguage
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -57,7 +57,7 @@ fun OnboardingScreen(onFinished: () -> Unit, onImport: () -> Unit) {
                 }
             } else {
                 Text(stringResource(R.string.onboarding_vehicle), style = MaterialTheme.typography.titleMedium)
-                VehicleFormFields(form, vm::update)
+                VehicleQuickFields(form, vm::update)
                 Button(onClick = vm::save, enabled = form.valid, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.action_save)) }
                 OutlinedButton(onClick = { deps.settings.update { it.copy(onboardingDone = true) }; onImport() }, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.onboarding_import))

@@ -76,10 +76,14 @@
 
     <!-- App updates -->
     <string name="update_available_title">يتوفر تحديث</string>
-    <string name="update_available_body">الإصدار %1$s من سيّارة جاهز للتنزيل.</string>
+    <string name="update_available_body">يتوفر إصدار جديد من سيّارة. يتم تنزيله في الخلفية أثناء استخدامك للتطبيق.</string>
     <string name="update_ready_title">تم تنزيل التحديث</string>
     <string name="update_ready_body">أعد تشغيل سيّارة لإكمال تثبيت التحديث.</string>
+    <string name="update_failed_title">لم يكتمل التحديث</string>
+    <string name="update_failed_body">تحقّق من اتصالك بالإنترنت ثم حاول مرة أخرى.</string>
+    <string name="update_retry">حاول مرة أخرى</string>
     <string name="update_action">تحديث</string>
-    <string name="update_restart">إعادة التشغيل</string>
+    <string name="update_restart">إعادة التشغيل للتحديث</string>
     <string name="update_later">لاحقًا</string>
+    <string name="widget_price_label_old">خصوصي 95، سعر %1$s</string>
 </resources>

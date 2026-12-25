@@ -39,6 +39,7 @@ import ae.sayyara.core.uae.PriceQuote
 import ae.sayyara.core.uae.QuoteStatus
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -55,6 +56,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
@@ -70,6 +72,7 @@ import androidx.compose.material.icons.filled.DirectionsCar
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material3.AssistChip
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
@@ -109,6 +112,7 @@ import kotlinx.datetime.LocalDate
 @Composable
 fun HomeScreen(
     onAddFill: () -> Unit,
+    onAddCost: (ExpenseCategoryKey) -> Unit,
     onAddVehicle: () -> Unit,
     onOpenReminders: () -> Unit,
     onMulkiyaWizard: () -> Unit,
@@ -116,7 +120,7 @@ fun HomeScreen(
 ) {
     val vm = appViewModel { HomeViewModel(it.container, it.settings) }
     val state by vm.state.collectAsStateWithLifecycle()
-    HomeContent(state, vm::selectVehicle, onAddFill, onAddVehicle, onOpenReminders, onMulkiyaWizard, onOpenStats)
+    HomeContent(state, vm::selectVehicle, onAddFill, onAddCost, onAddVehicle, onOpenReminders, onMulkiyaWizard, onOpenStats)
 }
 
 /** Stateless dashboard; previewable. */
@@ -125,6 +129,7 @@ fun HomeContent(
     state: HomeUiState,
     onSelectVehicle: (String) -> Unit,
     onAddFill: () -> Unit,
+    onAddCost: (ExpenseCategoryKey) -> Unit,
     onAddVehicle: () -> Unit,
     onOpenReminders: () -> Unit,
     onMulkiyaWizard: () -> Unit,
@@ -143,7 +148,7 @@ fun HomeContent(
             if (state.vehicle != null) {
                 ExtendedFloatingActionButton(
                     onClick = onAddFill,
-                    icon = { Icon(Icons.Filled.Add, contentDescription = null) },
+                    icon = { Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.dashboard_add_fill)) },
                     text = { Text(stringResource(R.string.dashboard_add_fill)) },
                     containerColor = MaterialTheme.colorScheme.primary,
                     contentColor = MaterialTheme.colorScheme.onPrimary,
@@ -169,6 +174,7 @@ fun HomeContent(
                 verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
                 item { EconomyHeroCard(state, fmt, onOpenStats) }
+                item { QuickCostRow(state.vehicle.emirate, onAddCost) }
                 item { MonthSpendCard(state, fmt) }
                 item { PriceTickerCard(state, fmt) }
                 item { RemindersCard(state, fmt, onOpenReminders, onMulkiyaWizard) }
@@ -215,8 +221,9 @@ private fun VehiclePill(state: HomeUiState, onSelect: (String) -> Unit) {
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false),
                 )
-                val plate = listOfNotNull(v?.emirate?.code(), v?.plate).joinToString(" ")
-                if (plate.isNotBlank()) {
+                val number = v?.plate
+                if (!number.isNullOrBlank()) {
+                    val plate = listOfNotNull(v?.emirate?.code(), number).joinToString(" ")
                     Text(
                         plate,
                         style = MaterialTheme.typography.labelMedium,
@@ -323,6 +330,29 @@ private fun HeroFigure(
         val text = if (per100km == null || per100km <= 0.0) stringResource(R.string.value_missing)
         else fmt.number(economyValue(per100km, unit), 1)
         TabularMetricText(text, size = MetricSize.Hero, horizontalAlignment = if (alignEnd) Alignment.End else Alignment.Start)
+    }
+}
+
+// ---------------------------------------------------------------- quick costs
+
+/** One tap to the cost form for the everyday costs; the local toll comes first. */
+@Composable
+private fun QuickCostRow(emirate: Emirate?, onAddCost: (ExpenseCategoryKey) -> Unit) {
+    val tolls = listOf(ExpenseCategoryKey.SALIK, ExpenseCategoryKey.PARKING, ExpenseCategoryKey.DARB)
+    val categories = (if (emirate == Emirate.ABU_DHABI) tolls.reversed() else tolls) +
+        listOf(ExpenseCategoryKey.FINE, ExpenseCategoryKey.WASH, ExpenseCategoryKey.OTHER)
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Overline(stringResource(R.string.dashboard_add_cost), Modifier.padding(horizontal = 4.dp))
+        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            categories.forEach { c ->
+                AssistChip(
+                    onClick = { onAddCost(c) },
+                    label = { Text(stringResource(c.labelRes())) },
+                    leadingIcon = { CategoryIcon(c, size = 24.dp) },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                )
+            }
+        }
     }
 }
 
@@ -554,7 +584,7 @@ fun dueText(item: ReminderDue, fmt: UiFormatter): String {
 @Composable
 private fun HomePreview(dark: Boolean) {
     SayyaraTheme(themeMode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT) {
-        HomeContent(HomePreviewData.state(), {}, {}, {}, {}, {}, {})
+        HomeContent(HomePreviewData.state(), {}, {}, {}, {}, {}, {}, {})
     }
 }
 

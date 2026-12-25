@@ -12,14 +12,14 @@ android {
         applicationId = "ae.sayyara.app"
         minSdk = 26
         targetSdk = 37
-        versionCode = 8
-        versionName = "0.2.1"
+        versionCode = 11
+        versionName = "0.2.4"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true; buildConfig = true }
     signingConfigs {
         // Release key from CI secrets (base64 keystore decoded to SAYYARA_KEYSTORE_FILE).
-        // Without it, release builds fall back to the debug key: fine for sideloading, not for Play.
+        // Without it, release builds stay unsigned.
         val ks = System.getenv("SAYYARA_KEYSTORE_FILE")
         if (ks != null && file(ks).exists()) {
             create("release") {
@@ -33,7 +33,7 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("release")
         }
     }
     compileOptions {
@@ -93,5 +93,7 @@ dependencies {
     implementation("com.google.android.play:app-update:2.1.0") // in-app update prompt for Play installs
     implementation("org.maplibre.gl:android-sdk:13.8.0") // trip map, OpenFreeMap tiles (no API key)
 
-    testImplementation(kotlin("test"))
+    testImplementation(kotlin("test-junit"))
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.18.1")
 }
