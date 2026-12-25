@@ -102,7 +102,7 @@ https://nikhil914.github.io/sayyarafuel/privacy/
 | Feature graphic | `graphics/feature-graphic-1024x500.png` |
 | Phone screenshots, in this order | `graphics/screenshots/01-*.png` to `08-*.png` |
 
-The screenshots were captured from version 0.2.5 on an Android 15 emulator with made-up sample data.
+The screenshots were captured from version 0.2.4, which has the same screens, on an Android 15 emulator with made-up sample data.
 
 ## Left out on purpose
 
