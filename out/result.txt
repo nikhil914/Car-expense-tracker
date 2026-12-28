@@ -2,35 +2,38 @@ install debug Performing Streamed Install
 Success
 ae.sayyara.app.StoreScreenshots:.
 
-Time: 3.702
+Time: 3.56
 
 OK (1 test)
 update to release Performing Streamed Install
 Success
 debuggable: False
-home: FAIL not found: Stats; saw Pixel Launcher isn't responding | Close app | Wait
-history: FAIL not found: History; saw Pixel Launcher isn't responding | Close app | Wait
-stats: FAIL not found: Stats; saw Pixel Launcher isn't responding | Close app | Wait
-reminders: FAIL not found: More; saw Pixel Launcher isn't responding | Close app | Wait
-save_fill: FAIL list index out of range
-save_cost: FAIL list index out of range
-trip: FAIL list index out of range
-backup: FAIL not found: More; saw Pixel Launcher isn't responding | Close app | Wait
-receipt: FAIL not found: Scan receipt; saw Pixel Launcher isn't responding | Close app | Wait
-  12-28 04:44:57.370  1571  1838 W io.grpc.a.d: java.lang.NoSuchMethodException: com.google.i.a.l.getScopes []
+home: ok
+history: ok
+stats: ok
+reminders: ok
+save_fill: ok
+save_cost: ok
+  trip 1 | 10 | 24.48700 | 25.19720 | 54.35600 | 55.27440 | 8.4 | CAR | Consumption | DEPARTURE | Dec 28, 2026 | Departure date | Departure hour (0–23) | Diesel | E-Plus 91 | Estimate cost | From latitude | From longitude | From your logged average | L/100 km | Parking | Passengers | Round trip | Special 95 | Super 98 | Swap | TRIP | To latitude | To longitude | Trip cost (UAE)
+trip: FAIL no estimate
+backup: ok
+  fields ['42.5', '51420', 'Dec 28, 2026']
+receipt: ok
+  12-28 05:03:05.332  1622  1855 W io.grpc.a.d: java.lang.NoSuchMethodException: com.google.i.a.l.getScopes []
 startup_log: ok
-  job 0: Running job [FORCED]
-  job 1: Running job [FORCED]
-  job 2: Running job [FORCED]
-  job 3: Running job [FORCED]
-  job 0: 
-  job 1: 
-  job 2: 
-  job 3: 
-  yara.app.platform.ReminderWorker because it is being executed before schedule. || 12-28 04:47:47.376  4138  4155 D WM-SystemJobScheduler: Scheduling work ID 1e83e3fe-9deb-4200-81e7-ad3aa68fbd8a (ae.sayyara.app.platform.ReminderWorker), Job ID 2 || 12-28 04:47:47.385  4138  4161 D WM-WorkerWrapper: Delaying execution for ae.sayyara.app.platform.ReminderWorker because it is being executed before schedule. || 12-28 04:47:47.387  4138  4161 D WM-SystemJobScheduler: Scheduling work ID 1e83e3fe-9deb-4200-81e7-ad3aa68fbd8a (ae.sayyara.app.platform.ReminderWorker), Job ID 3 || 12-28 04:47:47.396  4138  4159 D WM-WorkerWrapper: Delaying execution for ae.sayyara.app.platform.ReminderWorker because it is being executed before schedule. || 12-28 04:47:47.399  4138  4159 D WM-SystemJobScheduler: Scheduling work ID 1e83e3fe-9deb-4200-81e7-ad3aa68fbd8a (ae.sayyara.app.platform.ReminderWorker), Job ID 4
-worker: FAIL reminder worker did not succeed
   widget ['[33] provider ProviderId{user:0, app:10209, cmp:ComponentInfo{ae.sayyara.app/ae.sayyara.app.platform.widget.DashboardWidgetReceiver}}']
 tile_widget: ok
 arabic: ok
 fresh: ok
-failed steps: 10
+  root restarting adbd as root
+  job 0: Running job [FORCED]
+  job 1: 
+  job 2: 
+  job 3: 
+  job 0: 
+  job 1: 
+  job 2: 
+  job 3: 
+  12-30 05:07:56.029  6482  6482 D WM-WorkerWrapper: Starting work for ae.sayyara.app.platform.ReminderWorker || 12-30 05:07:56.032  6482  6509 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=0e38af28-3b8f-4faa-880f-eee0277c8c29, class=ae.sayyara.app.platform.ReminderWorker, tags={ ae.sayyara.app.platform.ReminderWorker,reminder-check-daily } ] || 12-30 05:07:56.044  6482  6503 D WM-SystemJobScheduler: Scheduling work ID 0e38af28-3b8f-4faa-880f-eee0277c8c29 (ae.sayyara.app.platform.ReminderWorker), Job ID 1
+worker: ok
+failed steps: 1
