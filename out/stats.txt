@@ -1,0 +1,120 @@
+BUNDLE-METADATA/com.android.tools.build.gradle/app-metadata.properties 56
+BUNDLE-METADATA/com.android.tools.build.libraries/dependencies.pb 20258
+BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map 76456631
+BUNDLE-METADATA/com.android.tools.build.profiles/baseline.prof 12856
+BUNDLE-METADATA/com.android.tools.build.profiles/baseline.profm 1632
+BUNDLE-METADATA/com.android.tools/r8.json 1505
+BUNDLE-METADATA/com.android.tools/r8.json
+{
+ "options": {
+  "hasObfuscationDictionary": false,
+  "hasClassObfuscationDictionary": false,
+  "hasPackageObfuscationDictionary": false,
+  "keepAnnotations": {
+   "numberOfKeepAnnotations": 0
+  },
+  "keepAttributes": {
+   "isAnnotationDefaultKept": true,
+   "isEnclosingMethodKept": true,
+   "isExceptionsKept": false,
+   "isInnerClassesKept": true,
+   "isMethodParametersKept": false,
+   "isPermittedSubclassesKept": false,
+   "isRuntimeInvisibleAnnotationsKept": false,
+   "isRuntimeInvisibleParameterAnnotationsKept": false,
+   "isRuntimeInvisibleTypeAnnotationsKept": false,
+   "isRuntimeVisibleAnnotationsKept": true,
+   "isRuntimeVisibleParameterAnnotationsKept": true,
+   "isRuntimeVisibleTypeAnnotationsKept": true,
+   "isSignatureKept": true,
+   "isSourceDebugExtensionKept": false,
+   "isSourceFileKept": false,
+   "isStackMapTableKept": false
+  },
+  "isAccessModificationEnabled": true,
+  "isFlattenPackageHierarchyEnabled": false,
+  "isObfuscationEnabled": true,
+  "isOptimizationsEnabled": true,
+  "isProGuardCompatibilityModeEnabled": false,
+  "isProtoLiteOptimizationEnabled": false,
+  "isRepackageClassesEnabled": true,
+  "isShrinkingEnabled": true,
+  "apiModeling": {},
+  "minApiLevel": "26",
+  "isDebugModeEnabled": false
+ },
+ "baselineProfileRewriting": {},
+ "dexFiles": [
+  {
+   "checksum": "c7690551b15f5f921cc500ba23d3b86e3144e365cee8f36094c19915afd3ccbd",
+   "sizeInBytes": 6165208,
+   "startup": false
+  }
+ ],
+ "stats": {
+  "noObfuscationPercentage": 12.38,
+  "noOptimizationPercentage": 13.08,
+  "noShrinkingPercentage": 12.39
+ },
+ "featureSplits": {
+  "featureSplits": [
+   {
+    "dexFiles": []
+   }
+  ],
+  "isolatedSplits": false
+ },
+ "resourceOptimization": {
+  "isOptimizedShrinkingEnabled": true
+ },
+ "version": "9.5.29"
+}
+aab bytes 46349074 dex bytes 6165208
+app/build/outputs/apk/debug/app-debug.apk 122863894 dex 86517996
+app/build/outputs/apk/release/app-release.apk 97552855 dex 6165208
+classes 8781 renamed 8263
+androidx.car.app 249 of 409 kept
+org.maplibre.android 83 of 210 kept
+org.maplibre.geojson 43 of 43 kept
+com.google.android 22 of 1668 kept
+android.support.v4 20 of 35 kept
+androidx.appcompat.widget 13 of 119 kept
+ae.sayyara.app 9 of 458 kept
+androidx.work.impl 8 of 127 kept
+androidx.glance.appwidget 7 of 198 kept
+com.google.mlkit 6 of 69 kept
+com.google.gson 4 of 78 kept
+androidx.appcompat.view 3 of 48 kept
+androidx.core.app 3 of 33 kept
+androidx.window.area 3 of 3 kept
+androidx.window.reflection 3 of 3 kept
+androidx.core.graphics 2 of 16 kept
+androidx.core.widget 2 of 24 kept
+androidx.graphics.path 2 of 3 kept
+android.app.AppComponentFactory 1 of 1 kept
+android.app.ForegroundServiceStartNotAllowedException 1 of 1 kept
+android.app.ServiceStartNotAllowedException 1 of 1 kept
+android.text.SegmentFinder 1 of 1 kept
+android.view.ScrollCaptureCallback 1 of 1 kept
+android.view.WindowInsetsAnimation$Callback 1 of 1 kept
+android.view.translation 1 of 1 kept
+ae.sayyara.app.MainActivity -> ae.sayyara.app.MainActivity:
+ae.sayyara.app.MainActivity$$ExternalSyntheticLambda0 -> vd2:
+ae.sayyara.app.SayyaraApp -> ae.sayyara.app.SayyaraApp:
+ae.sayyara.app.platform.ReminderWorker -> ae.sayyara.app.platform.ReminderWorker:
+ae.sayyara.app.platform.ReminderWorker$doWork$1 -> ff3:
+ae.sayyara.app.platform.ReminderWorker$shouldNotify$1 -> gf3:
+ae.sayyara.app.platform.widget.DashboardWidget -> ae.sayyara.app.platform.widget.DashboardWidget:
+ae.sayyara.app.platform.widget.DashboardWidget$$ExternalSyntheticLambda0 -> rh0:
+ae.sayyara.app.platform.widget.DashboardWidget$$ExternalSyntheticLambda2 -> sh0:
+ae.sayyara.app.platform.widget.DashboardWidget$Companion$loadState$1 -> th0:
+ae.sayyara.app.platform.widget.DashboardWidget$provideGlance$1 -> uh0:
+ae.sayyara.app.platform.widget.DashboardWidgetReceiver -> ae.sayyara.app.platform.widget.DashboardWidgetReceiver:
+ae.sayyara.app.platform.widget.DashboardWidgetState -> vh0:
+ae.sayyara.app.platform.widget.DashboardWidgetUpdater$safeUpdate$1 -> wh0:
+ae.sayyara.app.platform.widget.DashboardWidgetUpdater$start$1$1$2 -> xh0:
+ae.sayyara.app.platform.widget.DashboardWidgetUpdater$start$1$2 -> yh0:
+ae.sayyara.app.platform.widget.DashboardWidgetUpdater$start$1$invokeSuspend$$inlined$flatMapLatest$1 -> zh0:
+ae.sayyara.app.platform.widget.DashboardWidgetUpdater$start$1$invokeSuspend$lambda$0$$inlined$map$1 -> ci0:
+ae.sayyara.app.platform.widget.DashboardWidgetUpdater$start$1$invokeSuspend$lambda$0$$inlined$map$1$1 -> ai0:
+ae.sayyara.app.platform.widget.DashboardWidgetUpdater$start$1$invokeSuspend$lambda$0$$inlined$map$1$2$1 -> bi0:

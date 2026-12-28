@@ -1,0 +1,3 @@
+> Task :app:extractProguardFiles
+> Task :app:mergeReleaseGeneratedProguardFiles
+> Task :app:minifyReleaseWithR8
