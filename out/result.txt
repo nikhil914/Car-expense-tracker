@@ -2,27 +2,35 @@ install debug Performing Streamed Install
 Success
 ae.sayyara.app.StoreScreenshots:.
 
-Time: 5.946
+Time: 3.702
 
 OK (1 test)
 update to release Performing Streamed Install
 Success
 debuggable: False
-home: ok
-history: ok
-stats: ok
-reminders: ok
-save_fill: FAIL not found after scrolling: Save fill-up
-save_cost: ok
-trip: FAIL not found: Distance; saw DEPARTURE | Dec 28, 2026 | Departure date | Pick date | 9 | Departure hour (0–23) | CAR | Super 98 | Special 95 | E-Plus 91 | Diesel | 8.4 | Consumption | 8.4 | L/100 km | From your logged average | TRIP | Round trip | 1 | Passengers | Parking | Back | Trip cost (UAE)
-backup: FAIL folder cannot be used
-  fields ['', '50879', 'Dec 28, 2026']
-receipt: FAIL could not read the receipt
-  jobs ['0', '1', '10', '1034', '11', '111007999', '12', '13', '14', '16440', '16442', '1976', '1981', '2', '2000007999', '249456912', '27', '272538963', '3', '30000', '310487677', '315933870', '360265855', '383097104', '4', '405939170', '4096', '4097', '412882778', '441325365', '452416931', '485394179', '486216969', '5', '555000001', '555000002', '555000003', '555000004', '6', '605007999', '7', '8', '9']
-  icker.sync.ImmediateSyncWorker } ] || 12-28 04:30:26.820  1449  1449 D WM-Processor: Processor 708eca69-328e-47d4-9e6b-c949e6600848 executed; reschedule = false || 12-28 04:30:26.821  1449  1449 D WM-SystemJobService: 708eca69-328e-47d4-9e6b-c949e6600848 executed on JobScheduler || 12-28 04:30:26.824  1449  1674 D WM-GreedyScheduler: Cancelling work ID 708eca69-328e-47d4-9e6b-c949e6600848 || 12-28 04:30:26.826  1449  1674 D WM-GreedyScheduler: Ignoring {WorkSpec: 76c537af-2799-4595-bf73-ce50b849a206}. Requires device idle. || 12-28 04:30:26.827  1449  1674 D WM-GreedyScheduler: Ignoring {WorkSpec: deff14b2-cfc3-46bf-856e-10a9e9b354b2}. Requires device idle. || 12-28 04:30:27.014  1449  1674 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=4a682606-cb87-4e02-9035-f8ac5d3ab506, tags={ com.android.providers.media.photopicker.sync.ImmediateSyncWorker } ] || 12-28 04:30:27.015  1449  1449 D WM-Processor: Processor 4a682606-cb87-4e02-9035-f8ac5d3ab506 executed; reschedule = false || 12-28 04:30:27.015  1449  1449 D WM-SystemJobService: 4a682606-cb87-4e02-9035-f8ac5d3ab506 executed on JobScheduler || 12-28 04:30:27.032  1449  1737 D WM-GreedyScheduler: Cancelling work ID 4a682606-cb87-4e02-9035-f8ac5d3ab506 || 12-28 04:30:27.044  1449  1737 D WM-GreedyScheduler: Ignoring {WorkSpec: 76c537af-2799-4595-bf73-ce50b849a206}. Requires device idle. || 12-28 04:30:27.044  1449  1737 D WM-GreedyScheduler: Ignoring {WorkSpec: deff14b2-cfc3-46bf-856e-10a9e9b354b2}. Requires device idle.
-worker: FAIL 
+home: FAIL not found: Stats; saw Pixel Launcher isn't responding | Close app | Wait
+history: FAIL not found: History; saw Pixel Launcher isn't responding | Close app | Wait
+stats: FAIL not found: Stats; saw Pixel Launcher isn't responding | Close app | Wait
+reminders: FAIL not found: More; saw Pixel Launcher isn't responding | Close app | Wait
+save_fill: FAIL list index out of range
+save_cost: FAIL list index out of range
+trip: FAIL list index out of range
+backup: FAIL not found: More; saw Pixel Launcher isn't responding | Close app | Wait
+receipt: FAIL not found: Scan receipt; saw Pixel Launcher isn't responding | Close app | Wait
+  12-28 04:44:57.370  1571  1838 W io.grpc.a.d: java.lang.NoSuchMethodException: com.google.i.a.l.getScopes []
+startup_log: ok
+  job 0: Running job [FORCED]
+  job 1: Running job [FORCED]
+  job 2: Running job [FORCED]
+  job 3: Running job [FORCED]
+  job 0: 
+  job 1: 
+  job 2: 
+  job 3: 
+  yara.app.platform.ReminderWorker because it is being executed before schedule. || 12-28 04:47:47.376  4138  4155 D WM-SystemJobScheduler: Scheduling work ID 1e83e3fe-9deb-4200-81e7-ad3aa68fbd8a (ae.sayyara.app.platform.ReminderWorker), Job ID 2 || 12-28 04:47:47.385  4138  4161 D WM-WorkerWrapper: Delaying execution for ae.sayyara.app.platform.ReminderWorker because it is being executed before schedule. || 12-28 04:47:47.387  4138  4161 D WM-SystemJobScheduler: Scheduling work ID 1e83e3fe-9deb-4200-81e7-ad3aa68fbd8a (ae.sayyara.app.platform.ReminderWorker), Job ID 3 || 12-28 04:47:47.396  4138  4159 D WM-WorkerWrapper: Delaying execution for ae.sayyara.app.platform.ReminderWorker because it is being executed before schedule. || 12-28 04:47:47.399  4138  4159 D WM-SystemJobScheduler: Scheduling work ID 1e83e3fe-9deb-4200-81e7-ad3aa68fbd8a (ae.sayyara.app.platform.ReminderWorker), Job ID 4
+worker: FAIL reminder worker did not succeed
   widget ['[33] provider ProviderId{user:0, app:10209, cmp:ComponentInfo{ae.sayyara.app/ae.sayyara.app.platform.widget.DashboardWidgetReceiver}}']
 tile_widget: ok
 arabic: ok
 fresh: ok
-failed steps: 5
+failed steps: 10

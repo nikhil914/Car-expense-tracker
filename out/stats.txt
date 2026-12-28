@@ -1,9 +1,9 @@
 BUNDLE-METADATA/com.android.tools.build.gradle/app-metadata.properties 56
 BUNDLE-METADATA/com.android.tools.build.libraries/dependencies.pb 20258
-BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map 76456631
-BUNDLE-METADATA/com.android.tools.build.profiles/baseline.prof 12856
+BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map 76456739
+BUNDLE-METADATA/com.android.tools.build.profiles/baseline.prof 12848
 BUNDLE-METADATA/com.android.tools.build.profiles/baseline.profm 1632
-BUNDLE-METADATA/com.android.tools/r8.json 1505
+BUNDLE-METADATA/com.android.tools/r8.json 1504
 BUNDLE-METADATA/com.android.tools/r8.json
 {
  "options": {
@@ -46,15 +46,15 @@ BUNDLE-METADATA/com.android.tools/r8.json
  "baselineProfileRewriting": {},
  "dexFiles": [
   {
-   "checksum": "c7690551b15f5f921cc500ba23d3b86e3144e365cee8f36094c19915afd3ccbd",
-   "sizeInBytes": 6165208,
+   "checksum": "e2194c9a67cf9bc39eae14df03658575ea9a4a966a48e0071944f9c6461d47cd",
+   "sizeInBytes": 6165332,
    "startup": false
   }
  ],
  "stats": {
   "noObfuscationPercentage": 12.38,
   "noOptimizationPercentage": 13.08,
-  "noShrinkingPercentage": 12.39
+  "noShrinkingPercentage": 12.4
  },
  "featureSplits": {
   "featureSplits": [
@@ -69,9 +69,9 @@ BUNDLE-METADATA/com.android.tools/r8.json
  },
  "version": "9.5.29"
 }
-aab bytes 46349074 dex bytes 6165208
+aab bytes 46348987 dex bytes 6165332
 app/build/outputs/apk/debug/app-debug.apk 122863894 dex 86517996
-app/build/outputs/apk/release/app-release.apk 97552855 dex 6165208
+app/build/outputs/apk/release/app-release.apk 97552855 dex 6165332
 classes 8781 renamed 8263
 androidx.car.app 249 of 409 kept
 org.maplibre.android 83 of 210 kept
