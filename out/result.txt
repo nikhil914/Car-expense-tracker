@@ -2,38 +2,16 @@ install debug Performing Streamed Install
 Success
 ae.sayyara.app.StoreScreenshots:.
 
-Time: 3.56
+Time: 4.632
 
 OK (1 test)
 update to release Performing Streamed Install
 Success
 debuggable: False
+  dismissed: Pixel Launcher isn't responding
 home: ok
-history: ok
-stats: ok
-reminders: ok
-save_fill: ok
-save_cost: ok
   trip 1 | 10 | 24.48700 | 25.19720 | 54.35600 | 55.27440 | 8.4 | CAR | Consumption | DEPARTURE | Dec 28, 2026 | Departure date | Departure hour (0–23) | Diesel | E-Plus 91 | Estimate cost | From latitude | From longitude | From your logged average | L/100 km | Parking | Passengers | Round trip | Special 95 | Super 98 | Swap | TRIP | To latitude | To longitude | Trip cost (UAE)
 trip: FAIL no estimate
-backup: ok
-  fields ['42.5', '51420', 'Dec 28, 2026']
-receipt: ok
-  12-28 05:03:05.332  1622  1855 W io.grpc.a.d: java.lang.NoSuchMethodException: com.google.i.a.l.getScopes []
+  12-28 05:19:30.745  1465  1699 W io.grpc.a.d: java.lang.NoSuchMethodException: com.google.i.a.l.getScopes []
 startup_log: ok
-  widget ['[33] provider ProviderId{user:0, app:10209, cmp:ComponentInfo{ae.sayyara.app/ae.sayyara.app.platform.widget.DashboardWidgetReceiver}}']
-tile_widget: ok
-arabic: ok
-fresh: ok
-  root restarting adbd as root
-  job 0: Running job [FORCED]
-  job 1: 
-  job 2: 
-  job 3: 
-  job 0: 
-  job 1: 
-  job 2: 
-  job 3: 
-  12-30 05:07:56.029  6482  6482 D WM-WorkerWrapper: Starting work for ae.sayyara.app.platform.ReminderWorker || 12-30 05:07:56.032  6482  6509 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=0e38af28-3b8f-4faa-880f-eee0277c8c29, class=ae.sayyara.app.platform.ReminderWorker, tags={ ae.sayyara.app.platform.ReminderWorker,reminder-check-daily } ] || 12-30 05:07:56.044  6482  6503 D WM-SystemJobScheduler: Scheduling work ID 0e38af28-3b8f-4faa-880f-eee0277c8c29 (ae.sayyara.app.platform.ReminderWorker), Job ID 1
-worker: ok
 failed steps: 1

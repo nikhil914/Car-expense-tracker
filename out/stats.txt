@@ -69,9 +69,9 @@ BUNDLE-METADATA/com.android.tools/r8.json
  },
  "version": "9.5.29"
 }
-aab bytes 46349070 dex bytes 6165332
-app/build/outputs/apk/release/app-release.apk 97552855 dex 6165332
+aab bytes 46348990 dex bytes 6165332
 app/build/outputs/apk/debug/app-debug.apk 122863894 dex 86517996
+app/build/outputs/apk/release/app-release.apk 97552855 dex 6165332
 classes 8781 renamed 8263
 androidx.car.app 249 of 409 kept
 org.maplibre.android 83 of 210 kept
