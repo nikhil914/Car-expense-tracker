@@ -9,8 +9,8 @@ android {
         applicationId = "ae.sayyara.app" // same package as phone app; separate AAOS APK/track
         minSdk = 29
         targetSdk = 37
-        versionCode = 11
-        versionName = "0.2.4"
+        versionCode = 13
+        versionName = "0.2.6"
     }
     useLibrary("android.car")
     signingConfigs {

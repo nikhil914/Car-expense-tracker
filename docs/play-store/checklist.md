@@ -7,8 +7,8 @@ Do the steps in order. Paste the grey blocks as they are. Images are in `graphic
 ## Prepare
 
 1. Save the upload keystore and its passwords somewhere safe outside GitHub.
-2. Open the pull request, check it and merge it with **Create a merge commit** (not squash). This publishes the GitHub release v0.2.4 and, if the Google Cloud variables are set, uploads the bundle to internal testing.
-3. If it was not uploaded for you, download `sayyara-phone-v0.2.4.aab` from the GitHub release. Never upload the automotive file.
+2. Open the pull request, check it and merge it with **Create a merge commit** (not squash). This publishes the GitHub release v0.2.6 and, if the Google Cloud variables are set, uploads the bundle to internal testing.
+3. If it was not uploaded for you, download `sayyara-phone-v0.2.6.aab` from the GitHub release. Never upload the automotive file.
 
 ## Set up the app
 
