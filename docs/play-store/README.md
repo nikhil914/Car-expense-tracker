@@ -14,7 +14,7 @@
 | 16 KB memory pages | 64-bit native libraries must be aligned | All arm64 and x86_64 libraries are 16 KB aligned |
 | Privacy policy | Public page, linked in Play Console and in the app | Done |
 | Account deletion | Needed if users can create an account | No accounts |
-| Code shrinking | mapping.txt is needed only with R8 | R8 is off, so there is no mapping file |
+| Code optimization | From 15 February 2027, at least 25% each for shrinking, optimization and obfuscation | R8 is on for the phone app. The bundle carries its own mapping file, so nothing extra is uploaded |
 
 Sources: [target API](https://support.google.com/googleplay/android-developer/answer/11926878), [graphics](https://support.google.com/googleplay/android-developer/answer/9866151), [user data](https://support.google.com/googleplay/android-developer/answer/10144311), [government information](https://support.google.com/googleplay/android-developer/answer/9514050), [testing for new personal accounts](https://support.google.com/googleplay/android-developer/answer/14151465), [staged rollouts](https://support.google.com/googleplay/android-developer/answer/6346149).
 

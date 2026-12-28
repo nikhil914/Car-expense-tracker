@@ -32,7 +32,7 @@ android {
     }
     buildTypes {
         release {
-            isMinifyEnabled = false
+            optimization { enable = true } // R8: shrink, optimize, obfuscate; keep rules in src/main/keepRules
             signingConfig = signingConfigs.findByName("release")
         }
     }

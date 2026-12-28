@@ -1,0 +1,2 @@
+# Glance stores this class name on the phone to find placed widgets, so it must not change between releases.
+-keepnames class ae.sayyara.app.platform.widget.DashboardWidget
