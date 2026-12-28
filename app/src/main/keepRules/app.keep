@@ -1,2 +1,5 @@
 # Glance stores this class name on the phone to find placed widgets, so it must not change between releases.
 -keepnames class ae.sayyara.app.platform.widget.DashboardWidget
+
+# ML Kit creates its registrars by reflection. Without the constructors, receipt scanning fails in release builds.
+-keep class * implements com.google.firebase.components.ComponentRegistrar { <init>(); }
