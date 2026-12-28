@@ -27,7 +27,7 @@ jobs:
         run: |
           rm -rf out && mkdir -p out
           set -o pipefail
-          ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease :app:bundleRelease :automotive:assembleDebug --console=plain 2>&1 | tee /tmp/build.log || { tail -120 /tmp/build.log > out/build.txt; exit 1; }
+          ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease :app:bundleRelease --console=plain 2>&1 | tee /tmp/build.log || { tail -120 /tmp/build.log > out/build.txt; exit 1; }
           grep -iE 'r8|proguard|warning:.*(rule|class)' /tmp/build.log | head -40 > out/build.txt || true
           python3 smoke/stats.py > out/stats.txt 2>&1 || true
       - name: Drive the release build

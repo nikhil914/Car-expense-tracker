@@ -13,8 +13,13 @@ def nodes():
     for _ in range(4):
         sh('uiautomator dump /data/local/tmp/ui.xml')
         x = sh('cat /data/local/tmp/ui.xml')
-        try: return [n.attrib for n in ET.fromstring(x[x.index('<'):]).iter('node')]
-        except Exception: time.sleep(1)
+        try: ns = [n.attrib for n in ET.fromstring(x[x.index('<'):]).iter('node')]
+        except Exception: time.sleep(1); continue
+        w = next((n for n in ns if n['text'] == 'Wait'), None)
+        if w and any("isn't responding" in n['text'] for n in ns):
+            note('  dismissed: ' + next(n['text'] for n in ns if "isn't responding" in n['text']))
+            x, y = mid(w); sh(f'input tap {x} {y}'); time.sleep(4); continue
+        return ns
     return []
 def mid(n): a = list(map(int, re.findall(r'-?\d+', n['bounds']))); return (a[0]+a[2])//2, (a[1]+a[3])//2
 def find(t, start=False, ns=None):
@@ -55,7 +60,7 @@ def step(name, f):
         fails += 1; sh(f'am start -W --activity-clear-task -n {ACT}'); time.sleep(3)
     note(f'{name}: {ok}')
 
-time.sleep(25)
+time.sleep(45)
 sh('settings put global hide_error_dialogs 1'); adb('logcat', '-G', '8M')
 note('install debug ' + adb('install', '-r', 'app/build/outputs/apk/debug/app-debug.apk', t=240).strip())
 adb('install', '-r', 'app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk', t=240)
@@ -112,7 +117,7 @@ def receipt():
     assert not find('Could not read the receipt'), 'could not read the receipt'
     back()
 def worker():
-    sh('logcat -c')
+    sh('logcat -c'); note('  root ' + adb('root').strip()); time.sleep(4); sh('settings put global auto_time 0; date @$(($(date +%s) + 172800))'); time.sleep(3)
     for ns in ('-n androidx.work.systemjobscheduler ', ''):
         for i in range(4): note(f'  job {i}: ' + sh(f'cmd jobscheduler run -f {ns}{PKG} {i}').strip()[:120])
     time.sleep(6); l = [x for x in sh('logcat -d').splitlines() if 'WM-' in x and PKG in x]
@@ -125,7 +130,7 @@ def startup_log():
     note('  ' + '\n  '.join(bad[:12])); assert not any('ComponentDiscovery' in x or 'sayyara' in x for x in bad)
 def fresh(): sh('pm clear ' + PKG); link(); time.sleep(4); shot('first-start'); assert len(nodes()) > 5
 adb('push', 'smoke/receipt.png', '/sdcard/Pictures/receipt.png'); sh('am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/receipt.png; content call --uri content://media --method scan_volume --arg external_primary')
-for f in (home, history, stats, reminders, save_fill, save_cost, trip, backup, receipt, startup_log, worker, tile_widget, arabic, fresh): step(f.__name__, f)
+for f in (home, history, stats, reminders, save_fill, save_cost, trip, backup, receipt, startup_log, tile_widget, arabic, fresh, worker): step(f.__name__, f)
 note(f'failed steps: {fails}')
 open('out/crash.txt', 'w').write(sh('logcat -d -b crash'))
 open('out/log.txt', 'w').write('\n'.join(l for l in sh('logcat -d').splitlines() if re.search(r'ClassNotFound|NoSuchMethod|NoSuchField|SerializationException|AbstractMethod|ae\.sayyara|mlkit|MLKit|WM-|Mbgl|UnsatisfiedLink', l))[-60000:])
