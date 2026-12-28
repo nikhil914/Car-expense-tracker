@@ -69,7 +69,7 @@ def home(): link(); wait('Stats', 40); has('Family SUV'); shot('home')
 def history(): tap('History'); has('Al Barsha') if False else None; time.sleep(1); shot('history')
 def stats(): tap('Stats'); time.sleep(2); shot('stats')
 def reminders(): tap('More'); tap('Reminders'); has('Renew insurance', 'Oil change'); shot('reminders'); back()
-def save_fill(): link('sayyara://add-fill'); fill(0, '180'); fill(1, '51420'); shot('fill'); scroll_tap('Save fill-up'); time.sleep(3); shot('fill-saved'); assert not find('Save fill-up'), 'sheet still open'
+def save_fill(): link('sayyara://add-fill'); fill(0, '180'); fill(1, '51420'); shot('fill'); scroll_tap('Save fill-up', True); time.sleep(3); shot('fill-saved'); assert not find('Save fill-up', True), 'sheet still open'
 def save_cost(): link('sayyara://expenses/add?category=PARKING'); fill(0, '15'); shot('cost'); scroll_tap('Save', True); time.sleep(3); shot('cost-saved')
 def trip():
     link('sayyara://route'); time.sleep(6); shot('trip-map'); sh('input swipe 540 2100 540 1300 400'); time.sleep(1)
@@ -77,10 +77,17 @@ def trip():
         if len(edits()) >= 4: break
         sh('input swipe 1000 2000 1000 1500 400'); time.sleep(1)
     for i, v in enumerate(['25.19720', '55.27440', '24.48700', '54.35600']): fill(i, v)
-    scroll_tap('Estimate cost'); time.sleep(12); shot('trip'); up(); shot('trip-b'); has('Distance'); back()
+    scroll_tap('Estimate cost'); time.sleep(12); shot('trip')
+    seen = set()
+    for _ in range(6):
+        seen |= {n['text'] for n in nodes() if n['text']}
+        if any(t.startswith('Per person') for t in seen): break
+        up()
+    shot('trip-b'); note('  trip ' + ' | '.join(sorted(seen))[:900])
+    assert any(t.startswith('Tolls (') for t in seen), 'no estimate'; back()
 def backup():
     link('sayyara://dashboard'); tap('More'); tap('Backup and restore'); tap('Choose folder'); time.sleep(4); shot('backup-picker')
-    if not find('Use this folder'): tap('Show roots')
+    tap('Documents'); time.sleep(1)
     n = find('Use this folder'); 
     if n and n['enabled'] == 'false' or not n: raise Exception('folder cannot be used')
     click(n); tap('Allow'); time.sleep(2)
@@ -105,16 +112,20 @@ def receipt():
     assert not find('Could not read the receipt'), 'could not read the receipt'
     back()
 def worker():
-    o = sh('dumpsys jobscheduler ' + PKG); ids = re.findall(r'JOB #u0a\d+/(\d+)', o) or re.findall(r'#u0a\d+/(\d+)', o)
-    note('  jobs ' + str(sorted(set(ids))))
-    for i in sorted(set(ids)): sh(f'cmd jobscheduler run -f {PKG} {i}')
-    time.sleep(6); l = sh('logcat -d'); note('  ' + ' || '.join(x for x in l.splitlines() if 'WM-' in x)[-1500:])
-    assert 'Could not instantiate' not in l and 'Could not create Worker' not in l
+    sh('logcat -c')
+    for ns in ('-n androidx.work.systemjobscheduler ', ''):
+        for i in range(4): note(f'  job {i}: ' + sh(f'cmd jobscheduler run -f {ns}{PKG} {i}').strip()[:120])
+    time.sleep(6); l = [x for x in sh('logcat -d').splitlines() if 'WM-' in x and PKG in x]
+    note('  ' + ' || '.join(l)[-900:])
+    assert any('Worker result SUCCESS' in x for x in l), 'reminder worker did not succeed'
 def tile_widget(): note('  widget ' + str([l.strip() for l in sh('dumpsys appwidget').splitlines() if PKG in l][:3]))
 def arabic(): sh(f'cmd locale set-app-locales {PKG} --user 0 --locales ar'); time.sleep(3); link('sayyara://dashboard'); shot('home-ar'); link('sayyara://add-fill'); shot('fill-ar'); back(); sh(f'cmd locale set-app-locales {PKG} --user 0 --locales en'); time.sleep(2)
+def startup_log():
+    l = sh('logcat -d'); bad = [x for x in l.splitlines() if re.search(r'NoSuchMethod|ClassNotFound|NoSuchField|Could not instantiate|AbstractMethod', x)]
+    note('  ' + '\n  '.join(bad[:12])); assert not any('ComponentDiscovery' in x or 'sayyara' in x for x in bad)
 def fresh(): sh('pm clear ' + PKG); link(); time.sleep(4); shot('first-start'); assert len(nodes()) > 5
 adb('push', 'smoke/receipt.png', '/sdcard/Pictures/receipt.png'); sh('am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/receipt.png; content call --uri content://media --method scan_volume --arg external_primary')
-for f in (home, history, stats, reminders, save_fill, save_cost, trip, backup, receipt, worker, tile_widget, arabic, fresh): step(f.__name__, f)
+for f in (home, history, stats, reminders, save_fill, save_cost, trip, backup, receipt, startup_log, worker, tile_widget, arabic, fresh): step(f.__name__, f)
 note(f'failed steps: {fails}')
 open('out/crash.txt', 'w').write(sh('logcat -d -b crash'))
 open('out/log.txt', 'w').write('\n'.join(l for l in sh('logcat -d').splitlines() if re.search(r'ClassNotFound|NoSuchMethod|NoSuchField|SerializationException|AbstractMethod|ae\.sayyara|mlkit|MLKit|WM-|Mbgl|UnsatisfiedLink', l))[-60000:])
