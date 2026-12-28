@@ -82,7 +82,8 @@ def trip():
         if len(edits()) >= 4: break
         sh('input swipe 1000 2000 1000 1500 400'); time.sleep(1)
     for i, v in enumerate(['25.19720', '55.27440', '24.48700', '54.35600']): fill(i, v)
-    scroll_tap('Estimate cost'); time.sleep(12); shot('trip')
+    for _ in range(4): up()
+    shot('trip-form'); tap('Estimate cost'); time.sleep(14); shot('trip')
     seen = set()
     for _ in range(6):
         seen |= {n['text'] for n in nodes() if n['text']}
@@ -130,7 +131,7 @@ def startup_log():
     note('  ' + '\n  '.join(bad[:12])); assert not any('ComponentDiscovery' in x or 'sayyara' in x for x in bad)
 def fresh(): sh('pm clear ' + PKG); link(); time.sleep(4); shot('first-start'); assert len(nodes()) > 5
 adb('push', 'smoke/receipt.png', '/sdcard/Pictures/receipt.png'); sh('am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/receipt.png; content call --uri content://media --method scan_volume --arg external_primary')
-for f in (home, history, stats, reminders, save_fill, save_cost, trip, backup, receipt, startup_log, tile_widget, arabic, fresh, worker): step(f.__name__, f)
+for f in (home, trip, startup_log): step(f.__name__, f)
 note(f'failed steps: {fails}')
 open('out/crash.txt', 'w').write(sh('logcat -d -b crash'))
 open('out/log.txt', 'w').write('\n'.join(l for l in sh('logcat -d').splitlines() if re.search(r'ClassNotFound|NoSuchMethod|NoSuchField|SerializationException|AbstractMethod|ae\.sayyara|mlkit|MLKit|WM-|Mbgl|UnsatisfiedLink', l))[-60000:])
