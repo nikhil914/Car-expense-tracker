@@ -33,7 +33,7 @@ android {
     buildTypes {
         release {
             optimization { enable = true } // R8: shrink, optimize, obfuscate; keep rules in src/main/keepRules
-            signingConfig = signingConfigs.findByName("release")
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
     compileOptions {
@@ -93,6 +93,9 @@ dependencies {
     implementation("com.google.android.play:app-update:2.1.0") // in-app update prompt for Play installs
     implementation("org.maplibre.gl:android-sdk:13.8.0") // trip map, OpenFreeMap tiles (no API key)
 
+    androidTestImplementation("androidx.test.ext:junit:1.3.0")
+    androidTestImplementation("androidx.test:runner:1.7.0")
+    androidTestImplementation("androidx.test.uiautomator:uiautomator:2.3.0")
     testImplementation(kotlin("test-junit"))
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.18.1")
