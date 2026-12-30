@@ -23,11 +23,7 @@ If the Play step fails after the GitHub release was created, fix the cause and r
 
 The workflow stops before publishing if a bundle does not carry the Play upload key, so a debug build is never uploaded. The automotive bundle is not uploaded: it has the same package name and version code.
 
-R8 is off, so there is no mapping file. When `isMinifyEnabled` is turned on for `app`, add this to the upload step:
-
-```yaml
-mappingFile: app/build/outputs/mapping/release/mapping.txt
-```
+R8 is on for the phone app. The bundle already contains `mapping.txt`, so Play can read crash reports without a separate mapping upload.
 
 ## Actions minutes
 

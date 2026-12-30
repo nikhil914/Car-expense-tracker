@@ -1,7 +1,7 @@
 # First Google Play release
 
 - Package name: `ae.sayyara.app`. **It can never change after the first upload.** A different name would be a new app with a new listing, new installs and no reviews. Be sure before the first upload.
-- Version: 0.2.4, version code 11. Every upload needs a higher code.
+- Version: 0.2.6, version code 13. Every upload needs a higher code.
 - Texts: [listing.md](listing.md). Declarations: [app-content.md](app-content.md). Tester texts and production answers: [testing.md](testing.md). Images: [graphics/](graphics/).
 - Privacy policy: https://nikhil914.github.io/sayyara/privacy/
 
@@ -14,7 +14,7 @@
 | 16 KB memory pages | 64-bit native libraries must be aligned | All arm64 and x86_64 libraries are 16 KB aligned |
 | Privacy policy | Public page, linked in Play Console and in the app | Done |
 | Account deletion | Needed if users can create an account | No accounts |
-| Code shrinking | mapping.txt is needed only with R8 | R8 is off, so there is no mapping file |
+| Code optimization | From 15 February 2027, at least 25% each for shrinking, optimization and obfuscation | R8 is on for the phone app. The bundle carries its own mapping file, so nothing extra is uploaded |
 
 Sources: [target API](https://support.google.com/googleplay/android-developer/answer/11926878), [graphics](https://support.google.com/googleplay/android-developer/answer/9866151), [user data](https://support.google.com/googleplay/android-developer/answer/10144311), [government information](https://support.google.com/googleplay/android-developer/answer/9514050), [testing for new personal accounts](https://support.google.com/googleplay/android-developer/answer/14151465), [staged rollouts](https://support.google.com/googleplay/android-developer/answer/6346149).
 
@@ -25,9 +25,9 @@ Sources: [target API](https://support.google.com/googleplay/android-developer/an
 
 ## Get the bundle
 
-Merge the pull request with **Create a merge commit**. The push to `main` publishes the GitHub release v0.2.4 and, if the Google Cloud variables are set, uploads the phone bundle to internal testing. Do not squash: the squash text can contain `[skip ci]` from an older commit, and GitHub then skips the release.
+Merge the pull request with **Create a merge commit**. The push to `main` publishes the GitHub release v0.2.6 and, if the Google Cloud variables are set, uploads the phone bundle to internal testing. Do not squash: the squash text can contain `[skip ci]` from an older commit, and GitHub then skips the release.
 
-To upload by hand, take `sayyara-phone-v0.2.4.aab` from the GitHub release. Never upload the automotive bundle: it has the same package name and version code.
+To upload by hand, take `sayyara-phone-v0.2.6.aab` from the GitHub release. Never upload the automotive bundle: it has the same package name and version code.
 
 ## Play Console steps
 
